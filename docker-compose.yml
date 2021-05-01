@@ -1,0 +1,11 @@
+version: '3.7'
+
+services:
+  web-app:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    image: web-app:local
+    container_name: web-app
+    ports:
+      - 3000:3000
