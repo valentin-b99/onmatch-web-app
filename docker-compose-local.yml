@@ -4,8 +4,13 @@ services:
   web-app:
     build:
       context: .
-      dockerfile: ./Dockerfile
+      dockerfile: ./docker/Dockerfile
+      args:
+        - NODE_ENV=development
+        - PORT=3000
     image: web-app:local
     container_name: web-app
     ports:
       - 3000:3000
+    env_file:
+      - .env

@@ -1,0 +1,26 @@
+version: '3.7'
+
+services:
+  web-app:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      args:
+        - NODE_ENV=production
+        - PORT=80
+    image: web-app:dev
+    container_name: web-app
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.routers.panel.rule=Host(`panel.dev.onmatch.fr`)"
+      - "traefik.http.routers.panel.entrypoints=websecure"
+      - "traefik.http.routers.panel.tls=true"
+    env_file:
+      - .env
+
+networks:
+  traefik:
+    external: true
