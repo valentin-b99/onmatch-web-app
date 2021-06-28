@@ -1,0 +1,10 @@
+stages:
+  - test
+
+test:
+  image: node:14.16.1-alpine
+  stage: test
+  before_script:
+    - npm install
+  script:
+    - npm test
