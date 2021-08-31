@@ -1,7 +1,14 @@
-import '../styles/globals.css'
+import Sidebar from 'components/layouts/Sidebar/Sidebar';
+import Topbar from 'components/layouts/Topbar/Topbar';
 
-function MyApp({ Component, pageProps }) {
-  return <Component {...pageProps} />
-}
+import '../styles/globals.scss';
 
-export default MyApp
+const App = ({ Component, pageProps }) => (
+  <div className="content-wrapper">
+    <Sidebar />
+    <Topbar />
+    <Component {...pageProps} />
+  </div>
+);
+
+export default App;

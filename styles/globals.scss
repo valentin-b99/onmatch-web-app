@@ -1,0 +1,27 @@
+@import 'fonts.scss';
+@import 'omi.scss';
+
+html,
+body,
+#__next {
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background-color: #e5e5e5;
+  font-family: $primaryFont;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+  outline: none;
+}
+
+.content-wrapper {
+  height: 100%;
+  display: flex;
+}
