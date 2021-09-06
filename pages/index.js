@@ -1,3 +1,3 @@
-const Home = () => null;
+const Home = () => 'Home';
 
 export default Home;

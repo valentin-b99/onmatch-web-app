@@ -1,7 +1,12 @@
 .wrapper {
-  width: 420px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 400px;
   height: 100%;
   background-color: #FFF;
+
+  z-index: 10;
 
   .top {
     width: 100%;
@@ -27,4 +32,9 @@
     }
   }
 
+  .sidebarContent {
+    padding: 10px;
+
+    overflow: hidden visible;
+  }
 }

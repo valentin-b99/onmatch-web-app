@@ -1,7 +1,57 @@
-.wrapper {
-  padding: 10px;
-  font-size: 30px;
-  color: #444444;
-  display: flex;
-  justify-content: space-around;
+.navbarContainer {
+  position: relative;
+  margin-bottom: 10px;
+
+  .slider {
+    position: absolute;
+    bottom: 0;
+    height: 3px;
+    background-color: #004E92;
+    transition: all .3s ease-in-out;
+  }
+
+  .wrapper {
+    padding: 10px 10px 0 10px;
+    font-size: 30px;
+    color: #444444;
+    display: flex;
+    justify-content: space-between;
+
+    a {
+      position: relative;
+      padding: 10px 10px;
+
+      &.active {
+        color: #004E92;
+      }
+
+      i {
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .messagesCount {
+        position: absolute;
+        right: 4px;
+        top: 5px;
+
+        font-weight: 600;
+        font-size: 10px;
+        line-height: 13px;
+        display: -moz-box;
+        display: flex;
+        -moz-box-align: center;
+        align-items: center;
+        text-align: center;
+        color: #FFFFFF;
+
+        background: #17C7FF;
+        border-radius: 100px;
+        padding: 3px 7px;
+      }
+    }
+  }
 }

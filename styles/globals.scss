@@ -1,14 +1,18 @@
 @import 'fonts.scss';
 @import 'omi.scss';
+@import 'scrollbar.scss';
 
 html,
 body,
 #__next {
-  height: 100%;
   padding: 0;
   margin: 0;
   background-color: #e5e5e5;
   font-family: $primaryFont;
+}
+
+body {
+  overflow: hidden visible;
 }
 
 a {
@@ -22,6 +26,20 @@ a {
 }
 
 .content-wrapper {
-  height: 100%;
-  display: flex;
+  .page-container {
+    position: absolute;
+    top: 80px;
+    left: 400px;
+    width: calc(100% - 400px);
+
+    display: flex;
+    flex-flow: column;
+    height: calc(100% - 80px);
+
+    .page-content {
+      flex-grow: 1;
+
+      padding: 25px 35px;
+    }
+  }
 }
