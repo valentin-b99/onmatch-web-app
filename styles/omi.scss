@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'OnMatchIcon';
-  src:  url('/fonts/OnMatchIcon/OnMatchIcon.eot?79lrcm');
-  src:  url('/fonts/OnMatchIcon/OnMatchIcon.eot?79lrcm#iefix') format('embedded-opentype'),
-    url('/fonts/OnMatchIcon/OnMatchIcon.ttf?79lrcm') format('truetype'),
-    url('/fonts/OnMatchIcon/OnMatchIcon.woff?79lrcm') format('woff'),
-    url('/fonts/OnMatchIcon/OnMatchIcon.svg?79lrcm#OnMatchIcon') format('svg');
+  src:  url('/fonts/OnMatchIcon/OnMatchIcon.eot?ws60bh');
+  src:  url('/fonts/OnMatchIcon/OnMatchIcon.eot?ws60bh#iefix') format('embedded-opentype'),
+    url('/fonts/OnMatchIcon/OnMatchIcon.ttf?ws60bh') format('truetype'),
+    url('/fonts/OnMatchIcon/OnMatchIcon.woff?ws60bh') format('woff'),
+    url('/fonts/OnMatchIcon/OnMatchIcon.svg?ws60bh#OnMatchIcon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -36,4 +36,7 @@
 }
 .omi-bubble:before {
   content: "\e903";
+}
+.omi-books:before {
+  content: "\e904";
 }

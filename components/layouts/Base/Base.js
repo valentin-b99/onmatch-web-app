@@ -6,7 +6,7 @@ import Topbar from './components/Topbar/Topbar';
 const MOCKED_USER = {
   firstName: 'Julien',
   profilePicture: 'https://i.imgur.com/hjz36bu.png',
-  profileType: 'jobSeeker', // jobSeeker | recruiter
+  profileType: 'recruiter', // jobSeeker | recruiter
   messagesCount: 2,
 };
 

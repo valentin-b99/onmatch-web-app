@@ -15,7 +15,7 @@ const TYPE_MAPPING = {
     home: '/',
     file: '/applications',
     bubble: '/messages',
-    settings: '/cvtheque', // TODO ADD CHANGE ICON
+    books: '/cvtheque',
   },
 };
 
@@ -28,6 +28,13 @@ const Navbar = ({ type, messagesCount }) => {
     const sliderElem = sliderRef.current;
     const hoveredElem = e.target;
 
+    if (TYPE_MAPPING[type] && !Object.values(TYPE_MAPPING[type]).some(v => router.pathname === v)) {
+      sliderElem.style.transition = 'left 0s ease-in, height .3s ease-in-out';
+    } else {
+      sliderElem.style.transition = 'all .3s ease-in-out';
+    }
+
+    sliderElem.style.height = '3px';
     sliderElem.style.left = `${hoveredElem.getBoundingClientRect().left}px`;
     sliderElem.style.width = `${hoveredElem.clientWidth}px`;
   };
@@ -35,7 +42,10 @@ const Navbar = ({ type, messagesCount }) => {
   const onMouseLeaveHandler = () => {
     const sliderElem = sliderRef.current;
     const activeElem = activeRef.current;
-    if (!activeElem) return;
+    if (!activeElem) {
+      sliderElem.style.height = '0px';
+      return;
+    }
 
     sliderElem.style.left = `${activeElem.getBoundingClientRect().left}px`;
     sliderElem.style.width = `${activeElem.clientWidth}px`;

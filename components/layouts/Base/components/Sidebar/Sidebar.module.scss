@@ -15,9 +15,31 @@
 
     padding: 15px;
 
-    display: flex;
-    align-items: center;
     color: rgba(255, 255, 255, 0.8);
+
+    &.recruiter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .iconLinks {
+        font-size: 23px;
+
+        a {
+          transition: color 0.25s ease-in;
+        }
+
+        a:hover {
+          color: rgba(255, 255, 255, 0.9);
+        }
+      }
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
 
     img {
       width: 50px;
