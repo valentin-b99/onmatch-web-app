@@ -1,21 +1,23 @@
+@import'~/styles/_variables.scss';
+
 .wrapper {
   position: fixed;
   left: 0;
   top: 0;
   width: 400px;
   height: 100%;
-  background-color: #FFF;
+  background-color: $ColorWhite;
 
   z-index: 10;
 
   .top {
     width: 100%;
     height: 80px;
-    background: linear-gradient(90deg, #001743 0.6%, #004E92 100%);
+    background: $sidebarTopGradient;
 
     padding: 15px;
 
-    color: rgba(255, 255, 255, 0.8);
+    color: $sidebarColorWhite;
 
     &.recruiter {
       display: flex;
@@ -30,7 +32,7 @@
         }
 
         a:hover {
-          color: rgba(255, 255, 255, 0.9);
+          color: $sidebarColorWhite;
         }
       }
     }

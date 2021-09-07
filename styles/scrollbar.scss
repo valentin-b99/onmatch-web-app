@@ -1,8 +1,10 @@
+@import '_variables.scss';
+
 ::-webkit-scrollbar {
   width: 14px;
 }
 ::-webkit-scrollbar-track {
-  background-color: #F5F5F5;
+  background-color: $scrollbarTrack;
 }
 ::-webkit-scrollbar-track:hover {
   cursor: default;
@@ -12,16 +14,16 @@
   border: 3px solid rgba(0, 0, 0, 0);
   background-clip: padding-box;
   -webkit-border-radius: 7px;
-  background-color: #004E92;
+  background-color: $scrollbarBlue;
   -webkit-box-shadow: inset -1px -1px 0px rgba(0, 0, 0, 0.05), inset 1px 1px 0px rgba(0, 0, 0, 0.05);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #004683;
+  background-color: $scroolbarHover;
 }
 ::-webkit-scrollbar-corner {
-  background-color: transparent;
+  background-color: $scrollbarCorner;
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: #004E92 transparent;
+  scrollbar-color: $scrollbarColor;
 }

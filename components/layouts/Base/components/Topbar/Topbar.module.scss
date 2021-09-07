@@ -1,10 +1,13 @@
+@import'~/styles/_variables.scss';
+_
+
 .wrapper {
   position: fixed;
   top: 0;
   left: 400px;
   width: 100%;
   height: 80px;
-  background-color: #FFF;
+  background-color: $ColorWhite;
   padding: 20px 35px;
 
   z-index: 10;
@@ -14,6 +17,6 @@
     display: flex;
     align-items: center;
     margin: 0;
-    color: #444;
+    color: $topbarColorH3;
   }
 }
