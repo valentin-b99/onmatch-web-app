@@ -10,9 +10,9 @@ const MOCKED_USER = {
   messagesCount: 2,
 };
 
-const LayoutBase = ({ sidebarContent, topbarContent, children }) => (
+const LayoutBase = ({ sidebarContent, topbarContent, children, backToPrevious = null }) => (
   <div className="content-wrapper">
-    <Sidebar user={MOCKED_USER}>
+    <Sidebar user={MOCKED_USER} backToPrevious={backToPrevious}>
       {sidebarContent}
     </Sidebar>
     <Topbar>
