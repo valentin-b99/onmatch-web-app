@@ -1,0 +1,35 @@
+{
+  "short_name": "OnMatch",
+  "name": "OnMatch • Trouvez un job sans stress !",
+  "icons": [
+    {
+      "src": "https://imgur.com/a/kiufZuM",
+      "type": "image/png",
+      "sizes": "76x76"
+    },
+    {
+      "src": "https://imgur.com/a/G0Uom8U",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://imgur.com/a/UGoUeto",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/?source=pwa",
+  "background_color": "#221f42",
+  "display": "standalone",
+  "scope": "/",
+  "theme_color": "#100e2d",
+  "shortcuts": [],
+  "description": "OnMatch est une application de recherche et offre d'emploi visant à dynamiser l'univers du recrutement",
+  "screenshots": [
+    {
+      "src": "https://imgur.com/a/x5TM95t",
+      "type": "image/png",
+      "sizes": "1200x628"
+    }
+  ]
+}
