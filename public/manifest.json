@@ -3,17 +3,17 @@
   "name": "OnMatch • Trouvez un job sans stress !",
   "icons": [
     {
-      "src": "https://imgur.com/a/kiufZuM",
+      "src": "/imgs/logo/small-rounded-76x76.png",
       "type": "image/png",
       "sizes": "76x76"
     },
     {
-      "src": "https://imgur.com/a/G0Uom8U",
+      "src": "/imgs/logo/small-rounded-192x192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "https://imgur.com/a/UGoUeto",
+      "src": "/imgs/logo/small-rounded-512x512.png",
       "type": "image/png",
       "sizes": "512x512"
     }
@@ -24,12 +24,12 @@
   "scope": "/",
   "theme_color": "#100e2d",
   "shortcuts": [],
-  "description": "OnMatch est une application de recherche et offre d'emploi visant à dynamiser l'univers du recrutement",
+  "description": "OnMatch est une application visant à faciliter le recrutement en entreprise. Accédez à notre CVthèque et aux multiples offres d'emploi afin de trouver ce qui vous correspond le mieux.",
   "screenshots": [
     {
-      "src": "https://imgur.com/a/x5TM95t",
+      "src": "/imgs/logo/exra-large.png",
       "type": "image/png",
-      "sizes": "1200x628"
+      "sizes": "1200x700"
     }
   ]
 }

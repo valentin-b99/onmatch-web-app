@@ -23,56 +23,57 @@ const Head = ({
     <NextSeo
       titleTemplate="OnMatch | %s"
       title={title}
-      defaultTitle={"OnMatch.fr"}
+      defaultTitle="OnMatch"
       noindex={noIndexAndFollow}
       nofollow={noIndexAndFollow}
-      description={description || "Trouvez un job sans stress !"}
+      // eslint-disable-next-line max-len
+      description={description || "Trouvez un job sans stress !\nOnMatch est une application visant à faciliter le recrutement en entreprise. Accédez à notre CVthèque et aux multiples offres d'emploi afin de trouver ce qui vous correspond le mieux."}
       canonical={Config.host}
       openGraph={mergeDeepRight({
         url: url && isValidUrl(url) ? url : createFullUrl(url ?? router.asPath.substr(0, router.asPath.indexOf('#'))),
-        title: title ? t('title_template', { title }) : "OnMatch.fr",
+        title: title ? `OnMatch | ${title}` : 'OnMatch',
         description,
         images: [
           {
-            url: 'https://imgur.com/a/x5TM95t',
+            url: createFullUrl('/imgs/logo/exra-large.png'),
             width: 1200,
-            height: 628,
+            height: 700,
           },
         ],
-        site_name: "OnMatch.fr",
-        locale: router.locale,
+        site_name: 'OnMatch',
+        locale: router.locale ?? 'fr',
       }, openGraph)}
       twitter={{
-        handle: '@OnMatch',
-        site: '@OnMatch',
+        handle: '@onmatchF',
+        site: '@onmatchF',
         cardType: 'summary_large_image',
         ...twitter,
       }}
-      languageAlternates={router.locales.map(locale => [{
+      languageAlternates={router.locales?.map(locale => [{
         hrefLang: locale,
         href: createFullUrl(locale),
       }])}
       additionalMetaTags={[
         {
           name: 'application-name',
-          content: "OnMatch.fr",
+          content: 'OnMatch',
         },
-        /*{
+        /* {
           name: 'theme-color',
           content: styleColors.dark1,
         },
         {
           name: 'msapplication-navbutton-color',
           content: styleColors.dark1,
-        },*/
+        }, */
         {
           name: 'apple-mobile-web-app-capable',
           content: 'yes',
         },
-        /*{
+        /* {
           name: 'apple-mobile-web-app-status-bar-style',
           content: styleColors.dark1,
-        },*/
+        }, */
         {
           name: 'msapplication-starturl',
           content: Config.host,
@@ -82,12 +83,12 @@ const Head = ({
       additionalLinkTags={[
         {
           rel: 'icon',
-          href: 'https://static.erisium.net/img/icone.png',
+          href: createFullUrl('/imgs/logo/small-rounded.png'),
           type: 'image/png',
         },
         {
           rel: 'apple-touch-icon',
-          href: 'https://imgur.com/a/G0Uom8U',
+          href: createFullUrl('/imgs/logo/small-rounded-192x192.png'),
           sizes: '192x192',
         },
         {
