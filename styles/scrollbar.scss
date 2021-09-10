@@ -1,10 +1,10 @@
-@import '_variables.scss';
+@import '_variables.module.scss';
 
 ::-webkit-scrollbar {
   width: 14px;
 }
 ::-webkit-scrollbar-track {
-  background-color: $backgroundColorWhite;
+  background-color: $colorGreyExtraLight;
 }
 ::-webkit-scrollbar-track:hover {
   cursor: default;
@@ -21,7 +21,7 @@
   background-color: $colorDarkBlue;
 }
 ::-webkit-scrollbar-corner {
-  background-color: $transparent;
+  background-color: transparent;
 }
 * {
   scrollbar-width: thin;

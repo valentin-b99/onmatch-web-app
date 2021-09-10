@@ -1,4 +1,4 @@
-@import 'fonts.scss';
+@import '_variables.module.scss';
 @import 'omi.scss';
 @import 'scrollbar.scss';
 
@@ -7,7 +7,7 @@ body,
 #__next {
   padding: 0;
   margin: 0;
-  background-color: #e5e5e5;
+  background-color: $colorGreyLight;
   font-family: $primaryFont;
 }
 
@@ -28,13 +28,13 @@ a {
 .content-wrapper {
   .page-container {
     position: absolute;
-    top: 80px;
-    left: 400px;
-    width: calc(100% - 400px);
+    top: $topBarHeight;
+    left: $sideBarWidth;
+    width: calc(100% - $sideBarWidth);
 
     display: flex;
     flex-flow: column;
-    height: calc(100% - 80px);
+    height: calc(100% - $topBarHeight);
 
     .page-content {
       flex-grow: 1;
