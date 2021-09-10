@@ -2,7 +2,7 @@ import { useRouter } from 'next/router';
 import { NextSeo } from 'next-seo';
 import mergeDeepRight from 'ramda/src/mergeDeepRight';
 
-// import styleColors from '../../../styles/colors.module.scss';
+import styles from '../../../styles/_variables.module.scss';
 import { createFullUrl, isValidUrl } from '../../../utils/routeTools';
 import Config from '../../../config';
 
@@ -58,22 +58,22 @@ const Head = ({
           name: 'application-name',
           content: 'OnMatch',
         },
-        /* {
+        {
           name: 'theme-color',
-          content: styleColors.dark1,
+          content: styles.colorBlue,
         },
         {
           name: 'msapplication-navbutton-color',
-          content: styleColors.dark1,
-        }, */
+          content: styles.colorBlue,
+        },
         {
           name: 'apple-mobile-web-app-capable',
           content: 'yes',
         },
-        /* {
+        {
           name: 'apple-mobile-web-app-status-bar-style',
-          content: styleColors.dark1,
-        }, */
+          content: styles.colorBlue,
+        },
         {
           name: 'msapplication-starturl',
           content: Config.host,

@@ -19,10 +19,10 @@
     }
   ],
   "start_url": "/?source=pwa",
-  "background_color": "#221f42",
+  "background_color": "#001743",
   "display": "standalone",
   "scope": "/",
-  "theme_color": "#100e2d",
+  "theme_color": "#004E92",
   "shortcuts": [],
   "description": "OnMatch est une application visant à faciliter le recrutement en entreprise. Accédez à notre CVthèque et aux multiples offres d'emploi afin de trouver ce qui vous correspond le mieux.",
   "screenshots": [

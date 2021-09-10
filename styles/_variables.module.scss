@@ -1,4 +1,4 @@
-//Couleurs majoritairement utilisés sur le DEV
+// Couleurs
 $colorWhite: #FFF;
 $colorWhite-08: rgba(255, 255, 255, 0.8);
 $colorWhite-09: rgba(255, 255, 255, 0.9);
@@ -28,10 +28,10 @@ $scrollbarHover: #004683;
 // Dégradés couleurs
 $gradientColorDarkBlueToBlue: linear-gradient(90deg, $colorDarkBlue 0.6%, $colorBlue 100%);
 
-// Fonts 
+// Fonts
 $primaryFont: Raleway, Arial, sans-serif;
 
-//Height and Width
+// Height and Width
 $sideBarWidth: 400px;
 $topBarHeight: 80px;
 
@@ -55,4 +55,3 @@ $topBarHeight: 80px;
   scrollbarHover: $scrollbarHover;
   gradientColorBlue: $gradientColorDarkBlueToBlue;
 }
-  
