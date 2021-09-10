@@ -1,11 +1,17 @@
 # Web App
 
+## Create 
 Create a file ".env" and copy ".env.example" to ".env"
 
-Build & Exec our Project : 
+## Build : 
 docker-compose -f docker-compose-local.yml build
 
-Exec our Project : 
+## Execute : 
 docker-compose -f docker-compose-local.yml up
 
-Port Localhost 3000
+## Soft & Lib Needed : 
+- node (ver. 12.19.1 - https://github.com/nvm-sh/nvm#installing-and-updating) 
+- npm (ver. 6.14.8)
+
+
+*Port Localhost 3000*

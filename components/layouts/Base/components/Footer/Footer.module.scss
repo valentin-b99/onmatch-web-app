@@ -1,0 +1,12 @@
+.wrapper {
+  width: 100%;
+  background-color: #F5F5F5;
+  color: #9D9D9D;
+  padding: 10px 35px;
+  display: -moz-box;
+  display: flex;
+  -moz-box-pack: justify;
+  justify-content: space-between;
+  -moz-box-align: center;
+  align-items: center;
+}

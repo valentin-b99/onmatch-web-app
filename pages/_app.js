@@ -1,7 +1,21 @@
-import '../styles/globals.css'
+import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
 
-function MyApp({ Component, pageProps }) {
-  return <Component {...pageProps} />
-}
+import '../styles/globals.scss';
 
-export default MyApp
+const App = ({ Component, pageProps }) => {
+  const router = useRouter();
+  const [previousPath, setPreviousPath] = useState(null);
+  const [currentPath, setCurrentPath] = useState(null);
+
+  useEffect(() => {
+    setPreviousPath(currentPath);
+    setCurrentPath(router.pathname);
+  }, [router.pathname]);
+
+  return (
+    <Component {...pageProps} previousPath={previousPath} />
+  );
+};
+
+export default App;
