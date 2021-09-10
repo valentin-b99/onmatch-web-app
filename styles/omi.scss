@@ -1,16 +1,16 @@
 @font-face {
   font-family: 'OnMatchIcon';
-  src:  url('/fonts/OnMatchIcon/OnMatchIcon.eot?ws60bh');
-  src:  url('/fonts/OnMatchIcon/OnMatchIcon.eot?ws60bh#iefix') format('embedded-opentype'),
-    url('/fonts/OnMatchIcon/OnMatchIcon.ttf?ws60bh') format('truetype'),
-    url('/fonts/OnMatchIcon/OnMatchIcon.woff?ws60bh') format('woff'),
-    url('/fonts/OnMatchIcon/OnMatchIcon.svg?ws60bh#OnMatchIcon') format('svg');
+  src:  url('/fonts/OnMatchIcon/OnMatchIcon.eot?hpybpq');
+  src:  url('/fonts/OnMatchIcon/OnMatchIcon.eot?hpybpq#iefix') format('embedded-opentype'),
+    url('/fonts/OnMatchIcon/OnMatchIcon.ttf?hpybpq') format('truetype'),
+    url('/fonts/OnMatchIcon/OnMatchIcon.woff?hpybpq') format('woff'),
+    url('/fonts/OnMatchIcon/OnMatchIcon.svg?hpybpq#OnMatchIcon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
 }
 
-[class^="omi-"], [class*=" omi-"] {
+i[class^="omi-"], i[class*=" omi-"] {
   /* use !important to prevent issues with browser extensions that change fonts */
   font-family: 'OnMatchIcon' !important;
   speak: never;
@@ -39,4 +39,34 @@
 }
 .omi-books:before {
   content: "\e904";
+}
+.omi-times:before {
+  content: "\e905";
+}
+.omi-eye:before {
+  content: "\e906";
+}
+.omi-paper-clip:before {
+  content: "\e907";
+}
+.omi-map-point:before {
+  content: "\e908";
+}
+.omi-play:before {
+  content: "\e909";
+}
+.omi-pen:before {
+  content: "\e90a";
+}
+.omi-star:before {
+  content: "\e90b";
+}
+.omi-left-arrow:before {
+  content: "\e90c";
+}
+.omi-video-camera:before {
+  content: "\e90d";
+}
+.omi-add-rounded:before {
+  content: "\e90e";
 }

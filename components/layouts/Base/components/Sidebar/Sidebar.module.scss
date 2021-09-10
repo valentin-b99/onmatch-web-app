@@ -27,20 +27,35 @@
       .iconLinks {
         font-size: 23px;
 
-        a {
-          transition: color 0.25s ease-in;
-        }
-
-        a:hover {
-          color: $colorWhite-09;
+        a:not(:last-child) {
+          margin-right: 10px;
         }
       }
     }
 
-    .profile {
+    a {
+      transition: color 0.25s ease-in;
+    }
+
+    a:hover {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .profile,
+    .backToPrevious {
       display: flex;
       align-items: center;
       height: 100%;
+    }
+
+    .backToPrevious {
+      a {
+        display: flex;
+      }
+
+      i {
+        font-size: 21px;
+      }
     }
 
     img {
