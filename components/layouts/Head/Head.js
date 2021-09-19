@@ -2,9 +2,8 @@ import { useRouter } from 'next/router';
 import { NextSeo } from 'next-seo';
 import mergeDeepRight from 'ramda/src/mergeDeepRight';
 
-import styles from '../../../styles/_variables.module.scss';
-import { createFullUrl, isValidUrl } from '../../../utils/routeTools';
-import Config from '../../../config';
+import styles from 'styles/_variables.module.scss';
+import { createFullUrl, isValidUrl } from 'utils/routeTools';
 
 
 const Head = ({
@@ -28,7 +27,7 @@ const Head = ({
       nofollow={noIndexAndFollow}
       // eslint-disable-next-line max-len
       description={description || "Trouvez un job sans stress !\nOnMatch est une application visant à faciliter le recrutement en entreprise. Accédez à notre CVthèque et aux multiples offres d'emploi afin de trouver ce qui vous correspond le mieux."}
-      canonical={Config.host}
+      canonical={process.env.HOST_URL}
       openGraph={mergeDeepRight({
         url: url && isValidUrl(url) ? url : createFullUrl(url ?? router.asPath.substr(0, router.asPath.indexOf('#'))),
         title: title ? `OnMatch | ${title}` : 'OnMatch',
@@ -76,7 +75,7 @@ const Head = ({
         },
         {
           name: 'msapplication-starturl',
-          content: Config.host,
+          content: process.env.HOST_URL,
         },
         ...additionalMetaTags,
       ]}
