@@ -7,8 +7,8 @@ Web version of the OnMatch's product.
 <br/>
 
 
-## Soft required : 
-- node (ver. 12.19.1 - https://github.com/nvm-sh/nvm#installing-and-updating) 
+## Soft required :
+- node (ver. 12.19.1 - https://github.com/nvm-sh/nvm#installing-and-updating)
 - npm (ver. 6.14.8)
 
 <br/>
@@ -30,35 +30,25 @@ Web version of the OnMatch's product.
 <br/>
 
 ## Start the project in local with docker
-### Edit .env file 
+### Edit .env file
 Copy `.env.example` file to `.env` and replace variables.
 
-### Edit config file
-If needed, edit variables of the `config.js` file.
-
-**Mind to not push theses changes!**
-
-### Build : 
+### Build :
 `docker-compose -f docker-compose-local.yml build`
 
-### Execute : 
+### Execute :
 `docker-compose -f docker-compose-local.yml up`
 
 <br/>
 
 ## Start the project in local without docker
-### Edit .env file 
+### Edit .env file
 Copy `.env.example` file to `.env` and replace variables.
 
-### Edit config file
-If needed, edit variables of the `config.js` file.
-
-**Mind to not push theses changes!**
-
-### Install : 
+### Install :
 `npm install`
 
-### Execute : 
+### Execute :
 `npm run dev`
 
 <br/>
@@ -79,8 +69,8 @@ http://localhost:3000/
 
 ## Git Hooks
 ### pre-commit
-npx lint-staged
+`npx lint-staged`
 > Run `eslint --fix` commad on all `.js` & `.jsx` files
 
 ### pre-push
-npm test
+`npm test`
