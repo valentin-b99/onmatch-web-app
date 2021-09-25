@@ -30,11 +30,11 @@ a {
     position: absolute;
     top: $topBarHeight;
     left: $sideBarWidth;
-    width: calc(100% - $sideBarWidth);
+    width: calc(100% - #{$sideBarWidth});
 
     display: flex;
     flex-flow: column;
-    height: calc(100% - $topBarHeight);
+    height: calc(100% - #{$topBarHeight});
 
     .page-content {
       flex-grow: 1;
