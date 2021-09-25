@@ -1,15 +1,15 @@
-version: '3.7'
+version: '3.3'
 
 services:
-  web-app:
+  panel.onmatch.fr:
     build:
-      context: .
-      dockerfile: ./docker/Dockerfile
+      context: ./docker
       args:
         - NODE_ENV=production
         - PORT=80
-    image: web-app:prod
-    container_name: web-app
+    image: panel.onmatch.fr
+    container_name: panel.onmatch.fr
+    restart: always
     networks:
       - traefik
     labels:
