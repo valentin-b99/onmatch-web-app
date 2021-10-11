@@ -1,7 +1,7 @@
 import join from 'url-join';
 
 
-export const createFullUrl = route => join(process.env.HOST_URL, route);
+export const createFullUrl = route => join(process.env.NEXT_PUBLIC_HOST_URL, route);
 
 export const isValidUrl = str => {
   const pattern = new RegExp('^(https?:\\/\\/)?' // protocol

@@ -27,7 +27,7 @@ const Head = ({
       nofollow={noIndexAndFollow}
       // eslint-disable-next-line max-len
       description={description || "Trouvez un job sans stress !\nOnMatch est une application visant à faciliter le recrutement en entreprise. Accédez à notre CVthèque et aux multiples offres d'emploi afin de trouver ce qui vous correspond le mieux."}
-      canonical={process.env.HOST_URL}
+      canonical={process.env.NEXT_PUBLIC_HOST_URL}
       openGraph={mergeDeepRight({
         url: url && isValidUrl(url) ? url : createFullUrl(url ?? router.asPath.substr(0, router.asPath.indexOf('#'))),
         title: title ? `OnMatch | ${title}` : 'OnMatch',
@@ -75,7 +75,7 @@ const Head = ({
         },
         {
           name: 'msapplication-starturl',
-          content: process.env.HOST_URL,
+          content: process.env.NEXT_PUBLIC_HOST_URL,
         },
         ...additionalMetaTags,
       ]}
@@ -92,7 +92,7 @@ const Head = ({
         },
         {
           rel: 'manifest',
-          href: '/manifest.json',
+          href: createFullUrl('/manifest.json'),
         },
         ...additionalLinkTags,
       ]}

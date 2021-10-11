@@ -1,7 +1,7 @@
 import LayoutRegister from 'components/register/register';
 
 const Register = () => (
-    <LayoutRegister/>
-)
+  <LayoutRegister/>
+);
 
 export default Register;

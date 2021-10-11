@@ -1,7 +1,7 @@
 import LayoutLogin from 'components/login/login';
 
 const Login = () => (
-    <LayoutLogin/>
-)
+  <LayoutLogin/>
+);
 
 export default Login;
