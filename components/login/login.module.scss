@@ -22,20 +22,17 @@
 .logoPrimary {
     position: absolute;
     max-width: 50%;
-    max-height: 70%;
-    left: 30%;
+    max-height: 85%;
+    left: 26%;
     top: 105px;
     opacity: 0.4;
 }
 
 .cardLogin {
-    position: absolute;
     max-width: 384px;
     max-height: 447px;
     width: 100%;
     height: 100%;
-    left: 40%;
-    top: 28%;
     background: #EEEEEE;
     box-shadow: 0px 0px 100px #090723;
     border-radius: 5px;
@@ -75,8 +72,10 @@
     width: 100%;
     height: 100%;
     background: #17C7FF;
-    box-shadow: 0px 0px 30px rgba(16, 14, 45, 0.3);
     border-radius: 50px;
+    border: none;
+    box-shadow: none;
+
     font-family: Poppins;
     font-style: normal;
     font-weight: 600;
@@ -84,6 +83,17 @@
     line-height: 24px;
     color: #F0EFFF;
 }
+
+.btnLogin:hover, .formContent2:hover, .actionicon:hover, .btnRegister:hover {
+    cursor: pointer;
+}
+
+.btnLogin:hover {
+    background-color: #ffffff;
+    color: #17C7FF;
+    border-color: #17C7FF;
+}
+
 
 .formBorder {
     background: #004E92;
@@ -102,7 +112,15 @@
     background: transparent;
     border: none;
     outline: none;
-    padding-top: 14px;
+    color: #5984AA;
+    padding-top: 30px;
+    width: 100%;
+}
+
+.formContent2 {
+    background: transparent;
+    border: none;
+    outline: none;
     color: #5984AA;
     padding-top: 30px;
 }
@@ -115,11 +133,26 @@
     display: block ruby;
     font-family: Poppins;
     font-style: normal;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 19px;
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-feature-settings: 'pnum' on, 'lnum' on;
+    color: #5984AA;
+    padding-top: 10px;
+}
+
+.oneLineDisplayingOther {
+    display: block ruby;
+    font-family: Poppins;
+    font-style: normal;
     font-weight: 500;
     font-size: 14px;
     line-height: 21px;
     color: #5984AA;
-    padding-top: 10px;
+    letter-spacing: 0px;
 }
 
 .imgFormat {
@@ -128,17 +161,15 @@
 }
 
 .btnConnextion {
-    padding-top: 60px;
+    padding-top: 40px;
+    height: 100px;
 }
 
 .cardRegister {
-    position: absolute;
     max-width: 384px;
     max-height: 82px;
     width: 100%;
     height: 100%;
-    left: 40%;
-    top: 80%;
     background: #EEEEEE;
     box-shadow: 0px 0px 100px #090723;
     border-radius: 5px;
@@ -151,6 +182,7 @@
     color: #004E92;
     padding-left: 10px;
     display: flex;
+    margin-top: 15px;
 }
 
 .divRegister {
@@ -161,7 +193,12 @@
     border: none;
 }
 
+.loginRegrouped {
+    position: absolute;
+    left:40%;
+    top:23%;
+}
+
 .logo2 {
     text-align: center;
-    padding-top: 190px;
 }
