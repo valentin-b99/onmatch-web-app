@@ -1,13 +1,28 @@
+import { useRouter } from 'next/router';
 import { useState } from 'react';
-import css from './register.module.scss'
+import css from './register.module.scss';
 
-function Register(props) {
+const Register = ({ Strapi }) => {
+  const router = useRouter();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [passwordCheck, setPasswordCheck] = useState("");
 
-    function submitForm(event) {
-        event.preventDefault();
+    const submitForm = async event => {
+      event.preventDefault();
+
+      if (password !== passwordCheck) {
+        console.error('pas même mdp');
+        return;
+      }
+
+      const { user } = await Strapi.register({ email, password });
+      if (user) {
+        Strapi.setUser(user);
+        router.push('/', '/');
+      } else {
+        console.error('ca marche pas');
+      }
     }
 
     return (

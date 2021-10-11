@@ -1,7 +1,7 @@
 import LayoutRegister from 'components/register/register';
 
-const Register = () => (
-  <LayoutRegister/>
+const Register = ({ Stapi }) => (
+  <LayoutRegister Strapi={Stapi} />
 );
 
 export default Register;
