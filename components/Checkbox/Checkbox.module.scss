@@ -1,0 +1,46 @@
+@import '~/styles/_variables.module.scss';
+
+
+.checkbox {
+
+    display: flex;
+    
+    input[type="checkbox"] {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border: 1px solid rgba(68, 68, 68, 0.8);
+        box-sizing: border-box;
+        border-radius: 3px;
+
+        &:checked{
+            align-items: center;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-image: url(/svg/checkbox/CheckBoxChecked.svg);
+            border: 1px solid rgba(23, 199, 255, 0.8);
+        }
+    }
+
+    label {
+        font-family: Poppins;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 14px;
+        line-height: 21px;
+        align-items: center;
+        color: rgba(68, 68, 68, 0.8);
+        margin-top: 3.5px;
+    }
+
+    input[type="checkbox"]:checked + label {
+        font-family: Poppins;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 21px;
+        color: rgba(23, 199, 255, 0.8);
+    }
+}
