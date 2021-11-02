@@ -1,9 +1,8 @@
 @import '~/styles/_variables.module.scss';
 
-.textarea {
+.textLabel {
   position: absolute;
   left: 15px;
-  right: 15px;
   top: 14px;
   bottom: 10px;
 
@@ -16,9 +15,38 @@
   color: #5984AA;
   background: none;
   border: none;
+
 }
 
-.textunderline {
+.textArea {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  top: 14px;
+  bottom: 10px;
+
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 21px;
+ 
+  color : #5984AA;
+  background: none;
+  border: none;
+
+  &:not(:placeholder-shown) + .textLabel { //todo : Faire animation
+    top: 6px;
+    bottom: 30px;
+  
+    padding-top: 0px;
+    
+    font-size: 9px;
+    line-height: 13px;
+  }
+}
+
+.textUnderline {
   position: absolute;
   width: 324px;
   height: 1px;
@@ -26,12 +54,4 @@
   top: 41px;
 
   background: #004E92;
-}
-
-.textarea:focus {
-  top: 0px;
-  bottom: 33px;
-
-  font-size: 10px;
-  line-height: 12px;
 }

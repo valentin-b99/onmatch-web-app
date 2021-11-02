@@ -1,18 +1,22 @@
-/* eslint-disable no-console */
+/* eslint-disable jsx-a11y/label-has-associated-control */
 import css from './textarea.module.scss';
 
 const TextArea = ({
-  placeholder,
   title,
+  label,
+  id,
 }) => (
   <div>
-    <textarea className={css.textarea}
-      placeholder={placeholder}
+    <textarea className={css.textArea}
+      placeholder=""
       title={title} 
+      id={id}
     />
-    <textunderline className={css.textunderline}/>
+    <label className={css.textLabel}>
+      {label}
+    </label>
+    <textunderline className={css.textUnderline}/>
   </div>
 );
-
 
 export default TextArea;
