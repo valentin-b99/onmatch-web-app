@@ -1,0 +1,68 @@
+@import '~/styles/_variables.module.scss';
+@import '../textarea/textarea.module.scss';
+
+.lightTextArea {
+  top: 14px;
+  bottom: 10px;
+
+  padding-top: 12px;
+  padding-left: 10px;
+
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 21px;
+
+  color: #17C7FF;
+  background: none;
+  border: none;
+}
+
+.lightTextLabel {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  top: 1px;
+  bottom: 30px;
+
+  padding-top: 0px;
+  
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 9px;
+  line-height: 13px;
+
+  color: #17C7FF;
+  background: none;
+  border: none;
+}
+
+.lightTextUnderline {
+  position: absolute;
+  width: 324px;
+  height: 1px;
+  left: 0px;
+  top: 41px;
+
+  background: #17C7FF;
+}
+
+.roundTextZone {
+  width: 1344px;
+  height: 36px;
+
+  padding-top: 9px;
+  padding-left: 11px;
+  
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 21px;
+
+  background: #FFFFFF;
+  border-radius: 18px;
+  color : #444;
+}
