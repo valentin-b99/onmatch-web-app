@@ -1,10 +1,13 @@
 import css from './card.module.scss';
 
-const TextArea = ({
+const Card = ({
   border,
   id,
 }) => (
-  <div className={css.card} border={border} id={id}/>
+  <div 
+    className={css.card} 
+    id={id} 
+    style={border ? { border: '1px solid black' } : null} />
 );
 
-export default TextArea;
+export default Card;
