@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types'
 import styles from './Checkbox.module.scss'
+
 const Checkbox = ({label, checked}) => {
     
     const handleCheckboxChange = (event) => {
