@@ -201,3 +201,37 @@ margin: 0px 10px;
     cursor: pointer;
 }
 
+@media only screen and (max-width: 810px) {
+    .cardRegister {
+        width: 550px;
+        left: 16%;
+    }
+
+    .registerForm {
+        width: 490px;
+    }
+
+    .termsText {
+        font-size: 10px;
+    }
+}
+
+@media only screen and (max-width: 375px) {
+    .registerTitle {
+        font-size: 18px;
+    }
+
+    .cardRegister {
+        width: 340px;
+        left: 5%;
+        top: 100px;
+    }
+
+    .registerForm {
+        width: 280px;
+    }
+
+    .termsText {
+        font-size: 6px;
+    }
+}

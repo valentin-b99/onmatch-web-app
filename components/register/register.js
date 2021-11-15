@@ -31,19 +31,19 @@ const Register = ({ Strapi }) => {
         <form onSubmit={submitForm}>
           <div className={css.cardRegister}>
             <div className={css.stepper}>
-              <button type="button" className={css.stepperButton} onClick={() => console.log('TODO: Goto step 1')}>
+              <button type="button" className={css.stepperButton}>
                 <img src="/imgs/register/Step_1.png" alt=""/>
               </button>
               <img src="/imgs/register/Rectangle.png" alt=""/>
-              <button type="button" className={css.stepperButton} onClick={() => console.log('TODO: Goto step 2')}>
+              <button type="button" className={css.stepperButton}>
                 <img src="/imgs/register/Step_2.png" alt=""/>
               </button>
               <img src="/imgs/register/Rectangle.png" alt=""/>
-              <button type="button" className={css.stepperButton} onClick={() => console.log('TODO: Goto step 3')}>
+              <button type="button" className={css.stepperButton}>
                 <img src="/imgs/register/Step_3.png" alt=""/>
               </button>
               <img src="/imgs/register/Rectangle.png" alt=""/>
-              <button type="button" className={css.stepperButton} onClick={() => console.log('TODO: Goto step 4')}>
+              <button type="button" className={css.stepperButton}>
                 <img src="/imgs/register/Step_4.png" alt=""/>
               </button>
             </div>
@@ -101,7 +101,7 @@ const Register = ({ Strapi }) => {
                 </div>
               </div>
               <div className={css.redirectFrame}>
-                <button type="button" className={css.redirectText} onClick={() => console.log('redirect. login')}>
+                <button type="button" className={css.redirectText} onClick={() => router.push("/login")}>
                   J’ai déjà un compte
                 </button>
               </div>

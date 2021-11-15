@@ -20,10 +20,25 @@ const Login = ({ Strapi }) => {
     }
   };
 
+  const redirectOnMatch = () => {
+    const url = 'https://onmatch.fr/';
+    router.push(url);
+  };
+
+  const redirectForgetPassword = () => {
+    const url = '/forgetPassword';
+    router.push(url);
+  };
+
+  const redirectRegister = () => {
+    const url = '/register';
+    router.push(url);
+  };
+
   return (
     <div className={css.backgroundColor}>
       <img className={css.logoPrimary} src="/imgs/logo/LogoOnMatchLoginPage.png" alt="" />
-      <button type="button" className={css.actionicon} onClick={() => console.log('TODO: rediriger vers Onmatch.fr')}>
+      <button type="button" className={css.actionicon} onClick={redirectOnMatch}>
           <img src="/imgs/login/Action-icon.png" alt="" />
       </button>
       <div className={css.loginRegrouped}>
@@ -63,7 +78,7 @@ const Login = ({ Strapi }) => {
                   <button
                     type="button"
                     className={css.formContent2}
-                    onClick={() => console.log('TODO: Mot de passe oublié')}
+                    onClick={redirectForgetPassword}
                   >
                     Mot de passe oublié ?
                   </button>
@@ -79,7 +94,7 @@ const Login = ({ Strapi }) => {
         <div className={css.cardRegister}>
           Créer un compte OnMatch.
           <div className={css.divRegister}>
-            <button type="submit" className={css.btnRegister}>
+            <button type="button" className={css.btnRegister} onClick={redirectRegister}>
               <img src="/imgs/login/btnRegister.png" alt="" />
             </button>
           </div>
