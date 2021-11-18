@@ -26,10 +26,11 @@
     "@sentry/nextjs": "^6.12.0",
     "next": "^11.1.2",
     "next-seo": "^4.26.0",
+    "prop-types": "^15.7.2",
     "ramda": "^0.27.1",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
-    "react-onclickoutside": "^6.12.0",
+    "react-use": "^17.3.1",
     "sass": "^1.38.2",
     "strapi-sdk-js": "^1.0.2",
     "url-join": "^4.0.1"
