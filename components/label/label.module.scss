@@ -1,0 +1,29 @@
+@import '~/styles/_variables.module.scss';
+
+.Label {
+
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 13px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    
+    .labelNormal {
+        border: 2px solid $colorBlueLight;
+        box-sizing: border-box;
+        border-radius: 100px;
+        width: 200px;
+        height: 40px;
+        padding-top: 10px;
+    }
+
+    .labelSmall {
+        border: 2px solid $colorBlueLight;
+        box-sizing: border-box;
+        border-radius: 100px;
+        padding: 6px 15px 6px 15px;
+    }
+}
