@@ -66,12 +66,12 @@
             }
         }
         &:disabled + label{
-          color: silver;
+          color: $colorGreyMiddle;
           &:after{
             box-shadow:
             0 0 0 1px $input-border-color inset,
-            0 0 0 $input-radio-size silver inset,
-            0 0 0 0 silver inset;
+            0 0 0 $input-radio-size $colorGreyMiddle inset,
+            0 0 0 0 $colorGreyMiddle inset;
           }
         }
 
