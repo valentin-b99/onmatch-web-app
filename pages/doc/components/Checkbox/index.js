@@ -2,12 +2,12 @@ import { useState } from 'react';
 import Checkbox from 'components/Checkbox/Checkbox';
 
 const checkbox = () => {
-    //Create a state for 3 checkboxes
+
     const [checked, setChecked] = useState(false);
     const [checked2, setChecked2] = useState(true);
     const [checked3, setChecked3] = useState(false);
     
-    //Create a onChange function for each checkbox
+
     const onChange = () => {
         setChecked(!checked);
     };
