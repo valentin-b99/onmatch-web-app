@@ -1,10 +1,21 @@
 @import '~/styles/_variables.module.scss';
 
-.avatar {
-  width: 100px;
-  height: 100px;
+
+%avatar {
   border-radius: 50%;
   position: relative;
+}
+
+.avatar-small {
+  @extend %avatar;
+  width: 100px;
+  height: 100px;
+}
+  
+.avatar-large {
+  @extend %avatar;
+  width: 125px;
+  height: 125px;
 }
 
 .badge {
@@ -14,7 +25,26 @@
   width: 20%;
   height: 20%;
   border-radius: 50%;
-  background: #4AD082;
+}
+
+.statusConnected {
+  //@extend %badge;
+  background: $colorGreen;
+}
+
+.statusAbsent {
+  //@extend %badge;
+  background: $colorOrange;
+}
+
+.statusBusy {
+  //@extend %badge;
+  background: $colorRed;
+}
+
+.statusDisonnected {
+  //@extend %badge;
+  background: $colorGreyLight;
 }
 
 .edit {
