@@ -1,0 +1,79 @@
+@import'~/styles/_variables.module.scss';
+
+.wrapper {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: $sideBarWidth;
+  height: 100%;
+  background-color: $colorWhite;
+
+  z-index: 10;
+
+  .top {
+    width: 100%;
+    height: $topBarHeight;
+    background: $gradientColorDarkBlueToBlue;
+
+    padding: 15px;
+
+    color: $colorWhite-08;
+
+    &.recruiter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .iconLinks {
+        font-size: 23px;
+
+        a:not(:last-child) {
+          margin-right: 10px;
+        }
+      }
+    }
+
+    a {
+      transition: color 0.25s ease-in;
+    }
+
+    a:hover {
+      color: $colorWhite-09;
+    }
+
+    .profile,
+    .backToPrevious {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .backToPrevious {
+      a {
+        display: flex;
+      }
+
+      i {
+        font-size: 21px;
+      }
+    }
+
+    img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 26px;
+      margin-left: 20px;
+    }
+  }
+
+  .sidebarContent {
+    padding: 10px;
+
+    overflow: hidden visible;
+  }
+}

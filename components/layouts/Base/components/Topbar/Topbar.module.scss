@@ -1,0 +1,21 @@
+@import'~/styles/_variables.module.scss';
+
+.wrapper {
+  position: fixed;
+  top: 0;
+  left: $sideBarWidth;
+  width: 100%;
+  height: $topBarHeight;
+  background-color: $colorWhite;
+  padding: 20px 35px;
+
+  z-index: 10;
+
+  h3 {
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    color: $colorDarkGrey;
+  }
+}

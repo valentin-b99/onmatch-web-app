@@ -1,0 +1,29 @@
+@import '_variables.module.scss';
+
+::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track {
+  background-color: $colorGreyExtraLight;
+}
+::-webkit-scrollbar-track:hover {
+  cursor: default;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  border: 3px solid rgba(0, 0, 0, 0);
+  background-clip: padding-box;
+  -webkit-border-radius: 7px;
+  background-color: $colorBlue;
+  -webkit-box-shadow: inset -1px -1px 0px rgba(0, 0, 0, 0.05), inset 1px 1px 0px rgba(0, 0, 0, 0.05);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: $colorDarkBlue;
+}
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #004E92 transparent;
+}

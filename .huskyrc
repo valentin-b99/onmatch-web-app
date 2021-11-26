@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "pre-commit": "./hooks/pre-commit.sh",
+    "pre-push": "./hooks/pre-push.sh"
+  }
+}

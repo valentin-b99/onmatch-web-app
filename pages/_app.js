@@ -1,0 +1,40 @@
+import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
+import Strapi from 'strapi-sdk-js';
+
+import '../styles/globals.scss';
+
+// eslint-disable-next-line no-unused-vars
+const PATHNAME_LOGIN_NOT_REQUIRED = ['/login', '/register'];
+
+const App = ({ Component, pageProps }) => {
+  const router = useRouter();
+  const [previousPath, setPreviousPath] = useState(null);
+  const [currentPath, setCurrentPath] = useState(null);
+
+  const strapi = new Strapi({
+    url: process.env.NEXT_PUBLIC_API_URL,
+    store: {
+      key: 'strapi_jwt',
+      useLocalStorage: true,
+    },
+    axiosOptions: {},
+  });
+
+  useEffect(() => {
+    /* if (!strapi?.user && !PATHNAME_LOGIN_NOT_REQUIRED.includes(router.pathname)) {
+      router.push('/login', '/login');
+    } */
+  }, [strapi]);
+
+  useEffect(() => {
+    setPreviousPath(currentPath);
+    setCurrentPath(router.pathname);
+  }, [router.pathname]);
+
+  return (
+    <Component {...pageProps} previousPath={previousPath} Strapi={strapi} />
+  );
+};
+
+export default App;
