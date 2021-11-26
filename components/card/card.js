@@ -2,12 +2,11 @@ import css from './card.module.scss';
 
 const Card = ({
   border,
-  id,
+  children,
 }) => (
-  <div 
-    className={css.card} 
-    id={id} 
-    style={border ? { border: '1px solid black' } : null} />
+  <div className={css[`card-${border ?? 'noborder'}`]}>
+    {children}
+  </div>
 );
 
 export default Card;
