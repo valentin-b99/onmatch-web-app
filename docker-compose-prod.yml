@@ -20,6 +20,8 @@ services:
       - "traefik.http.routers.panel-prod.tls=true"
     env_file:
       - .env
+    volumes:
+      - .:/src
 
 networks:
   traefik:
