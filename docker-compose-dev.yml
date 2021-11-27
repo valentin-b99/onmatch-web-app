@@ -21,6 +21,8 @@ services:
       - "traefik.http.routers.panel-dev.middlewares=dev-auth"
     env_file:
       - .env
+    volumes:
+      - .:/src
 
 networks:
   traefik:
