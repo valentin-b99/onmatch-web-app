@@ -10,10 +10,10 @@ EXPOSE ${PORT}
 WORKDIR /src
 
 # Installing dependencies
-COPY package*.json .
+COPY package*.json ./
 RUN npm install
 
 # Copying source files
-COPY . .
+COPY ./ ./
 
 CMD sh docker/docker.sh
