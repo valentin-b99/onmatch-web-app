@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import Strapi from 'strapi-sdk-js';
-
+import { wrapper } from '../redux/store';
 import '../styles/globals.scss';
 
 // eslint-disable-next-line no-unused-vars
@@ -37,4 +37,4 @@ const App = ({ Component, pageProps }) => {
   );
 };
 
-export default App;
+export default wrapper.withRedux(App);
