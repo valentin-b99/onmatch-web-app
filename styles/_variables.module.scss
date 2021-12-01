@@ -1,3 +1,5 @@
+@import 'fonts.module.scss';
+
 // Couleurs
 $colorWhite: #FFF;
 $colorWhite-08: rgba(255, 255, 255, 0.8);
@@ -29,7 +31,7 @@ $scrollbarHover: #004683;
 $gradientColorDarkBlueToBlue: linear-gradient(90deg, $colorDarkBlue 0.6%, $colorBlue 100%);
 
 // Fonts
-$primaryFont: Raleway, Arial, sans-serif;
+$primaryFont: Poppins, Arial, sans-serif;
 
 // Height and Width
 $sideBarWidth: 400px;
