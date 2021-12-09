@@ -1,15 +1,15 @@
 @import '~/styles/_variables.module.scss';
 
 .radioButton {
-    $input-radio-size: 25px;
-    $input-border-color:#ccc;
+    $input-radio-size: 20px;
+    $input-border-color: $colorGreylightShade;
 
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
     font-size: 14px;
     line-height: 21px;
-    color: rgba(68, 68, 68, 0.8);
+    color: $colorGrey-08;
     %transition{
     transition:.3s;
     }
@@ -67,6 +67,7 @@
         }
         &:disabled + label{
           color: $colorGreyMiddle;
+          opacity: 0.5;
           &:after{
             box-shadow:
             0 0 0 1px $input-border-color inset,

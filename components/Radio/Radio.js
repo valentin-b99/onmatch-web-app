@@ -4,7 +4,14 @@ import style from './Radio.module.scss';
 const Radio = ({ isSelected, isDisabled, label, id, changed, value }) => {
     return (
         <div className={style.radioButton}>
-            <input id={id} onChange={changed} value={value} type="radio" checked={isSelected} disabled={isDisabled}/>
+            <input
+            id={id}
+            onChange={changed}
+            value={value}
+            type="radio"
+            checked={isSelected}
+            disabled={isDisabled}
+            />
             <label htmlFor={id}>{label}</label>
         </div>
     );
