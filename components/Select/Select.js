@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 import { useClickAway } from 'react-use';
 import styles from 'components/Select/Select.module.scss';
 
-const Select = ({ selected, setSelected, Items }) => {
+const Select = ({ selected, setSelected, items }) => {
   const [isActive, setIsActive] = useState(false);
   const ref = useRef(null);
   useClickAway(ref, () => {
