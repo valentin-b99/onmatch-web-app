@@ -4,8 +4,8 @@ const Sitemap = () => {};
 
 export const getServerSideProps = ({ res }) => {
   const baseUrl = {
-    development: 'http://localhost:3000',
-    //production: 'https://', Je sais pas l'url de production
+    development: process.env.NEXT_PUBLIC_HOST_URL,
+    production: process.env.NEXT_PUBLIC_HOST_URL,
   }[process.env.NODE_ENV];
 
   const staticPages = fs
@@ -13,8 +13,9 @@ export const getServerSideProps = ({ res }) => {
     .filter(staticPage => ![
         '_app.js',
         'sitemap.xml.js',
+        'doc',
       ].includes(staticPage))
-    .map(staticPagePath => `${baseUrl}/${staticPagePath}`);
+    .map(staticPagePath => `${baseUrl}${staticPagePath}`);
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
