@@ -12,7 +12,7 @@ const Card = ({
   border,
   children,
 }) => (
-  <div className={`${css.card} ${border ? css[`border${border}`] : ''}`}>
+  <div className={`${css.card} ${border ? `${css.border} ${css[`${border}`]}` : ''}`}>
     {children}
   </div>
 );

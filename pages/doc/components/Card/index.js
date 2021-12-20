@@ -1,16 +1,16 @@
-import LayoutCard from 'components/card/card';
+import DocCard from 'components/card/card';
 
 const Card = () => (
   <>
-    <LayoutCard/>
+    <DocCard/>
 
-    <LayoutCard border="Black">
+    <DocCard border="black">
       Black bordered card
-    </LayoutCard>
+    </DocCard>
 
-    <LayoutCard border="BlueLight">
+    <DocCard border="blueLight">
       Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-    </LayoutCard>
+    </DocCard>
   </>
 );
 
