@@ -1,4 +1,5 @@
 {
+  "ignorePatterns": ["/pages/doc/**"],
   "parser": "babel-eslint",
   "parserOptions": {
     "allowImportExportEverywhere": false,

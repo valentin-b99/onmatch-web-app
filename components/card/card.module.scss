@@ -2,13 +2,10 @@
 
 .card {
   position: relative;
-  width: 379px;
-  height: 110.78px;
+  // padding
 
-  background-color: $colorWhite;
-  box-shadow: 0px 2px 5px $colorBlack;
   border-radius: 5px;
-  
+
   &.border {
     border-width: 1px;
     border-style: solid;
@@ -21,6 +18,39 @@
     }
     &.blueLight {
       border-color: $colorBlueLight;
+    }
+  }
+
+  &.bg {
+    &White {
+      background-color: $colorWhite;
+    }
+    &GreyLight {
+      background-color: $colorGreyLight;
+    }
+  }
+
+  &.shadow {
+    &Light {
+      box-shadow: 0px 2px 5px $colorBlack-05;
+    }
+    &Strong {
+      box-shadow: 0px 5px 25px $colorBlack-05;
+    }
+  }
+
+  &.padding- {
+    &9-12 {
+      padding: 9px 12px;
+    }
+    &12-14 {
+      padding: 12px 14px;
+    }
+    &15-20 {
+      padding: 15px 20px;
+    }
+    &28-28 {
+      padding: 28px 28px;
     }
   }
 }
