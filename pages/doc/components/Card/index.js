@@ -1,7 +1,7 @@
 import Card from 'components/card/card';
 
 const DocCard = () => (
-  <div style={{ maxWidth: 400, margin: '50px auto' }}>
+  <div style={{     maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
       <Card/>
     </div>
