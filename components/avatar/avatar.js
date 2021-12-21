@@ -8,34 +8,30 @@ import css from './avatar.module.scss';
  * @param {string} size - Define avatar's size (small => [100x100]px || large => [125x125]px).
  * @param {string} status - Define badge's status (Connected/Absent/Busy/Disconnected) & color (green/yellow/red/grey).
  * @param {string} handleEdit - Set an edit button and call it function.
- * 
+ *
  * @todo function handleEdit
 */
 
 const Avatar = ({
   src,
   name,
-  size,
+  size = 'small',
   status,
   handleEdit,
 }) => (
   <div>
-    { size  
-      && <div className={css[`avatar-${size}`]}>
-        <img className={css[`avatar-${size}`]} src={src} name={name} alt={name}/>
-        { status 
-          && <button className={`${css.badge} ${css[`status${status}`]}`} type="button">
-            &nbsp;
+    {size && (
+      <div className={`${css.avatar} ${css[size]}`}>
+        <img src={src} name={name} alt={name}/>
+        {status && <span className={`${css.status} ${css[status]}`} />}
+        {handleEdit && (
+          <button type="button" className={css.edit} onClick={handleEdit}>
+            E
+            {/* TODO replace by icon */}
           </button>
-        }
-        {
-          handleEdit
-          && <button className={css.edit} type="button">
-            E 
-          </button>
-        }
+        )}
       </div>
-    }
+    )}
   </div>
 );
 
