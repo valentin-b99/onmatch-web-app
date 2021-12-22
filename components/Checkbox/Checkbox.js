@@ -25,7 +25,7 @@ const Checkbox = ({ label, isChecked, name, isDisabled, onChange }) => {
 Checkbox.propTypes = {
     label: PropTypes.string.isRequired,
     isChecked: PropTypes.bool.isRequired,
-    id: PropTypes.string.isRequired,
+    name: PropTypes.string.isRequired,
     isDisabled: PropTypes.bool.isRequired,
     onChange: PropTypes.func.isRequired,
 };

@@ -17,11 +17,12 @@ const checkbox = () => {
     const onChange3 = () => {
         setChecked3(!checked3);
     };
+
     return (
         <div>
-            <Checkbox label="1-2 ans" isChecked={checked} onChange={onChange} isDisabled={false} id="test1"/>
-            <Checkbox label="Moins de 1 an" isChecked={checked2} onChange={onChange2} isDisabled={false} id="test2"/>
-            <Checkbox label="Plus de 2 an" isChecked={checked3} onChange={onChange3} isDisabled id="test3"/>
+            <Checkbox label="1-2 ans" isChecked={checked} onChange={onChange} isDisabled={false} name="test1"/>
+            <Checkbox label="Moins de 1 an" isChecked={checked2} onChange={onChange2} isDisabled={false} name="test2"/>
+            <Checkbox label="Plus de 2 an" isChecked={checked3} onChange={onChange3} isDisabled name="test3"/>
         </div>
     );
 };
