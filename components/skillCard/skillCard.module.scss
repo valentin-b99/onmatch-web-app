@@ -25,9 +25,17 @@
   .icon {
     border-radius: 50%;
     border: 1px solid $colorBlueLight;
+
     background-position: center;
     background-size: 80%;
     background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: $colorDarkGrey;
   }
 
   .texts {

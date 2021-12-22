@@ -4,33 +4,33 @@ const DocAvatar = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
       <Avatar
-        src="https://secure.gravatar.com/avatar/152daeda5a8a39803b647ab69bc47b47?s=80&d=identicon"
+        src="https://i.imgur.com/fttbGKi.png"
         name="alternative"
       />
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
-        src="https://secure.gravatar.com/avatar/152daeda5a8a39803b647ab69bc47b47?s=80&d=identicon"
+        src="https://i.imgur.com/fttbGKi.png"
         name="alternative"
       />
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
-        src="https://secure.gravatar.com/avatar/152daeda5a8a39803b647ab69bc47b47?s=80&d=identicon"
+        src="https://i.imgur.com/fttbGKi.png"
         name="alternative"
         size="medium"
       />
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
-        src="https://secure.gravatar.com/avatar/152daeda5a8a39803b647ab69bc47b47?s=80&d=identicon"
+        src="https://i.imgur.com/fttbGKi.png"
         name="alternative"
         size="large"
       />
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
-        src="https://secure.gravatar.com/avatar/152daeda5a8a39803b647ab69bc47b47?s=80&d=identicon"
+        src="https://i.imgur.com/fttbGKi.png"
         name="alternative"
         size="small"
         status="connected"
@@ -38,7 +38,7 @@ const DocAvatar = () => (
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
-        src="https://secure.gravatar.com/avatar/152daeda5a8a39803b647ab69bc47b47?s=80&d=identicon"
+        src="https://i.imgur.com/fttbGKi.png"
         name="alternative"
         size="small"
         status="absent"
@@ -46,7 +46,7 @@ const DocAvatar = () => (
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
-        src="https://secure.gravatar.com/avatar/152daeda5a8a39803b647ab69bc47b47?s=80&d=identicon"
+        src="https://i.imgur.com/fttbGKi.png"
         name="alternative"
         size="small"
         status="busy"
@@ -54,7 +54,7 @@ const DocAvatar = () => (
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
-        src="https://secure.gravatar.com/avatar/152daeda5a8a39803b647ab69bc47b47?s=80&d=identicon"
+        src="https://i.imgur.com/fttbGKi.png"
         name="alternative"
         size="small"
         status="disconnected"
@@ -62,7 +62,7 @@ const DocAvatar = () => (
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
-        src="https://secure.gravatar.com/avatar/152daeda5a8a39803b647ab69bc47b47?s=80&d=identicon"
+        src="https://i.imgur.com/fttbGKi.png"
         name="alternative"
         size="large"
         handleEdit={() => console.log('TODO')}

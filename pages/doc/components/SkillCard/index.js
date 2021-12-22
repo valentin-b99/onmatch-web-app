@@ -55,6 +55,13 @@ const DocSkillCard = () => (
         size="small"
       />
     </div>
+
+    <div style={{ margin: '50px 0' }}>
+      <SkillCard
+        content="+5"
+        size="small"
+      />
+    </div>
   </div>
 );
 
