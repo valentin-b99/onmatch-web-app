@@ -2,7 +2,6 @@
 
 .radioButton {
     $input-radio-size: 20px;
-    $input-border-color: $colorGreylightShade;
 
     font-family: Poppins;
     font-style: normal;
@@ -41,7 +40,7 @@
           &:after{
             z-index:1;
             box-shadow:
-            0 0 0 1px $input-border-color inset,
+            0 0 0 1px $colorGreylightShade inset,
             0 0 0 $input-radio-size $colorWhite inset,
             0 0 0 0 $colorBlueLight inset;
           }
@@ -70,7 +69,7 @@
           opacity: 0.5;
           &:after{
             box-shadow:
-            0 0 0 1px $input-border-color inset,
+            0 0 0 1px $colorGreylightShade inset,
             0 0 0 $input-radio-size $colorGreyMiddle inset,
             0 0 0 0 $colorGreyMiddle inset;
           }
