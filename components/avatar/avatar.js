@@ -1,7 +1,7 @@
 import css from './avatar.module.scss';
 
 /**
- * Buttons component. This component is custom button.
+ * Avatar component.
  *
  * @param {string} src - Define avatar's picture.
  * @param {string} name - Define avatar's name and alt.
