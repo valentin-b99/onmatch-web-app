@@ -2,7 +2,7 @@
 
 .Label {
 
-    font-family: $secondaryFont;
+    font-family: $primaryFont;
     font-style: normal;
     font-weight: bold;
     font-size: 12px;
@@ -11,22 +11,20 @@
     align-items: center;
     text-align: center;
     
-    .labelNormal {
+    .labelNormal, .labelSmall {
         border: 2px solid $colorBlueLight;
         box-sizing: border-box;
         border-radius: 100px;
-        width: 200px;
-        height: 40px;
+        max-width: 100%;
+    }
+
+    .labelNormal {
+        padding: 10px 74px;
         padding-top: 10px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
 
     .labelSmall {
-        border: 2px solid $colorBlueLight;
-        box-sizing: border-box;
-        border-radius: 100px;
-        padding: 6px 15px 6px 15px;
+        padding: 6px 15px;
     }
+
 }
