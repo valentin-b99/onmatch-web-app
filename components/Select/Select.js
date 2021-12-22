@@ -21,7 +21,7 @@ const Select = ({ selected, setSelected, items }) => {
       </div>
       {isActive && (
         <div className={styles.dropdownContent}>
-          {Items.map(option => (
+          {items.map(option => (
             <div
               onClick={() => {
                 setSelected(option);
@@ -40,7 +40,7 @@ const Select = ({ selected, setSelected, items }) => {
 Select.propTypes = {
     selected: PropTypes.string.isRequired,
     setSelected: PropTypes.func.isRequired,
-    Items: PropTypes.arrayOf(PropTypes.string).isRequired,
+    items: PropTypes.arrayOf(PropTypes.string).isRequired,
     disabled: PropTypes.bool.isRequired,
 };
 
