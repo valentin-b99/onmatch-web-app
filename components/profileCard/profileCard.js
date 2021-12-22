@@ -21,7 +21,11 @@ const LinkWrapper = ({ username, children }) => (
 /**
  * ProfileCard component.
  *
- * @param {string} border - Define the color of border.
+ * @param {string} username - Define the username of the user for the link (can be empty => no link).
+ * @param {string} name - Define the name of the user.
+ * @param {string} work - Define the work of the user.
+ * @param {string} avatar - Define the link of the image of the user avatar.
+ * @param {Array} skills - Define the skills image of the user.
 */
 const ProfileCard = ({
   username,
