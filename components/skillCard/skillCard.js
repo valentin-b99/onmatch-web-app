@@ -3,7 +3,10 @@ import css from './skillCard.module.scss';
 /**
  * SkillCard component.
  *
- * @param {string} src - Define avatar's picture.
+ * @param {string} img - Define the image of the technologie.
+ * @param {string} title - Define the title of the technologie.
+ * @param {string} subtitle - Define the subtitle of the technologie.
+ * @param {string} size - Define the size of the card.
 */
 
 const SkillCard = ({
