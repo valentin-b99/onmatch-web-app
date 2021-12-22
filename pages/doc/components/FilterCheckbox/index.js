@@ -4,41 +4,48 @@ import FilterCheckbox from 'components/FilterCheckbox/FilterCheckbox';
 const filterCheckbox = () => {
     const list = [
         {
-            id: '1',
+            value: '1',
             label: 'Moins d\'un an',
             isChecked: false,
             isDisabled: false,
         },
         {
-            id: '2',
+            value: '2',
             label: '1-2 ans',
             isChecked: false,
             isDisabled: false,
         },
         {
-            id: '3',
+            value: '3',
             label: '3-5 ans',
             isChecked: false,
             isDisabled: false,
         },
         {
-            id: '4',
+            value: '4',
             label: '6-10 ans',
             isChecked: false,
             isDisabled: false,
         },
         {
-            id: '5',
+            value: '5',
             label: 'Plus de 10 ans',
             isChecked: false,
             isDisabled: false,
         },
+        {
+            value: '6',
+            label: 'Plus de 50 ans',
+            isChecked: false,
+            isDisabled: true,
+        },
+
     ];
     const [checked, setChecked] = useState(list.map(item => item.isChecked));
     
-    const onChange = (id, isChecked) => {
+    const onChange = (value, isChecked) => {
         const newChecked = checked.map((item, index) => {
-            if (id === item.id) {
+            if (value === item.value) {
                 return { ...item, isChecked };
             }
             return item;

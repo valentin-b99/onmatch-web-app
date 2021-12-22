@@ -5,10 +5,12 @@ import style from './FilterCheckbox.module.scss';
 const FilterCheckbox = ({ list, onChange, label }) => {
     return (
       <div className={style.filterCheckbox}>
-        <label>{label}</label>
-        {list.map((item, index) => (
+        <div className={style.FilterCheckboxLabel}>
+          <label>{label}</label>
+        </div>
+        {list.map(item => (
           <Checkbox
-            id={item.id}
+            name={item.value}
             label={item.label}
             onChange={onChange}
             isChecked={item.isChecked}
@@ -22,7 +24,7 @@ const FilterCheckbox = ({ list, onChange, label }) => {
 FilterCheckbox.propTypes = {
     list: PropTypes.arrayOf(
         PropTypes.shape({
-            id: PropTypes.string.isRequired,
+            value: PropTypes.string.isRequired,
             label: PropTypes.string,
             isChecked: PropTypes.bool,
             isDisabled: PropTypes.bool,

@@ -1,7 +1,13 @@
+@import '~/styles/_variables.module.scss';
+
 .filterCheckbox {
-    font-family: Poppins;
+    font-family: $primaryFont;
     font-style: normal;
     font-weight: 500;
     font-size: 18px;
-    line-height: 27px;
+    line-height: 20px;
+
+    .FilterCheckboxLabel {
+        padding-bottom: 10px;
+    }
 }
