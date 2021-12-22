@@ -5,6 +5,9 @@ import PropTypes from 'prop-types';
 import { useClickAway } from 'react-use';
 import styles from 'components/Select/Select.module.scss';
 
+
+//item is like { value: 'Choose One', label: 'Choose One' }
+
 const Select = ({ selected, setSelected, items }) => {
   const [isActive, setIsActive] = useState(false);
   const ref = useRef(null);
@@ -21,14 +24,18 @@ const Select = ({ selected, setSelected, items }) => {
       </div>
       {isActive && (
         <div className={styles.dropdownContent}>
-          {items.map(option => (
+        {/* don't show the item 1*/}
+          {items.map((item, index) => (
             <div
+              key={index}
+              className={styles.dropdownItem}
+              disabled={item.disabled}
               onClick={() => {
-                setSelected(option);
+                setSelected(item.value);
                 setIsActive(false);
               }}
-              className={styles.dropdownItem}>
-              {option}
+            >
+              {item.label}
             </div>
           ))}
         </div>
@@ -38,10 +45,13 @@ const Select = ({ selected, setSelected, items }) => {
 };
 
 Select.propTypes = {
-    selected: PropTypes.string.isRequired,
-    setSelected: PropTypes.func.isRequired,
-    items: PropTypes.arrayOf(PropTypes.string).isRequired,
-    disabled: PropTypes.bool.isRequired,
+  selected: PropTypes.string,
+  setSelected: PropTypes.func,
+  items: PropTypes.arrayOf(PropTypes.shape({
+      value: PropTypes.string,
+      label: PropTypes.string,
+      disabled: PropTypes.bool,
+  })),
 };
 
 export default Select;
