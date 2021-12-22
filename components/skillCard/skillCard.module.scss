@@ -1,0 +1,49 @@
+@import '~/styles/_variables.module.scss';
+
+.skillCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &.large {
+    max-width: 66px;
+
+    .icon {
+      width: 52px;
+      height: 52px;
+    }
+  }
+  &.small {
+    max-width: 28px;
+
+    .icon {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .icon {
+    border-radius: 50%;
+    border: 1px solid $colorBlueLight;
+    background-position: center;
+    background-size: 80%;
+    background-repeat: no-repeat;
+  }
+
+  .texts {
+    .title {
+      font-style: normal;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 18px;
+      color: $colorBlack;
+    }
+    .subtitle {
+      font-style: normal;
+      font-weight: 500;
+      font-size: 10px;
+      line-height: 15px;
+      color: $colorGreyMiddle;
+    }
+  }
+}
