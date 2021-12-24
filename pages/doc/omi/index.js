@@ -18,7 +18,7 @@ const OMIS = [
   'books',
   'times',
   'eye',
-  'paper-clip1',
+  'paper-clip',
   'map-point',
   'pen',
   'star',
