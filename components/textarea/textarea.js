@@ -1,22 +1,24 @@
-/* eslint-disable jsx-a11y/label-has-associated-control */
 import css from './textarea.module.scss';
 
-const TextArea = ({
-  title,
+/**
+ * TextArea component. This component is custom textArea.
+ *
+ * @param {string} color - Define the color of component (text and line).
+ * @param {string} label - Define the label's text.
+*/
+
+
+const Textarea = ({
   label,
-  id,
+  color = 'black',
 }) => (
-  <div>
-    <textarea className={css.textArea}
-      placeholder=""
-      title={title} 
-      id={id}
-    />
-    <label className={css.textLabel}>
+  // eslint-disable-next-line jsx-a11y/label-has-associated-control
+  <label className={`${css.textArea} ${css[`${color}`]}`}>
+    <input className={`${css.input} ${css[`${color}`]}`} type="text" placeholder=""/>
+    <span className={css.label}>
       {label}
-    </label>
-    <textunderline className={css.textUnderline}/>
-  </div>
+    </span>
+  </label>
 );
 
-export default TextArea;
+export default Textarea;

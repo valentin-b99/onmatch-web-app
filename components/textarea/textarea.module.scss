@@ -1,57 +1,53 @@
 @import '~/styles/_variables.module.scss';
 
-.textLabel {
-  position: absolute;
-  left: 15px;
-  top: 14px;
-  bottom: 10px;
-
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 21px;
- 
-  color: #5984AA;
-  background: none;
-  border: none;
-
-}
-
 .textArea {
-  position: absolute;
-  left: 15px;
-  right: 15px;
-  top: 14px;
-  bottom: 10px;
-
+  position: relative;
   font-family: Poppins;
   font-style: normal;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 21px;
- 
-  color : #5984AA;
-  background: none;
+
+  background: transparent;
   border: none;
 
-  &:not(:placeholder-shown) + .textLabel { //todo : Faire animation
-    top: 6px;
-    bottom: 30px;
-  
-    padding-top: 0px;
-    
-    font-size: 9px;
-    line-height: 13px;
+  border-bottom: 1px solid $colorBlack;
+  padding: 12px 12px;
+
+  &.black {
+    color: $colorBlack;
   }
-}
+  &.blue {
+    color: $colorBlue;
+    border-bottom: 1px solid $colorBlue;
+  }
+  &.blueLight {
+    color: $colorBlueLight;
+    border-bottom: 1px solid $colorBlueLight;
+  }
 
-.textUnderline {
-  position: absolute;
-  width: 324px;
-  height: 1px;
-  left: 0px;
-  top: 41px;
+  .label {
+    position: absolute;
+    top: 20px;
+    left: 12px;
+  }
 
-  background: #004E92;
+  .input {
+    background: transparent;
+    border: none;
+  
+    &.black {
+      color: $colorBlack;
+    }
+    &.blue {
+      color: $colorBlue;
+    }
+    &.blueLight {
+      color: $colorBlueLight;
+    }
+  
+    &:not(:placeholder-shown) + .label { // TODO : Faire animation
+      top: 0px;
+      
+      font-size: 8px;
+      line-height: 12px;
+    }
+  }
 }
