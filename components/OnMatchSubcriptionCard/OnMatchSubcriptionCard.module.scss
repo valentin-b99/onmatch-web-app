@@ -1,46 +1,49 @@
 @import '../card/card.module.scss';
 
-.title-default {
-  position: absolute;
-  left: 67px;
-  top: 14px;
+
+.title {
+  position: relative;
+  top: 12px;
 
   font-family: Poppins;
-  font-style: normal;
   font-size: 24px;
-  font-weight: bold;
+  
+  text-align: center;
 
-  display: flex;
-  align-items: center;
-
-  color: $colorDarkGrey;
-}
-
-.title-blue {
-  @extend .title-default;
-  color: $colorBlue;
-}
-
-.title-blueLight {
-  @extend .title-default;
-  color: $colorBlueLight;
+  &.onMatch {
+    font-weight: bold;
+    color: $colorDarkGrey;
+  }
+  &.black {
+    color: $colorBlack;
+  }
+  &.blue {
+    color: $colorBlue;
+  }
+  &.blueLight {
+    color: $colorBlueLight;
+  }
 }
 
 .body {
-  position: absolute;
-  left: 28px;
-  top: 62px;
+  position: relative;
+  top: 32px;
 
   font-family: Poppins;
-  //font-style: normal;
-  font-weight: 300;
   font-size: 14px;
-  line-height: 24px;
 
-  color: $colorDarkGrey;
-  text-overflow: clip;
+  text-align: center;
 }
 
+
+
+//  font-weight: 300;
+//  line-height: 24px;
+
+  //color: $colorDarkGrey;
+  //text-overflow: clip;
+//}
+/*
 .onMatch {
   color: $colorDarkGrey;
-}
+}*/
