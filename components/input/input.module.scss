@@ -1,68 +1,47 @@
 @import '~/styles/_variables.module.scss';
 @import '../textarea/textarea.module.scss';
 
-.lightTextArea {
-  top: 14px;
-  bottom: 10px;
-
-  padding-top: 12px;
-  padding-left: 10px;
-
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 21px;
-
-  color: #17C7FF;
-  background: none;
-  border: none;
-}
-
-.lightTextLabel {
-  position: absolute;
-  left: 15px;
-  right: 15px;
-  top: 1px;
-  bottom: 30px;
-
-  padding-top: 0px;
-  
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 9px;
-  line-height: 13px;
-
-  color: #17C7FF;
-  background: none;
-  border: none;
-}
-
-.lightTextUnderline {
-  position: absolute;
-  width: 324px;
-  height: 1px;
-  left: 0px;
-  top: 41px;
-
-  background: #17C7FF;
-}
-
-.roundTextZone {
-  width: 1344px;
+.roundedTextarea {
+  position: relative;
   height: 36px;
 
   padding-top: 9px;
   padding-left: 11px;
-  
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 21px;
-
-  background: #FFFFFF;
+ 
+  border-style: solid none none solid;
   border-radius: 18px;
-  color : #444;
+  border-width: 3px;
+  background: $colorWhite;
+  color: $colorGreyMiddle;  
+
+  .roundedInput {
+    background: transparent;
+    border: none;
+
+    font-family: Poppins;
+    font-size: 14px;
+    line-height: 21px;
+  }
+}
+
+.squaredInput {
+  position: relative;
+
+  height: 62px;
+  padding-left: 11px;
+
+  border: solid 1.5px $colorBlack;
+  border-radius: 18px;
+  
+  background: $colorWhite;
+  color: $colorGreyMiddle;
+
+  .squaredInput {
+    background: transparent;
+    border: none;
+
+    font-family: Poppins;
+    font-size: 14px;
+    line-height: 21px;
+  }
 }

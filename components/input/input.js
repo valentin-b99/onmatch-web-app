@@ -1,31 +1,39 @@
-/* eslint-disable jsx-a11y/label-has-associated-control */
+import Textarea from 'components/textarea/textarea';
 import css from './input.module.scss';
 
-const Input = ({
-  label,
-  title,
-  type,
-  id,
-}) => (
-  (type === 'light') ? <div>
-    <textarea className={css.lightTextArea} placeholder=" " title={title} id={id} />
-    <label className={css.lightTextLabel}>
-      {label}
-    </label>
-    <textunderline className={css.lightTextUnderline}/>
-  </div> 
-  
-  : (type === 'round') ? <div>
-    <textarea className={css.roundTextZone} placeholder={label} title={title} id={id} />
-  </div>
+/**
+ * Input component. This component is for text input.
+ *
+ * @param {string} color - Define the color of component (text and line).
+ * @param {string} label - Define the label's text.
+ * @param {string} type - Define the type of input (default / square / round)
+*/
 
-  : <div>
-    <textarea className={css.textarea} placeholder=" " title={title} id={id} />
-    <label className={css.textLabel}>
-      {label}
-    </label>
-    <textunderline className={css.textUnderline}/>
-  </div>
+const Input = ({
+  color = 'black',
+  label,
+  type,
+}) => (
+  (type === 'round') ? <div 
+    className={css.roundedTextarea}>
+  <input 
+    className={css.roundedInput} 
+    type="text" 
+    placeholder={label}/>
+</div>
+
+  : (type === 'square') ? <div 
+    className={css.squaredTextarea}>
+  <input 
+    className={css.squaredInput} 
+    type="text" 
+    placeholder={label}/>
+</div>
+
+  : <Textarea 
+      label={label} 
+      color={color}
+    />
 );
 
 export default Input;
