@@ -9,13 +9,13 @@
     "build": "next build",
     "start": "next start",
     "start:prod": "next start -p $PORT",
-    "start:test": "npm run build && next start -p 3030",
+    "start:test": "next start -p 3030",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "cy:run": "cypress run",
     "cy:open": "cypress open",
-    "test": "start-server-and-test start:test http://localhost:3030 cy:run",
-    "test:open": "start-server-and-test start:test http://localhost:3030 cy:open"
+    "test": "npm run build && start-server-and-test start:test http://localhost:3030 cy:run",
+    "test:open": "npm run build && start-server-and-test start:test http://localhost:3030 cy:open"
   },
   "dependencies": {
     "@material-ui/core": "^4.12.3",
