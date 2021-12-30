@@ -6,5 +6,6 @@ test:
   stage: test
   before_script:
     - npm install
+    - npm run build
   script:
     - npm test

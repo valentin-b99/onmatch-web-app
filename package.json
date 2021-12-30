@@ -14,8 +14,8 @@
     "lint:fix": "eslint --fix .",
     "cy:run": "cypress run",
     "cy:open": "cypress open",
-    "test": "npm run build && start-server-and-test start:test http://localhost:3030 cy:run",
-    "test:open": "npm run build && start-server-and-test start:test http://localhost:3030 cy:open"
+    "test": "start-server-and-test start:test http://localhost:3030 cy:run",
+    "test:open": "start-server-and-test start:test http://localhost:3030 cy:open"
   },
   "dependencies": {
     "@material-ui/core": "^4.12.3",
