@@ -36,3 +36,13 @@ yarn-error.log*
 
 # others
 docker-compose.yml
+
+# Sentry
+.sentryclirc
+
+# Cypress
+cypress/fixtures
+cypress/plugins
+cypress/screenshots
+cypress/support
+cypress/videos

@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import Strapi from 'strapi-sdk-js';
 
 import '../styles/globals.scss';
@@ -12,14 +12,14 @@ const App = ({ Component, pageProps }) => {
   const [previousPath, setPreviousPath] = useState(null);
   const [currentPath, setCurrentPath] = useState(null);
 
-  const strapi = new Strapi({
+  const strapi = useMemo(() => new Strapi({
     url: process.env.NEXT_PUBLIC_API_URL,
     store: {
       key: 'strapi_jwt',
       useLocalStorage: true,
     },
     axiosOptions: {},
-  });
+  }), []);
 
   useEffect(() => {
     /* if (!strapi?.user && !PATHNAME_LOGIN_NOT_REQUIRED.includes(router.pathname)) {
