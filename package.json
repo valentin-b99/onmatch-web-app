@@ -12,12 +12,12 @@
     "start:test": "next start -p 3030",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
-    "test:integrations": "cypress run",
-    "test:integrations:open": "cypress open",
+    "test:integrations": "start-server-and-test start:test http://localhost:3030 test:integrations",
+    "test:integrations:open": "start-server-and-test start:test http://localhost:3030 test:integrations:open",
     "test:components": "cypress run-ct",
     "test:components:open": "cypress open-ct",
-    "test": "npm run test:components && start-server-and-test start:test http://localhost:3030 test:integrations",
-    "test:open": "npm run test:components:open && start-server-and-test start:test http://localhost:3030 test:integrations:open"
+    "test": "npm run test:components && npm run test:integrations",
+    "test:open": "npm run test:components:open && npm run test:integrations:open"
   },
   "dependencies": {
     "@cypress/react": "^5.12.0",
