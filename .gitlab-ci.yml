@@ -3,26 +3,24 @@ stages:
   - build
   - tests
 
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+    - .next/
+    - .npm/
+
 install:
   image: node:14.16.1-alpine
   stage: install
   script:
     - npm ci
-  artifacts:
-    expire_in: 30 mins
-    paths:
-      - node_modules/
 
 build:
   image: node:14.16.1-alpine
   stage: build
   script:
     - npm run build
-  artifacts:
-    paths:
-      - node_modules/
-      - .next
-    expire_in: 30 mins
   dependencies:
     - install
 
