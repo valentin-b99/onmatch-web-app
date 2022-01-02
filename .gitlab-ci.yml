@@ -3,12 +3,18 @@ stages:
   - build
   - tests
 
+variables:
+  npm_config_cache: '$CI_PROJECT_DIR/.npm'
+  CYPRESS_CACHE_FOLDER: '$CI_PROJECT_DIR/cache/Cypress'
+
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
     - node_modules/
     - .next/
     - .npm/
+    - cache/Cypress
+    - .cache/*
 
 install:
   image: node:14.16.1-alpine
@@ -36,7 +42,7 @@ test:components:
   image: cypress/base:10
   stage: tests
   script:
-    - npm install
+    - npm ci
     - npm run test:components
   dependencies:
     - install
@@ -51,7 +57,7 @@ test:integrations:
   image: cypress/base:10
   stage: tests
   script:
-    - npm install
+    - npm ci
     - npm run test:integrations
   dependencies:
     - install
