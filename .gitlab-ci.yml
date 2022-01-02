@@ -1,14 +1,32 @@
 stages:
+  - install
   - build
   - tests
+
+install:
+  image: node:14.16.1-alpine
+  stage: install
+  script:
+    - npm install
+  artifacts:
+    name: 'artifacts'
+    untracked: true
+    expire_in: 30 mins
+    paths:
+      - .npm/
+      - node_modules/
 
 build:
   image: node:14.16.1-alpine
   stage: build
-  before_script:
-    - npm install
   script:
     - npm run build
+  artifacts:
+    paths:
+      - build
+    expire_in: 30 mins
+  dependencies:
+    - install
 
 test-lint:
   stage: tests
@@ -19,8 +37,24 @@ test-components:
   stage: tests
   script:
     - npm run test:components
+  dependencies:
+    - install
+    - build
+  artifacts:
+    paths:
+      - cypress/screenshots
+      - cypress/videos
+    expire_in: 1 day
 
 test-integrations:
   stage: tests
   script:
     - npm run test:integrations
+  dependencies:
+    - install
+    - build
+  artifacts:
+    paths:
+      - cypress/screenshots
+      - cypress/videos
+    expire_in: 1 day
