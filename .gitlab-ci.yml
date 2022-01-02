@@ -12,6 +12,7 @@ install:
     expire_in: 30 mins
     paths:
       - node_modules/
+      - ~/.npm
 
 build:
   image: node:14.16.1-alpine
@@ -21,6 +22,7 @@ build:
   artifacts:
     paths:
       - node_modules/
+      - ~/.npm
       - .next
     expire_in: 30 mins
   dependencies:
@@ -37,8 +39,6 @@ test:lint:
 test:components:
   image: node:14.16.1-alpine
   stage: tests
-  before_script:
-    - cypress install
   script:
     - npm run test:components
   dependencies:
@@ -53,8 +53,6 @@ test:components:
 test:integrations:
   image: node:14.16.1-alpine
   stage: tests
-  before_script:
-    - cypress install
   script:
     - npm run test:integrations
   dependencies:
