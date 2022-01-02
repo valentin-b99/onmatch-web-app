@@ -38,6 +38,7 @@ test:components:
   image: cypress/base:10
   stage: tests
   script:
+    - npm ci
     - npm run test:components
   dependencies:
     - install
@@ -52,6 +53,7 @@ test:integrations:
   image: cypress/base:10
   stage: tests
   script:
+    - npm ci
     - npm run test:integrations
   dependencies:
     - install
