@@ -1,11 +1,26 @@
 stages:
-  - test
+  - build
+  - tests
 
-test:
+build:
   image: node:14.16.1-alpine
-  stage: test
+  stage: build
   before_script:
     - npm install
-    - npm run build
   script:
-    - npm test
+    - npm run build
+
+test-lint:
+  stage: tests
+  script:
+    - npm run lint
+
+test-components:
+  stage: tests
+  script:
+    - npm run test:components
+
+test-integrations:
+  stage: tests
+  script:
+    - npm run test:integrations

@@ -12,15 +12,19 @@
     "start:test": "next start -p 3030",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
-    "cy:run": "cypress run",
-    "cy:open": "cypress open",
-    "test": "start-server-and-test start:test http://localhost:3030 cy:run",
-    "test:open": "start-server-and-test start:test http://localhost:3030 cy:open"
+    "test:integrations": "cypress run",
+    "test:integrations:open": "cypress open",
+    "test:components": "cypress run-ct",
+    "test:components:open": "cypress open-ct",
+    "test": "npm run test:components && start-server-and-test start:test http://localhost:3030 test:integrations",
+    "test:open": "npm run test:components:open && start-server-and-test start:test http://localhost:3030 test:integrations:open"
   },
   "dependencies": {
+    "@cypress/react": "^5.12.0",
     "@material-ui/core": "^4.12.3",
     "@material-ui/icons": "^4.11.2",
     "@sentry/nextjs": "^6.16.1",
+    "cypress-real-events": "^1.6.0",
     "next": "^12.0.7",
     "next-seo": "^4.26.0",
     "ramda": "^0.27.1",
@@ -31,6 +35,7 @@
     "url-join": "^4.0.1"
   },
   "devDependencies": {
+    "@cypress/webpack-dev-server": "^1.8.0",
     "@next/eslint-plugin-next": "^12.0.7",
     "cypress": "^9.2.0",
     "eslint": "^8.5.0",
@@ -41,12 +46,15 @@
     "eslint-plugin-jest": "^25.3.2",
     "eslint-plugin-jsx-a11y": "^6.5.1",
     "eslint-plugin-react": "^7.28.0",
+    "html-webpack-plugin": "^4.5.2",
     "husky": "^6.0.0",
     "lint-staged": "^10.5.4",
     "prettier": "^2.2.1",
     "pretty-quick": "^3.1.0",
     "react-hot-loader": "^4.13.0",
-    "start-server-and-test": "^1.14.0"
+    "start-server-and-test": "^1.14.0",
+    "webpack": "^4.46.0",
+    "webpack-dev-server": "^3.11.3"
   },
   "lint-staged": {
     "**/*.{js,jsx}": [
