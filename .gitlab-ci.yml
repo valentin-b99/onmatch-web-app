@@ -12,7 +12,7 @@ install:
     expire_in: 30 mins
     paths:
       - node_modules/
-      - .cache
+      - /root/.cache
 
 build:
   image: node:14.16.1-alpine
@@ -22,7 +22,7 @@ build:
   artifacts:
     paths:
       - node_modules/
-      - .cache
+      - /root/.cache
       - .next
     expire_in: 30 mins
   dependencies:
