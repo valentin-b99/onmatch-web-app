@@ -9,11 +9,8 @@ install:
   script:
     - npm install
   artifacts:
-    name: 'artifacts'
-    untracked: true
     expire_in: 30 mins
     paths:
-      - .npm/
       - node_modules/
 
 build:
@@ -23,17 +20,20 @@ build:
     - npm run build
   artifacts:
     paths:
-      - build
+      - node_modules/
+      - .next
     expire_in: 30 mins
   dependencies:
     - install
 
-test-lint:
+test:lint:
   stage: tests
   script:
     - npm run lint
+  dependencies:
+    - install
 
-test-components:
+test:components:
   stage: tests
   script:
     - npm run test:components
@@ -46,7 +46,7 @@ test-components:
       - cypress/videos
     expire_in: 1 day
 
-test-integrations:
+test:integrations:
   stage: tests
   script:
     - npm run test:integrations
