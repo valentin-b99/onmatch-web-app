@@ -3,15 +3,18 @@ version: '3.3'
 services:
   onmatch-web-app:
     build:
-      context: ./docker
+      context: .
+      dockerfile: ./docker/Dockerfile
       args:
-        - NODE_ENV=development
-        - PORT=3000
+        - NODE_ENV=${NODE_ENV}
+        - PORT=${PORT}
     image: onmatch-web-app:local
     container_name: onmatch-web-app
     ports:
-      - 3000:3000
+      - ${PORT}:${PORT}
     env_file:
       - .env
     volumes:
       - .:/src
+      - /src/node_modules
+      - /src/.next

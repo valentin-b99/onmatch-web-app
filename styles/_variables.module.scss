@@ -14,6 +14,8 @@ $colorBlue: #004E92;
 $colorBlueLight: #17C7FF;
 
 $colorBlack: #000;
+$colorBlack-025: rgba(0, 0, 0, 0.25);
+$colorBlack-05: rgba(0, 0, 0, 0.5);
 $colorBlack-07: rgba(0, 0, 0, 0.7);
 
 $colorRed: #F42E4A;
@@ -29,7 +31,7 @@ $scrollbarHover: #004683;
 $gradientColorDarkBlueToBlue: linear-gradient(90deg, $colorDarkBlue 0.6%, $colorBlue 100%);
 
 // Fonts
-$primaryFont: Raleway, Arial, sans-serif;
+$primaryFont: Poppins, Arial, sans-serif;
 
 // Height and Width
 $sideBarWidth: 400px;
@@ -48,6 +50,7 @@ $topBarHeight: 80px;
   colorBlue: $colorBlue;
   colorBlueLight: $colorBlueLight;
   colorBlack: $colorBlack;
+  colorBlack-05: $colorBlack-05;
   colorBlack-07: $colorBlack-07;
   colorRed: $colorRed;
   colorOrange: $colorOrange;

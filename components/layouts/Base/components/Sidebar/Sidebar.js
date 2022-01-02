@@ -28,7 +28,7 @@ const Sidebar = ({ user, backToPrevious, children }) => (
         <div className={css.backToPrevious}>
           <Link href={backToPrevious}>
             <a>
-              <i className="omi-left-arrow" />
+              <i className="omi-large-left-arrow" />
             </a>
           </Link>
           <h3>
@@ -50,7 +50,7 @@ const Sidebar = ({ user, backToPrevious, children }) => (
             </Link>
             <Link href="#">
               <a>
-                <i className="omi-add-rounded" />
+                <i className="omi-add-rounded-border" />
               </a>
             </Link>
           </div>
