@@ -7,7 +7,7 @@ install:
   image: node:14.16.1-alpine
   stage: install
   script:
-    - npm install
+    - npm ci
   artifacts:
     expire_in: 30 mins
     paths:
@@ -38,7 +38,7 @@ test:components:
   image: cypress/base:10
   stage: tests
   script:
-    - npm ci
+    - cypress install
     - npm run test:components
   dependencies:
     - install
@@ -53,7 +53,7 @@ test:integrations:
   image: cypress/base:10
   stage: tests
   script:
-    - npm ci
+    - cypress install
     - npm run test:integrations
   dependencies:
     - install
