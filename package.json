@@ -12,9 +12,9 @@
     "start:test": "next start -p 3030",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
-    "test:integrations": "start-server-and-test start:test http://localhost:3030 test:integrations",
-    "test:integrations:open": "start-server-and-test start:test http://localhost:3030 test:integrations:open",
-    "test:components": "cypress run-ct",
+    "test:integrations": "start-server-and-test start:test http://localhost:3030 cypress run --record --parallel --browser chrome",
+    "test:integrations:open": "start-server-and-test start:test http://localhost:3030 cypress open",
+    "test:components": "cypress run-ct --record --parallel --browser chrome",
     "test:components:open": "cypress open-ct",
     "test": "npm run test:components && npm run test:integrations",
     "test:open": "npm run test:components:open && npm run test:integrations:open"

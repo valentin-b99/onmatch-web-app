@@ -20,7 +20,7 @@ install:
   image: node:14.16.1-alpine
   stage: install
   script:
-    - npm ci
+    - npm install
 
 build:
   image: node:14.16.1-alpine
@@ -39,7 +39,7 @@ test:lint:
     - install
 
 test:components:
-  image: cypress/base:10
+  image: cypress/browsers:node14.17.0-chrome88-ff89
   stage: tests
   script:
     - npm ci
@@ -54,7 +54,7 @@ test:components:
     expire_in: 1 day
 
 test:integrations:
-  image: cypress/base:10
+  image: cypress/browsers:node14.17.0-chrome88-ff89
   stage: tests
   script:
     - npm ci
