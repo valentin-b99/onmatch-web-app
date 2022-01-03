@@ -14,7 +14,6 @@ cache:
     - .next/
     - .npm/
     - cache/Cypress
-    - .cache/*
 
 install:
   image: node:14.16.1-alpine
@@ -34,6 +33,7 @@ test:lint:
   image: node:14.16.1-alpine
   stage: tests
   script:
+    - npm install
     - npm run lint
   dependencies:
     - install
