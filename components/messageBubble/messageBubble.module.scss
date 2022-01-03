@@ -1,0 +1,48 @@
+@import '~/styles/_variables.module.scss';
+
+.messageBubble_other {
+
+    background: $colorWhite;
+    border-radius: 18px;
+    width: fit-content;
+    padding: 10px 15px 10px 30px;
+
+    
+    .messageBubble_avatar_other {
+        float: left;
+        margin-left: -60px;
+        margin-top: -30px;
+    }
+    
+    
+    .messageBubble_message_content {
+        font-family: $primaryFont;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 18px;
+        line-height: 27px;
+        color: $colorBlack;
+    }
+}
+
+.messageBubble_me {
+    background: $colorBlueLight;
+    border-radius: 18px;
+    width: fit-content;
+    padding: 10px 30px 10px 15px;
+    
+    .messageBubble_avatar_me {
+        float: right;
+        margin-right: -60px;
+        margin-top: -30px;
+    }
+
+    .messageBubble_message_content {
+        font-family: $primaryFont;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 18px;
+        line-height: 27px;
+        color: $colorWhite;
+    }
+}
