@@ -8,7 +8,7 @@ Web version of the OnMatch's product.
 
 ## Soft required :
 
-- node (ver. 12.19.1 - https://github.com/nvm-sh/nvm#installing-and-updating)
+- node (ver. 14.16.1 - https://github.com/nvm-sh/nvm#installing-and-updating)
 - npm (ver. 6.14.8)
 
 <br/>
