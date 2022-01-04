@@ -1,0 +1,124 @@
+@import '~/styles/_variables.module.scss';
+
+.button {
+  position: relative;
+
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 40px;
+  border: none;
+
+  &.icon {
+    border-radius: 50%;
+    width: 84px;
+    height: 84px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    background-position: center;
+    background-size: 50%;
+    background-repeat: no-repeat;
+
+    &.small {
+      width: 56px;
+      height: 56px;
+    }
+  }
+
+  &.border {
+    border-width: 1px;
+    border-style: solid;
+
+    &.black {
+      border-color: $colorBlack;
+    }
+    &.blue {
+      border-color: $colorBlue;
+    }
+    &.light {
+      border-color: $colorBlueLight;
+    }
+  }
+
+  &.bg {
+    &Light {
+      background-color: $colorBlueLight;
+    }
+    &Blue {
+      background-color: $colorBlue;
+    }
+    &Black {
+      background-color: $colorDarkGrey;
+    }
+    &GreyMiddle {
+      background-color: $colorGreyMiddle;
+    }
+    &Red {
+      background-color: $colorRed;
+    }
+    &Green {
+      background-color: $colorGreen;
+    }
+    &White {
+      background-color: $colorWhite;
+    }
+    &Transparent {
+      background-color: transparent;
+    }
+  }
+
+  &.color- {
+    &White {
+      color: $colorWhite;
+    }
+
+    &Black {
+      color: $colorBlack;
+    }
+
+    &Blue {
+      color: $colorBlue;
+    }
+
+    &BlueLight {
+      color: $colorBlueLight;
+    }
+
+    &Red {
+      color: $colorRed;
+    }
+
+    &Orange {
+      color: $colorOrange;
+    }
+  }
+
+  &.shadow {
+    &Lighter {
+      box-shadow: 0px 2px 5px $colorBlack-025;
+    }
+    &Light {
+      box-shadow: 0px 2px 5px $colorBlack-05;
+    }
+    &Strong {
+      box-shadow: 0px 5px 25px $colorBlack-05;
+    }
+  }
+
+  &.padding- {
+    &13-30 {
+      padding: 13px 30px;
+    }
+
+    &5-30 {
+      padding: 5px 30px;
+    }
+  }
+
+  &.small {
+    padding: 5px 30px;
+  }
+}
+
