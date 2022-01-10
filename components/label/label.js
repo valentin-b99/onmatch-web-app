@@ -2,12 +2,12 @@ import PropTypes from 'prop-types';
 import Style from './label.module.scss';
 
 const Label = ({ label, small }) => {
-        return (
-            <div className={Style.Label}>
-                <div className={`${small ? Style.labelSmall : Style.labelNormal}`}>
-                    {label}
-                </div>
+    return (
+        <div className={Style.Label}>
+            <div className={`${small ? Style.labelSmall : Style.labelNormal}`}>
+                {label}
             </div>
+        </div>
     );
 };
 
