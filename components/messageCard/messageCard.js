@@ -10,7 +10,7 @@ const messageCard = ({
   status,
 }) => (
   <div className={style.messageCard}>
-  <Card padding="12-14">
+  <Card padding="15-20" shadow="lighter">
     <div className={style.AvatarMessage}>
       <div className={style.Avatar}>  
         <Avatar src={avatar} name={name} status={status} size="small" />
