@@ -1,4 +1,4 @@
-import LayoutRegister from 'components/register/register';
+import LayoutRegister from 'components/pages/register/register';
 
 const Register = ({ Stapi }) => (
   <LayoutRegister Strapi={Stapi} />
