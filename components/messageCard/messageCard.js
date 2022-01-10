@@ -8,27 +8,30 @@ const messageCard = ({
   message,
   time,
   status,
+  link,
 }) => (
-  <div className={style.messageCard}>
-    <Card padding="12-14">
-      <div className={style.avatarMessage}>
-        <div className={style.avatar}>
-          <Avatar src={avatar} name={name} status={status} size="small" />
-        </div>
-        <div className={style.message}>
-          <div className={style.messageName}>
-            {name}
+  <a href={link}>
+    <div className={style.messageCard}>
+      <Card padding="15-20" shadow="lighter">
+        <div className={style.avatarMessage}>
+          <div className={style.avatar}>
+            <Avatar src={avatar} name={name} status={status} size="small" />
           </div>
-          <div className={style.messageMessage}>
-            {message}
+          <div className={style.message}>
+            <div className={style.messageName}>
+              {name}
+            </div>
+            <div className={style.messageContent}>
+              {message}
+            </div>
           </div>
         </div>
-      </div>
-      <div className={style.time}>
-        {time}
-      </div>
-    </Card>
-  </div>
+        <div className={style.time}>
+          {time}
+        </div>
+      </Card>
+    </div>
+  </a>
 
 );
 
