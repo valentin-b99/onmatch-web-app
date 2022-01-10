@@ -12,11 +12,9 @@ const messageBubble = ({
     const messageWithLineBreakHtml = { __html: messageWithLineBreak };
 
     return (
-        <div className={`${me ? style.messageBubble_me : style.messageBubble_other}`}>
-            <div>
-                <div className={style.messageBubble_message_content} dangerouslySetInnerHTML={messageWithLineBreakHtml} />
-            </div>
-            <div className={`${me ?  style.messageBubble_avatar_me : style.messageBubble_avatar_other}`}>
+        <div className={`${me ? style.messageBubbleMe : style.messageBubbleOther}`}>
+            <div className={style.messageBubbleMessageContent} dangerouslySetInnerHTML={messageWithLineBreakHtml} />
+            <div className={`${me ? style.messageBubbleAvatarMe : style.messageBubbleAvatarOther}`}>
                 <Avatar src={avatar} status={status} />
             </div>
         </div>
