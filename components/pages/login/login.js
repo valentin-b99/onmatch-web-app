@@ -24,7 +24,7 @@ const Login = ({ Strapi }) => {
     <div className={css.backgroundColor}>
       <img className={css.logoPrimary} src="/imgs/logo/LogoOnMatchLoginPage.png" alt="" />
       <button type="button" className={css.actionicon} onClick={() => console.log('TODO: rediriger vers Onmatch.fr')}>
-          <img src="/imgs/login/Action-icon.png" alt="" />
+        <img src="/imgs/login/Action-icon.png" alt="" />
       </button>
       <div className={css.loginRegrouped}>
         <div className={css.logo2}>
