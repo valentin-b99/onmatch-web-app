@@ -26,8 +26,7 @@ const Avatar = ({
         {status && <span className={`${css.status} ${css[status]}`} />}
         {handleEdit && (
           <button type="button" className={css.edit} onClick={handleEdit}>
-            E
-            {/* TODO replace by icon */}
+            <i className="omi-pen" />
           </button>
         )}
       </div>

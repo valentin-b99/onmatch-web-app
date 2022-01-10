@@ -53,7 +53,7 @@ const ProfileCard = ({
           </div>
           {username && (
             <div className={css.eye}>
-              E
+              <i className="omi-eye" />
             </div>
           )}
         </div>
