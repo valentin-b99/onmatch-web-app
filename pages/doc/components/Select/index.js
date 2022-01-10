@@ -4,15 +4,14 @@ import Select from 'components/Select/Select';
 const select = () => {
     const [selected, setSelected] = useState('Choose One');
     const [selected2, setSelected2] = useState('Choose One');
-    
-    // Create a objet with a value, label and disabled props
+
     const items = [
         { value: 'Option 1', label: 'Option 1' },
         { value: 'Option 2', label: 'Option 2' },
         { value: 'Option 3', label: 'Option 3' },
         { value: 'Option 4', label: 'Option 4' },
         { value: 'Option 5', label: 'Option 5' },
-        { value: 'Option 6', label: 'Option 6', disabled: true },
+        { value: 'Option 6', label: 'Option 6', disabled: 'true' },
     ];
     const items2 = [
         { value: 'Option 1', label: 'Option 1' },

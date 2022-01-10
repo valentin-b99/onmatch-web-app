@@ -27,6 +27,8 @@
 		border-radius: 5px;
 		color: $colorGrey-08;
 		width: 100%;
+		max-height: 300px;
+		overflow-y: scroll;
   
 		.dropdownItem {
 			padding: 10px;
@@ -35,6 +37,14 @@
 			&:hover {
 				background: #f4f4f4;
 			}
+		}
+
+		.dropdownItemDisabled {
+			background: $colorGreyMiddle;
+			opacity: 0.5;
+			cursor: not-allowed;
+			padding: 10px;
+			transition: all 0.2s;
 		}
 	}
 }
