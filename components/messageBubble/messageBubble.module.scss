@@ -1,50 +1,47 @@
 @import '~/styles/_variables.module.scss';
 
 .messageBubbleOther {
+  background: $colorWhite;
+  border-radius: 18px;
+  width: fit-content;
+  padding: 10px 15px 10px 30px;
+  margin-right: auto;
 
-    background: $colorWhite;
-    border-radius: 18px;
-    width: fit-content;
-    padding: 10px 15px 10px 30px;
-    margin-right: auto;
+  .messageBubbleAvatarOther {
+    float: left;
+    margin-left: -60px;
+    margin-top: -30px;
+  }
 
-    
-    .messageBubbleAvatarOther {
-        float: left;
-        margin-left: -60px;
-        margin-top: -30px;
-    }
-    
-    
-    .messageBubbleMessageContent {
-        font-family: $primaryFont;
-        font-style: normal;
-        font-weight: normal;
-        font-size: 18px;
-        line-height: 27px;
-        color: $colorBlack;
-    }
+  .messageBubbleMessageContent {
+    font-family: $primaryFont;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 27px;
+    color: $colorBlack;
+  }
 }
 
 .messageBubbleMe {
-    background: $colorBlueLight;
-    border-radius: 18px;
-    width: fit-content;
-    padding: 10px 30px 10px 15px;
-    margin-left: auto;
-    
-    .messageBubbleAvatarMe {
-        float: right;
-        margin-right: -60px;
-        margin-top: -30px;
-    }
+  background: $colorBlueLight;
+  border-radius: 18px;
+  width: fit-content;
+  padding: 10px 30px 10px 15px;
+  margin-left: auto;
 
-    .messageBubbleMessageContent {
-        font-family: $primaryFont;
-        font-style: normal;
-        font-weight: normal;
-        font-size: 18px;
-        line-height: 27px;
-        color: $colorWhite;
-    }
+  .messageBubbleAvatarMe {
+    float: right;
+    margin-right: -60px;
+    margin-top: -30px;
+  }
+
+  .messageBubbleMessageContent {
+    font-family: $primaryFont;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 27px;
+    color: $colorWhite;
+  }
 }
