@@ -1,8 +1,9 @@
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import Strapi from 'strapi-sdk-js';
-import { wrapper } from '../redux/store';
-import '../styles/globals.scss';
+import storeWrapper from 'redux/store';
+import DataFetcher from 'redux/DataFetcher';
+import 'styles/globals.scss';
 
 // eslint-disable-next-line no-unused-vars
 const PATHNAME_LOGIN_NOT_REQUIRED = ['/login', '/register'];
@@ -33,8 +34,10 @@ const App = ({ Component, pageProps }) => {
   }, [router.pathname]);
 
   return (
-    <Component {...pageProps} previousPath={previousPath} Strapi={strapi} />
+    <DataFetcher>
+      <Component {...pageProps} previousPath={previousPath} Strapi={strapi} />
+    </DataFetcher>
   );
 };
 
-export default wrapper.withRedux(App);
+export default storeWrapper.withRedux(App);
