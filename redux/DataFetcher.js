@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { load as loadUser } from './user/actions';
+import { load as loadUser, update as updateUser } from './user/actions';
 
 const DataFetcher = ({ children }) => {
     const dispatch = useDispatch();
