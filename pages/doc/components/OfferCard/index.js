@@ -2,7 +2,7 @@ import OfferCard from 'components/offerCard/offerCard';
 
 const offerCard = () => {
     return (
-        <div>
+        <div style={{maxWidth: 379}}>
             <div style={{marginTop: 10, marginLeft: 10}}>
                 <OfferCard
                     logo={'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg'}
