@@ -1,25 +1,25 @@
 {
   "ignorePatterns": ["/pages/doc/**"],
-  "parser": "babel-eslint",
   "parserOptions": {
     "allowImportExportEverywhere": false,
     "codeFrame": false,
     "ecmaFeatures": {
       "jsx": true
     },
-    "ecmaVersion": 2018,
+    "requireConfigFile": false,
     "sourceType": "module"
   },
   "extends": [
+    "plugin:@next/next/recommended",
+    "next",
     "airbnb",
     "eslint:recommended",
     "plugin:react/recommended",
     "prettier"
   ],
-  "plugins": ["react", "import", "jest"],
+  "plugins": ["react", "import"],
   "env": {
     "browser": true,
-    "jest": true,
     "commonjs": true
   },
   "settings": {
@@ -30,6 +30,7 @@
     }
   },
   "rules": {
+    "indent": ["error", 2],
     "prefer-promise-reject-errors": "off",
     "react/jsx-filename-extension": "off",
     "react/no-danger": "off",
@@ -72,12 +73,11 @@
     "max-len": ["error", { "code": 120 }],
     "react/jsx-curly-spacing": ["error", "never"],
     "react/jsx-curly-newline": "off",
-    "react/jsx-indent": "off",
+    "react/jsx-indent": ["error", 2],
     "react/no-redundant-should-component-update": "error",
     "react/no-access-state-in-setstate": "error",
     "react/no-direct-mutation-state": "error",
     "react/no-did-update-set-state": ["error", "disallow-in-func"],
-    "react/boolean-prop-naming": ["error", { "rule": "^(is|has)[A-Z]([A-Za-z0-9]?)+" }],
     "lines-around-comment": "off",
     "curly": "off",
     "jsx-a11y/anchor-is-valid": 0,
@@ -89,6 +89,21 @@
         ["external", "builtin"],
         ["index", "sibling", "parent", "internal", "object"]
       ]
-    }]
-  }
+    }],
+    "react/function-component-definition": ["error", {
+      "namedComponents": ["arrow-function"]
+    }],
+    "@next/next/no-img-element": "off",
+    "react/jsx-no-useless-fragment": "off",
+    "react-hooks/exhaustive-deps": "off"
+  },
+  "overrides": [
+    {
+      "files": ["cypress/**/*.test.js"],
+      "rules": {
+        "no-undef": "off",
+        "no-unused-expressions": "off"
+      }
+    }
+  ]
 }

@@ -2,9 +2,8 @@
 
 .card {
   position: relative;
-  // padding
-
   border-radius: 5px;
+  transition: background-color 0.25s ease-out;
 
   &.border {
     border-width: 1px;
@@ -27,6 +26,12 @@
     }
     &GreyLight {
       background-color: $colorGreyLight;
+    }
+  }
+
+  &.bgHover {
+    &GreyExtraLight:hover {
+      background-color: $colorGreyExtraLight;
     }
   }
 
