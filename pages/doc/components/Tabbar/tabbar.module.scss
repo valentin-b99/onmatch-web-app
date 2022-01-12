@@ -6,9 +6,11 @@
     width: 1384px;
 
     .tabbarContent {
+        position: relative;
         background: $colorGreyExtraLight;
         box-shadow: -1px 0px 5px $colorBlack-025;
         border-radius: 0px 0px 10px 10px;
         height: 581px;
+        padding: 20px;
     }
 }

@@ -3,7 +3,7 @@ import styles from './tabbar.module.scss';
 
 const Tabbar = ({ tabs, onClick }) => {
     const [activeKey, setActiveKey] = useState(tabs[0].key);
-    
+
     const handleClick = (e, key) => {
         e.preventDefault();
         onClick(key);
