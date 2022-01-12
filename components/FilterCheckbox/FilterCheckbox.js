@@ -12,8 +12,8 @@ const FilterCheckbox = ({ list, onChange, label }) => {
             name={item.value}
             label={item.label}
             onChange={onChange}
-            isChecked={item.isChecked}
-            isDisabled={item.isDisabled}
+            checked={item.isChecked}
+            disabled={item.isDisabled}
           />
         ))}
       </div>

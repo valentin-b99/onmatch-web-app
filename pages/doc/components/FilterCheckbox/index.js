@@ -42,7 +42,7 @@ const filterCheckbox = () => {
 
     ];
     const [checked, setChecked] = useState(list.map(item => item.isChecked));
-    
+
     const onChange = (value, isChecked) => {
         const newChecked = checked.map((item, index) => {
             if (value === item.value) {
@@ -55,7 +55,7 @@ const filterCheckbox = () => {
 
     return (
         <div>
-            <FilterCheckbox list={list} onChange={onChange} checked={checked} label="Année d'expérience professionelle"/>
+            <FilterCheckbox list={list} onChange={onChange} checked={checked} label="Année d'expérience professionelle" />
         </div>
     );
 };
