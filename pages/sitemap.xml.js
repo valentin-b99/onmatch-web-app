@@ -10,9 +10,8 @@ export const getServerSideProps = ({ res }) => {
         '_app.js',
         'sitemap.xml.js',
         'doc',
-        'index.js',
       ].includes(staticPage))
-    .map(staticPagePath => `${process.env.NEXT_PUBLIC_HOST_URL}${staticPagePath}`);
+    .map(staticPagePath => `${process.env.NEXT_PUBLIC_HOST_URL}${staticPagePath === 'index.js' ? '' : staticPagePath}`);
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
