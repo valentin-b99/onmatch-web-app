@@ -19,7 +19,7 @@ const offerCard = ({
             <div className={style.offerCard_title}>
                 {title}
             </div>
-            <div className={statusClass}>
+            <div className={style[`status${stringCapitalize(status)}`]}>
                 {statusText}
             </div>
         </div>
