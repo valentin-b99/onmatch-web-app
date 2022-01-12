@@ -15,7 +15,7 @@ const Tabbar = ({ tabs, onClick }) => {
             {tabs.map(({ key, title }) => (
                 <a
                     key={key}
-                    href="#"
+                    href={`#${key}`}
                     className={`${styles.tab} ${activeKey === key ? styles.active : ''}`}
                     onClick={e => handleClick(e, key)}
                 >
