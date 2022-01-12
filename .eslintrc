@@ -78,7 +78,6 @@
     "react/no-access-state-in-setstate": "error",
     "react/no-direct-mutation-state": "error",
     "react/no-did-update-set-state": ["error", "disallow-in-func"],
-    "react/boolean-prop-naming": ["error", { "rule": "^(is|has)[A-Z]([A-Za-z0-9]?)+" }],
     "lines-around-comment": "off",
     "curly": "off",
     "jsx-a11y/anchor-is-valid": 0,
