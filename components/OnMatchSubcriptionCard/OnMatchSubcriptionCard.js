@@ -4,20 +4,20 @@ import Card from '../card/card';
 /**
  * OnMatchSubcriptionCard component. This component is the card leading to subscription process.
  *
- * @param {string} border - Define the color of border.
- * @param {string} color - Define the color of the title.
+ * @param {string} border - Define the color of border and of formule's text.
  * @param {string} shadow - Define the shadow of the card (light or strong)
  * @param {string} background - Define the background of the card (white or greyLight)
  * @param {string} padding - Define the padding of the card (9-12 or 12-14 or 15-20 or 28-28)
+ * @param {string} formule - Define the formule of the subscription (Standard/Blue/Diamant)
  * @param {object} children - Define the component to render in the card
 */
 
-
 const OnMatchSubcriptionCard = ({
   border,
-  shadow,
-  background,
-  padding,
+  shadow = 'light',
+  background = 'white',
+  padding = '15-20',
+  formule,
   children,
 }) => (
   <Card 
@@ -26,33 +26,18 @@ const OnMatchSubcriptionCard = ({
     background={background}
     padding={padding}
   >
-    {children}
+    <div className={css.title}>
+      <span className={`${css.title} ${css.onMatch}`}>
+        OnMatch&nbsp;
+        <span className={`${css.title} ${css[`${border}`]}`}>
+          {formule}
+        </span>
+      </span>
+      <div className={css.body}>  
+        {children}
+      </div> 
+    </div>
   </Card>
 );
-
-const Title = ({
-  children,
-  color = 'black',
-}) => (
-  <div className={css.title}>
-    <span className={`${css.title} ${css.onMatch}`}>
-      OnMatch&nbsp;
-    </span>
-    <span className={`${css.title} ${css[`${color}`]}`}>
-      {children}
-    </span>
-  </div>
-);
-
-const Body = ({
-  children,
-}) => (
-  <div className={css.body}>  
-    {children}
-  </div> 
-);
-
-OnMatchSubcriptionCard.Title = Title;
-OnMatchSubcriptionCard.Body = Body;
 
 export default OnMatchSubcriptionCard;
