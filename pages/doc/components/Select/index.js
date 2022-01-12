@@ -33,7 +33,7 @@ const select = () => {
     ];
 
     return (
-        <div style={{ display: 'flex' }}>
+        <div style={{ display: 'flex', marginTop: 10, marginLeft: 10 }}>
             <div style={{ marginRight: '20px' }}>
                 <Select selected={selected} setSelected={setSelected} items={items} />
             </div>

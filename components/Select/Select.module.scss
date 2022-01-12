@@ -29,6 +29,7 @@
 		width: 100%;
 		max-height: 300px;
 		overflow-y: scroll;
+		transition: opacity 0.25s ease-out, transform 0.25s ease-out;
   
 		.dropdownItem {
 			padding: 10px;
@@ -40,11 +41,31 @@
 		}
 
 		.dropdownItemDisabled {
-			background: $colorGreyMiddle;
+			background: $colorGreyLight;
 			opacity: 0.5;
 			cursor: not-allowed;
 			padding: 10px;
 			transition: all 0.2s;
+		}
+
+		&.entering {
+			opacity: 0;
+			transform: translateY(-10px);
+		}
+
+		&.entered{
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		&.exiting{
+			opacity: 0;
+			transform: translateY(-10px);
+		}
+		
+		&.exited{
+			opacity: 0;
+			transform: translateY(-10px);
 		}
 	}
 }
