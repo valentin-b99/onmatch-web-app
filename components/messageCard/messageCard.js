@@ -1,6 +1,20 @@
 import style from './messageCard.module.scss';
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
+import Link from 'next/link';
+
+
+const LinkWrapper = ({ link, children }) => (
+  <>
+    {link ? (
+      <Link href={link}>
+        <a>
+          {children}
+        </a>
+      </Link>
+    ) : children}
+  </>
+);
 
 const messageCard = ({
   avatar,
@@ -10,7 +24,7 @@ const messageCard = ({
   status,
   link,
 }) => (
-  <a href={link}>
+  <LinkWrapper link={link}>
     <div className={style.messageCard}>
       <Card padding="15-20" shadow="lighter">
         <div className={style.avatarMessage}>
@@ -31,8 +45,7 @@ const messageCard = ({
         </div>
       </Card>
     </div>
-  </a>
-
+  </LinkWrapper>
 );
 
 export default messageCard;
