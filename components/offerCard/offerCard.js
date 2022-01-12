@@ -14,7 +14,7 @@ const offerCard = ({
     
     return (
     <div className={style.offerCard}>
-    <Card padding="12-14">
+    <Card padding="12-14" shadow="lighter">
         <div className={style.offerCard_header}>
             <div className={style.offerCard_title}>
                 {title}
