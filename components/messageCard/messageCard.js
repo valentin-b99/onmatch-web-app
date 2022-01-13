@@ -16,7 +16,7 @@ const LinkWrapper = ({ link, children }) => (
   </>
 );
 
-const messageCard = ({
+const MessageCard = ({
   avatar,
   name,
   message,
@@ -48,4 +48,4 @@ const messageCard = ({
   </LinkWrapper>
 );
 
-export default messageCard;
+export default MessageCard;
