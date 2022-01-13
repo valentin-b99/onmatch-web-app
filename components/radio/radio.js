@@ -1,12 +1,12 @@
 import PropTypes from 'prop-types';
 import css from './radio.module.scss';
 
-const Radio = ({ checked, disabled, label, name, changed, value }) => (
+const Radio = ({ checked, disabled, label, name, onChange, value }) => (
   <div className={css.radioButton}>
     <input
       name={name}
       id={name}
-      onChange={changed}
+      onChange={onChange}
       value={value}
       type="radio"
       checked={checked}
@@ -21,7 +21,7 @@ Radio.propTypes = {
   disabled: PropTypes.bool,
   label: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
-  changed: PropTypes.func.isRequired,
+  onChange: PropTypes.func.isRequired,
   value: PropTypes.string.isRequired,
 };
 
