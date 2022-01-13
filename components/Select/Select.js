@@ -1,45 +1,44 @@
 import { useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { useClickAway } from 'react-use';
-import styles from 'components/Select/Select.module.scss';
 import { Transition } from 'react-transition-group';
+import styles from 'components/Select/Select.module.scss';
 
-//item is like { value: 'key-of-choose-one', label: 'Choose One' }
+// item is like { value: 'key-of-choose-one', label: 'Choose One' }
 
 const Select = ({ selected, setSelected, items }) => {
   const [isActive, setIsActive] = useState(false);
   const ref = useRef(null);
+
   useClickAway(ref, () => {
     setIsActive(false);
   });
 
-
   return (
     <div className={styles.dropdown} ref={ref}>
-      <div className={styles.dropdownBtn} onClick={() => setIsActive(!isActive)}>
+      <div className={styles.dropdownBtn} onClick={() => setIsActive(!isActive)} aria-hidden="true">
         {selected}
-        <span>
-          <i className='omi-chevron-down' />
-        </span>
+        <i className="omi-chevron-down" />
       </div>
       <Transition in={isActive} timeout={{ appear: 0, enter: 0, exit: 250 }}>
         {state => (
-          <div
-            className={`${styles.dropdownContent} ${styles[state]}`}
-          >
-            {items.map((item, index) => (
-              <div
-                key={item.value}
-                className={(item.disabled ? styles.dropdownItemDisabled : styles.dropdownItem)}
-                onClick={() => {
-                  if (item.disabled) return;
-                  setSelected(item.value);
-                  setIsActive(false);
-                }}
-              >
-                {item.label}
-              </div>
-            ))}
+          <div className={`${styles.dropdownContentWrapper} ${styles[state]}`}>
+            <div className={styles.dropdownContent}>
+              {items.map(item => (
+                <div
+                  key={item.value}
+                  className={`${styles.dropdownItem} ${item.disabled ? styles.disabled : ''}`}
+                  onClick={() => {
+                    if (item.disabled) return;
+                    setSelected(item.value);
+                    setIsActive(false);
+                  }}
+                  aria-hidden="true"
+                >
+                  {item.label}
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </Transition>
@@ -48,13 +47,13 @@ const Select = ({ selected, setSelected, items }) => {
 };
 
 Select.propTypes = {
-  selected: PropTypes.string,
-  setSelected: PropTypes.func,
+  selected: PropTypes.string.isRequired,
+  setSelected: PropTypes.func.isRequired,
   items: PropTypes.arrayOf(PropTypes.shape({
-    value: PropTypes.string,
-    label: PropTypes.string,
+    value: PropTypes.string.isRequired,
+    label: PropTypes.string.isRequired,
     disabled: PropTypes.bool,
-  })),
+  })).isRequired,
 };
 
 export default Select;

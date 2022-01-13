@@ -1,71 +1,76 @@
 @import '~/styles/_variables.module.scss';
 
-
 .dropdown {
-	width: 400px;
-	user-select: none;
-	position: relative;
-	.dropdownBtn {
-		padding: 15px 20px;
-		background: $colorWhite;
-		box-shadow: 0px 1px 5px $colorBlack-25;
-		border-radius: 5px;
-		color: $colorGrey-08;
-		display: flex;
-		align-items: center;
-		cursor: pointer;
-		justify-content: space-between;
-	}
+  width: 400px;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+  .dropdownBtn {
+    padding: 15px 20px;
+    background: $colorWhite;
+    box-shadow: 0px 1px 5px $colorBlack-25;
+    border-radius: 5px;
+    color: $colorGrey-08;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    justify-content: space-between;
+  }
 
-	.dropdownContent {
-		position: absolute;
-		top: 110%;
-		left: 0;
-		padding: 10px;
-		background: $colorWhite;
-		box-shadow: 0px 1px 5px $colorBlack-25;
-		border-radius: 5px;
-		color: $colorGrey-08;
-		width: 100%;
-		max-height: 300px;
-		overflow-y: scroll;
-		transition: opacity 0.25s ease-out, transform 0.25s ease-out;
-  
-		.dropdownItem {
-			padding: 10px;
-			cursor: pointer;
-			transition: all 0.2s;
-			&:hover {
-				background: #f4f4f4;
-			}
-		}
+  .dropdownContentWrapper {
+    position: absolute;
+    top: 95%;
+    left: 0;
+    background: $colorWhite;
+    box-shadow: 0px 1px 5px $colorBlack-25;
+    border-radius: 0 0 5px 5px;
+    color: $colorGrey-08;
+    width: 100%;
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+    z-index: -1;
+    overflow: hidden;
 
-		.dropdownItemDisabled {
-			background: $colorGreyLight;
-			opacity: 0.5;
-			cursor: not-allowed;
-			padding: 10px;
-			transition: all 0.2s;
-		}
+    .dropdownContent {
+      max-height: 300px;
+      overflow-y: scroll;
+      padding: 13px 10px 10px 10px;
 
-		&.entering {
-			opacity: 0;
-			transform: translateY(-10px);
-		}
+      .dropdownItem {
+        padding: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        border-radius: 4px;
 
-		&.entered{
-			opacity: 1;
-			transform: translateY(0);
-		}
+        &:hover {
+          background: #f4f4f4;
+        }
 
-		&.exiting{
-			opacity: 0;
-			transform: translateY(-10px);
-		}
-		
-		&.exited{
-			opacity: 0;
-			transform: translateY(-10px);
-		}
-	}
+        &.disabled {
+          background: $colorGreyLight;
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+
+      &.entering {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      &.entered {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      &.exiting {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      &.exited {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+    }
+  }
 }
