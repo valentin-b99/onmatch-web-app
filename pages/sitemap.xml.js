@@ -18,11 +18,11 @@ export const getServerSideProps = ({ res }) => {
       ${staticPages
     .map(url =>
       `<url>
-              <loc>${url}</loc>
-              <lastmod>${new Date().toISOString()}</lastmod>
-              <changefreq>monthly</changefreq>
-              <priority>1.0</priority>
-            </url>`)
+        <loc>${url}</loc>
+        <lastmod>${new Date().toISOString()}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>1.0</priority>
+      </url>`)
     .join('')}
     </urlset>`;
 
