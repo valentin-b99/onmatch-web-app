@@ -4,14 +4,6 @@
   position: relative;
   margin-bottom: 10px;
 
-  .slider {
-    position: absolute;
-    bottom: 0;
-    height: 3px;
-    background-color: $colorBlue;
-    transition: all .3s ease-in-out;
-  }
-
   .wrapper {
     padding: 10px 10px 0 10px;
     font-size: 30px;
@@ -23,8 +15,14 @@
       position: relative;
       padding: 10px 10px;
 
-      &.active {
+      transition: color 0.25s ease-out;
+
+      &:hover, &.active {
         color: $colorBlue;
+      }
+
+      &.active {
+        border-bottom: 3px solid $colorBlue;
       }
 
       i {

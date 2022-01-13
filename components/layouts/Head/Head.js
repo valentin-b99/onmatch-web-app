@@ -29,7 +29,9 @@ const Head = ({
       description={description || "Trouvez un job sans stress !\nOnMatch est une application visant à faciliter le recrutement en entreprise. Accédez à notre CVthèque et aux multiples offres d'emploi afin de trouver ce qui vous correspond le mieux."}
       canonical={process.env.NEXT_PUBLIC_HOST_URL}
       openGraph={mergeDeepRight({
-        url: url && isValidUrl(url) ? url : createFullUrl(url ?? router.asPath.substr(0, router.asPath.indexOf('#'))),
+        url: url && isValidUrl(url)
+          ? url
+          : createFullUrl(url ?? router.asPath.substring(0, router.asPath.indexOf('#'))),
         title: title ? `OnMatch | ${title}` : 'OnMatch',
         description,
         images: [

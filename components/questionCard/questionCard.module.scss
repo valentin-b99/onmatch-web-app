@@ -13,13 +13,25 @@
   position: relative;
   color: $colorBlack;
   font-family: $primaryFont;
-  font-weight: bold;
 
-  .title {  
-    font-size: 25px;
+  &,
+  .question {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  
+
+  .title {
+    font-size: 25px;
+    font-weight: bold;
+  }
+
   .question {
     font-size: 14px;
+    font-weight: 500;
   }
+}
+
+.icon {
+  font-size: 40px;
 }
