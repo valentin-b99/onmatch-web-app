@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import style from './offerCard.module.scss';
 import Card from 'components/card/card';
+import { stringCapitalize } from 'utils/formatTools';
 
 /**
  * offerCard component.
@@ -13,49 +14,49 @@ import Card from 'components/card/card';
 */
 
 const LinkWrapper = ({ url, children }) => (
-    <>
-      {url ? (
-        <Link href={url}>
-          <a>
-            {children}
-          </a>
-        </Link>
-      ) : children}
-    </>
-  );
+  <>
+    {url ? (
+      <Link href={url}>
+        <a>
+          {children}
+        </a>
+      </Link>
+    ) : children}
+  </>
+);
 
 const offerCard = ({
-    logo,
-    status,
-    time,
-    title,
-    link,
+  logo,
+  status,
+  time,
+  title,
+  link,
 }) => {
-    const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre expirée'; // Todo: use translation system
-    const stringCapitalize = str => str.charAt(0).toUpperCase() + str.slice(1);
+  // Todo: use translation system
+  const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre expirée';
 
-    return (
-        <LinkWrapper url={link}>
-            <div className={style.offerCard}>
-                <Card padding="12-14" shadow="lighter">
-                    <div className={style.offerCardHeader}>
-                        <div className={style.offerCardTitle}>
-                            {title}
-                        </div>
-                        <div className={style[`status${stringCapitalize(status)}`]}>
-                            {statusText}
-                        </div>
-                    </div>
-                    <div className={style.offerCardLogo}>
-                        <img src={logo} alt="logo" />
-                    </div>
-                    <div className={style.offerCardTime}>
-                        {time}
-                    </div>
-                </Card>
+  return (
+    <LinkWrapper url={link}>
+      <div className={style.offerCard}>
+        <Card padding="12-14" shadow="lighter">
+          <div className={style.offerCardHeader}>
+            <div className={style.offerCardTitle}>
+              {title}
             </div>
-        </LinkWrapper>
-    );
+            <div className={style[`status${stringCapitalize(status)}`]}>
+              {statusText}
+            </div>
+          </div>
+          <div className={style.offerCardLogo}>
+            <img src={logo} alt="logo" />
+          </div>
+          <div className={style.offerCardTime}>
+            {time}
+          </div>
+        </Card>
+      </div>
+    </LinkWrapper>
+  );
 };
 
 export default offerCard;
