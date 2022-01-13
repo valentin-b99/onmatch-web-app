@@ -1,25 +1,32 @@
-version: '3.7'
+version: '3.3'
 
 services:
-  web-app:
+  panel.dev.onmatch.fr:
     build:
       context: .
       dockerfile: ./docker/Dockerfile
       args:
-        - NODE_ENV=production
-        - PORT=80
-    image: web-app:dev
-    container_name: web-app
+        - NODE_ENV=${NODE_ENV}
+        - PORT=${PORT}
+    image: panel.dev.onmatch.fr
+    container_name: panel.dev.onmatch.fr
+    restart: always
     networks:
       - traefik
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik"
-      - "traefik.http.routers.panel.rule=Host(`panel.dev.onmatch.fr`)"
-      - "traefik.http.routers.panel.entrypoints=websecure"
-      - "traefik.http.routers.panel.tls=true"
+      - "traefik.http.routers.panel-dev.rule=Host(`panel.dev.onmatch.fr`)"
+      - "traefik.http.routers.panel-dev.tls.certresolver=le"
+      - "traefik.http.routers.panel-dev.entrypoints=websecure"
+      - "traefik.http.routers.panel-dev.tls=true"
+      - "traefik.http.routers.panel-dev.middlewares=dev-auth"
     env_file:
       - .env
+    volumes:
+      - .:/src
+      - /src/node_modules
+      - /src/.next
 
 networks:
   traefik:
