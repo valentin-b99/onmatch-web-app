@@ -1,52 +1,53 @@
 @import '~/styles/_variables.module.scss';
 
 .offerCard {
-    
-    width: 379px;
+  width: 100%;
 
-    
-    .offerCard_header, .offerCard_time {
-        font-family: $primaryFont;
-        font-style: normal;
-        font-weight: bold;
-        font-size: 10px;
-        line-height: 15px;
-    }
+  .offerCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
 
-    .offerCard_title {
-        float: left;
-        color: $colorDarkGrey;
-    }
-    .statusNew, .statusCurrent, .statusExpired {
-        float: right;
-    }
+  .offerCardHeader,
+  .offerCardTime {
+    font-family: $primaryFont;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 10px;
+    line-height: 15px;
+  }
 
-    .statusNew {
-        color: $colorGreen;
-    }
+  .offerCardTitle {
+    color: $colorDarkGrey;
+  }
 
-    .statusCurrent {
-        color: $colorOrange;
-    }
+  .statusNew {
+    color: $colorGreen;
+  }
 
-    .statusExpired {
-        color: $colorRed;
-    }
+  .statusCurrent {
+    color: $colorOrange;
+  }
 
-    .offerCard_logo {
-        clear: both;
-        width: 134px;
-        height: 23px;
-        margin-top: 30px;
-    }
+  .statusExpired {
+    color: $colorRed;
+  }
 
-    .offerCard_logo img {
-        width: 100%;
-        height: 100%;
-    }
+  .offerCardLogo {
+    clear: both;
+    max-width: 134px;
+    max-height: 23px;
+    margin-top: 30px;
+  }
 
-    .offerCard_time {
-        color: $colorDarkGrey;
-        margin-top: 15px;
-    }
+  .offerCardLogo img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .offerCardTime {
+    color: $colorDarkGrey;
+    margin-top: 15px;
+  }
 }

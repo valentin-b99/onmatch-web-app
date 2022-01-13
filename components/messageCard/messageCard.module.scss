@@ -3,30 +3,34 @@
 .messageCard {
   max-width: fit-content;
 
-  .AvatarMessage {
+  .avatarMessage {
     display: flex;
   }
-  
-  .Avatar {
+
+  .avatar {
     margin-top: 10px;
     margin-left: 10px;
   }
-  
+
   .message {
     margin-left: 24px;
+    overflow: hidden;
   }
 
   .message + .time {
     font-family: $primaryFont;
     font-style: normal;
   }
-  
-  .messageMessage {
+
+  .messageContent {
     font-weight: normal;
     font-size: 13px;
     line-height: 15px;
     color: $colorDarkGrey;
     margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .messageName {
