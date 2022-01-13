@@ -31,7 +31,7 @@ const indexToSplit = Math.round(OMIS.length / 2);
 const firstArr = OMIS.slice(0, indexToSplit);
 const secondArr = OMIS.slice(indexToSplit + 1);
 
-const DocOmi = () => (
+const OmiDoc = () => (
   <div style={{ display: 'flex' }}>
     <div style={{ width: '50%' }}>
       {firstArr.map(icon => (
@@ -55,4 +55,4 @@ const DocOmi = () => (
   </div>
 );
 
-export default DocOmi;
+export default OmiDoc;

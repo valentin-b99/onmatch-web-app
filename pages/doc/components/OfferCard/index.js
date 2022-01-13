@@ -1,6 +1,6 @@
 import OfferCard from 'components/offerCard/offerCard';
 
-const offerCard = () => (
+const OfferCardDoc = () => (
   <div style={{ maxWidth: 379 }}>
     <div style={{ marginTop: 10, marginLeft: 10 }}>
       <OfferCard
@@ -32,4 +32,4 @@ const offerCard = () => (
   </div>
 );
 
-export default offerCard;
+export default OfferCardDoc;

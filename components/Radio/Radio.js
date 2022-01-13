@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import style from './Radio.module.scss';
+import style from './radio.module.scss';
 
 const Radio = ({ checked, disabled, label, name, changed, value }) => (
   <div className={style.radioButton}>

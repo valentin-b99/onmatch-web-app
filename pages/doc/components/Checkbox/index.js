@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import Checkbox from 'components/Checkbox/Checkbox';
+import Checkbox from 'components/checkbox/checkbox';
 
-const checkbox = () => {
+const CheckboxDoc = () => {
 
     const [checked, setChecked] = useState(false);
     const [checked2, setChecked2] = useState(true);
@@ -27,4 +27,4 @@ const checkbox = () => {
     );
 };
 
-export default checkbox;
+export default CheckboxDoc;

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import Select from 'components/Select/Select';
+import Select from 'components/select/select';
 
-const select = () => {
+const SelectDoc = () => {
   const [selected, setSelected] = useState('Choose One');
   const [selected2, setSelected2] = useState('Choose One');
 
@@ -44,4 +44,4 @@ const select = () => {
   );
 };
 
-export default select;
+export default SelectDoc;

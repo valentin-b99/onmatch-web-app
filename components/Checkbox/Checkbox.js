@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import styles from './Checkbox.module.scss';
+import styles from './checkbox.module.scss';
 
 const Checkbox = ({ label, checked, name, disabled, onChange }) => (
   <div className={`form-group form-check ${styles.checkbox}`} >

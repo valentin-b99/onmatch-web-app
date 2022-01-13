@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { useClickAway } from 'react-use';
 import { Transition } from 'react-transition-group';
-import styles from 'components/Select/Select.module.scss';
+import styles from './select.module.scss';
 
 // item is like { value: 'key-of-choose-one', label: 'Choose One' }
 

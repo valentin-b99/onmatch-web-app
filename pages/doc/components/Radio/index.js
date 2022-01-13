@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Radio from 'components/Radio/Radio';
+import Radio from 'components/radio/radio';
 
 const RadioDoc = () => {
   const [value, setValue] = useState('1');

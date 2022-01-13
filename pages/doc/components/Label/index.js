@@ -1,6 +1,6 @@
 import Label from 'components/label/label';
 
-const label = () => (
+const LabelDoc = () => (
   <div>
     <div>
       <Label label="CDI" />
@@ -17,4 +17,4 @@ const label = () => (
   </div>
 );
 
-export default label;
+export default LabelDoc;

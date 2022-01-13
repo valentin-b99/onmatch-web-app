@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Tabbar from 'components/tabbar/tabbar';
 import Style from './tabbar.module.scss';
 
-const tabbar = () => {
+const TabbarDoc = () => {
   const [activeKey, setActiveKey] = useState('title-1');
 
   return (
@@ -36,4 +36,4 @@ const tabbar = () => {
   );
 };
 
-export default tabbar;
+export default TabbarDoc;
