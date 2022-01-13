@@ -3,6 +3,12 @@
 .offerCard {
   width: 100%;
 
+  .offerCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
   .offerCardHeader,
   .offerCardTime {
     font-family: $primaryFont;
@@ -13,13 +19,7 @@
   }
 
   .offerCardTitle {
-    float: left;
     color: $colorDarkGrey;
-  }
-  .statusNew,
-  .statusCurrent,
-  .statusExpired {
-    float: right;
   }
 
   .statusNew {
