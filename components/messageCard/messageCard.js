@@ -1,7 +1,7 @@
+import Link from 'next/link';
 import style from './messageCard.module.scss';
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
-import Link from 'next/link';
 
 
 const LinkWrapper = ({ link, children }) => (

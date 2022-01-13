@@ -6,12 +6,12 @@
   .avatarMessage {
     display: flex;
   }
-  
+
   .avatar {
     margin-top: 10px;
     margin-left: 10px;
   }
-  
+
   .message {
     margin-left: 24px;
     overflow: hidden;
@@ -21,7 +21,7 @@
     font-family: $primaryFont;
     font-style: normal;
   }
-  
+
   .messageContent {
     font-weight: normal;
     font-size: 13px;
@@ -31,7 +31,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-
   }
 
   .messageName {
