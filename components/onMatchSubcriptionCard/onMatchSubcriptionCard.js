@@ -1,5 +1,5 @@
 import Card from 'components/card/card';
-import css from './OnMatchSubcriptionCard.module.scss';
+import css from './onMatchSubcriptionCard.module.scss';
 
 const FORMULE_BORDER_MAPPING = {
   standard: 'black',

@@ -1,4 +1,4 @@
-import OnMatchSubcriptionCard from 'components/OnMatchSubcriptionCard1/OnMatchSubcriptionCard';
+import OnMatchSubcriptionCard from 'components/onMatchSubcriptionCard/onMatchSubcriptionCard';
 
 const OnMatchSubcriptionCardDoc = () => (
   <div style={{maxWidth: 400, margin: '50px auto' }}>
