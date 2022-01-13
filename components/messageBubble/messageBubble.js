@@ -1,5 +1,5 @@
 import Avatar from 'components/avatar/avatar';
-import style from './messageBubble.module.scss';
+import css from './messageBubble.module.scss';
 
 const messageBubble = ({
   avatar,
@@ -10,9 +10,9 @@ const messageBubble = ({
   const messageWithLineBreak = message.split('\n').join('<br />');
 
   return (
-    <div className={`${me ? style.messageBubbleMe : style.messageBubbleOther}`}>
-      <div className={style.messageBubbleMessageContent} dangerouslySetInnerHTML={{ __html: messageWithLineBreak }} />
-      <div className={`${me ? style.messageBubbleAvatarMe : style.messageBubbleAvatarOther}`}>
+    <div className={`${me ? css.messageBubbleMe : css.messageBubbleOther}`}>
+      <div className={css.messageBubbleMessageContent} dangerouslySetInnerHTML={{ __html: messageWithLineBreak }} />
+      <div className={`${me ? css.messageBubbleAvatarMe : css.messageBubbleAvatarOther}`}>
         <Avatar src={avatar} status={status} />
       </div>
     </div>

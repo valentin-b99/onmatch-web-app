@@ -1,5 +1,4 @@
 import Link from 'next/link';
-
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';

@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import style from './messageCard.module.scss';
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
+import css from './messageCard.module.scss';
 
 
 const LinkWrapper = ({ link, children }) => (
@@ -25,22 +25,22 @@ const messageCard = ({
   link,
 }) => (
   <LinkWrapper link={link}>
-    <div className={style.messageCard}>
+    <div className={css.messageCard}>
       <Card padding="15-20" shadow="lighter">
-        <div className={style.avatarMessage}>
-          <div className={style.avatar}>
+        <div className={css.avatarMessage}>
+          <div className={css.avatar}>
             <Avatar src={avatar} name={name} status={status} size="small" />
           </div>
-          <div className={style.message}>
-            <div className={style.messageName}>
+          <div className={css.message}>
+            <div className={css.messageName}>
               {name}
             </div>
-            <div className={style.messageContent}>
+            <div className={css.messageContent}>
               {message}
             </div>
           </div>
         </div>
-        <div className={style.time}>
+        <div className={css.time}>
           {time}
         </div>
       </Card>

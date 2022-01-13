@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import style from './offerCard.module.scss';
 import Card from 'components/card/card';
+import css from './offerCard.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
 
 /**
@@ -37,20 +37,20 @@ const offerCard = ({
 
   return (
     <LinkWrapper url={link}>
-      <div className={style.offerCard}>
+      <div className={css.offerCard}>
         <Card padding="12-14" shadow="lighter">
-          <div className={style.offerCardHeader}>
-            <div className={style.offerCardTitle}>
+          <div className={css.offerCardHeader}>
+            <div className={css.offerCardTitle}>
               {title}
             </div>
-            <div className={style[`status${stringCapitalize(status)}`]}>
+            <div className={css[`status${stringCapitalize(status)}`]}>
               {statusText}
             </div>
           </div>
-          <div className={style.offerCardLogo}>
+          <div className={css.offerCardLogo}>
             <img src={logo} alt="logo" />
           </div>
-          <div className={style.offerCardTime}>
+          <div className={css.offerCardTime}>
             {time}
           </div>
         </Card>

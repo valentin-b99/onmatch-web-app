@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
-import Style from './label.module.scss';
+import css from './label.module.scss';
 
 const Label = ({ label, small }) => (
-  <div className={`${Style.label} ${small ? Style.small : ''}`}>
+  <div className={`${css.label} ${small ? css.small : ''}`}>
     {label}
   </div>
 );
@@ -10,6 +10,10 @@ const Label = ({ label, small }) => (
 Label.propTypes = {
   label: PropTypes.string.isRequired,
   small: PropTypes.bool,
+};
+
+Label.defaultProps = {
+  small: false,
 };
 
 export default Label;

@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { useClickAway } from 'react-use';
 import { Transition } from 'react-transition-group';
-import styles from './select.module.scss';
+import css from './select.module.scss';
 
 // item is like { value: 'key-of-choose-one', label: 'Choose One' }
 
@@ -15,19 +15,19 @@ const Select = ({ selected, setSelected, items }) => {
   });
 
   return (
-    <div className={styles.dropdown} ref={ref}>
-      <div className={styles.dropdownBtn} onClick={() => setIsActive(!isActive)} aria-hidden="true">
+    <div className={css.dropdown} ref={ref}>
+      <div className={css.dropdownBtn} onClick={() => setIsActive(!isActive)} aria-hidden="true">
         {selected}
         <i className="omi-chevron-down" />
       </div>
       <Transition in={isActive} timeout={{ appear: 0, enter: 0, exit: 250 }}>
         {state => (
-          <div className={`${styles.dropdownContentWrapper} ${styles[state]}`}>
-            <div className={styles.dropdownContent}>
+          <div className={`${css.dropdownContentWrapper} ${css[state]}`}>
+            <div className={css.dropdownContent}>
               {items.map(item => (
                 <div
                   key={item.value}
-                  className={`${styles.dropdownItem} ${item.disabled ? styles.disabled : ''}`}
+                  className={`${css.dropdownItem} ${item.disabled ? css.disabled : ''}`}
                   onClick={() => {
                     if (item.disabled) return;
                     setSelected(item.value);

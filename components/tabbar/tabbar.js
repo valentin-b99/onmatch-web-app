@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import styles from './tabbar.module.scss';
+import css from './tabbar.module.scss';
 
 const Tabbar = ({ tabs, onClick }) => {
   const [activeKey, setActiveKey] = useState(tabs[0].key);
@@ -11,15 +11,15 @@ const Tabbar = ({ tabs, onClick }) => {
   };
 
   return (
-    <div className={styles.tabbar}>
+    <div className={css.tabbar}>
       {tabs.map(({ key, title }) => (
         <a
           key={key}
           href={`#${key}`}
-          className={`${styles.tab} ${activeKey === key ? styles.active : ''}`}
+          className={`${css.tab} ${activeKey === key ? css.active : ''}`}
           onClick={e => handleClick(e, key)}
         >
-          <span className={styles.title}>{title}</span>
+          <span className={css.title}>{title}</span>
         </a>
       ))}
     </div>

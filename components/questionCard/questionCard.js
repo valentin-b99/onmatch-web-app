@@ -1,5 +1,5 @@
+import Card from 'components/card/card';
 import css from './questionCard.module.scss';
-import Card from '../card/card';
 
 /**
  * QuestionCard component. This component is custom Question card.

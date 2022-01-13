@@ -11,7 +11,6 @@ import { stringCapitalize } from 'utils/formatTools';
  * @param {string} padding - Define the padding of the card (9-12 or 12-14 or 15-20 or 28-20 or 28-28)
  * @param {object} children - Define the component to render in the card
 */
-
 const Card = ({
   border,
   shadow = 'light',
