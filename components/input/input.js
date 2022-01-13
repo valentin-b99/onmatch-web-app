@@ -14,26 +14,26 @@ const Input = ({
   label,
   type,
 }) => (
-  (type === 'round') ? <div 
+  (type === 'round') ? <div
     className={css.roundedTextarea}>
-  <input 
-    className={css.roundedInput} 
-    type="text" 
-    placeholder={label}/>
-</div>
+    <input
+      className={css.roundedInput}
+      type="text"
+      placeholder={label}/>
+  </div>
 
-  : (type === 'square') ? <div 
-    className={css.squaredTextarea}>
-  <input 
-    className={css.squaredInput} 
-    type="text" 
-    placeholder={label}/>
-</div>
+    : (type === 'square') ? <div
+      className={css.squaredTextarea}>
+      <input
+        className={css.squaredInput}
+        type="text"
+        placeholder={label}/>
+    </div>
 
-  : <Textarea 
-      label={label} 
-      color={color}
-    />
+      : <Textarea
+        label={label}
+        color={color}
+      />
 );
 
 export default Input;
