@@ -1,25 +1,19 @@
-import DocOnMatchSubcriptionCard from 'components/OnMatchSubcriptionCard/OnMatchSubcriptionCard';
+import OnMatchSubcriptionCard from 'components/OnMatchSubcriptionCard/OnMatchSubcriptionCard';
 
-const OnMatchSubcriptionCard = () => (
+const OnMatchSubcriptionCardDoc = () => (
   <div style={{maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
-      <DocOnMatchSubcriptionCard formule="Standard" border="black">
-          Présentez vous brièvement.
-      </DocOnMatchSubcriptionCard>
+      <OnMatchSubcriptionCard formule="standard" />
     </div>
 
     <div style={{ margin: '50px 0' }}>
-      <DocOnMatchSubcriptionCard formule="Blue" border="blue">
-          Présentez vous brièvement.
-      </DocOnMatchSubcriptionCard>
+      <OnMatchSubcriptionCard formule="blue" />
     </div>
 
     <div style={{ margin: '50px 0' }}>
-      <DocOnMatchSubcriptionCard formule="Diamant" border="blueLight  ">
-          Présentez vous brièvement.
-      </DocOnMatchSubcriptionCard>
+      <OnMatchSubcriptionCard formule="diamant" />
     </div>
   </div>
 );
 
-export default OnMatchSubcriptionCard;
+export default OnMatchSubcriptionCardDoc;

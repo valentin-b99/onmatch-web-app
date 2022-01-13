@@ -1,41 +1,45 @@
+import Card from 'components/card/card';
 import css from './OnMatchSubcriptionCard.module.scss';
-import Card from '../card/card';
+
+const FORMULE_BORDER_MAPPING = {
+  standard: 'black',
+  blue: 'blue',
+  diamant: 'blueLight',
+};
+
+const FORMULE_NAME_MAPPING = {
+  standard: 'Standard',
+  blue: 'Blue',
+  diamant: 'Diamond',
+};
+
+const FORMULE_DESCRIPTION_MAPPING = {
+  standard: '1 semaine d’accés à notre CVTchèque !',
+  blue: '1 mois de CVThèque + annonces boostées !',
+  diamant: '6 mois de CVThèque  + annonces boostées !',
+};
 
 /**
  * OnMatchSubcriptionCard component. This component is the card leading to subscription process.
  *
- * @param {string} border - Define the color of border and of formule's text.
- * @param {string} shadow - Define the shadow of the card (light or strong)
- * @param {string} background - Define the background of the card (white or greyLight)
- * @param {string} padding - Define the padding of the card (9-12 or 12-14 or 15-20 or 28-28)
- * @param {string} formule - Define the formule of the subscription (Standard/Blue/Diamant)
- * @param {object} children - Define the component to render in the card
+ * @param {string} formule - Define the formule of the subscription (standard/blue/diamant)
 */
-
-const OnMatchSubcriptionCard = ({
-  border,
-  shadow = 'light',
-  background = 'white',
-  padding = '15-20',
-  formule,
-  children,
-}) => (
-  <Card 
-    border={border}
-    shadow={shadow}
-    background={background}
-    padding={padding}
+const OnMatchSubcriptionCard = ({ formule }) => (
+  <Card
+    border={FORMULE_BORDER_MAPPING[formule]}
+    shadow="lighter"
+    padding="15-20"
   >
     <div className={css.title}>
-      <span className={`${css.title} ${css.onMatch}`}>
+      <span className={css.title}>
         OnMatch&nbsp;
-        <span className={`${css.title} ${css[`${border}`]}`}>
-          {formule}
+        <span className={`${css.formule} text-${FORMULE_BORDER_MAPPING[formule]}`}>
+          {FORMULE_NAME_MAPPING[formule]}
         </span>
       </span>
-      <div className={css.body}>  
-        {children}
-      </div> 
+      <div className={css.body}>
+        {FORMULE_DESCRIPTION_MAPPING[formule]}
+      </div>
     </div>
   </Card>
 );

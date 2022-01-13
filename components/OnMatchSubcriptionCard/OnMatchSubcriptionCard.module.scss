@@ -6,19 +6,10 @@
   font-family: $primaryFont;
   font-size: 24px;
   text-align: center;
+  color: $colorDarkGrey;
 
-  &.onMatch {
+  .formule {
     font-weight: bold;
-    color: $colorDarkGrey;
-  }
-  &.black {
-    color: $colorBlack;
-  }
-  &.blue {
-    color: $colorBlue;
-  }
-  &.blueLight {
-    color: $colorBlueLight;
   }
 }
 
