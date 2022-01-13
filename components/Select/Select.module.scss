@@ -1,7 +1,7 @@
 @import '~/styles/_variables.module.scss';
 
 .dropdown {
-  width: 400px;
+  width: 100%;
   user-select: none;
   position: relative;
   z-index: 1;
@@ -30,6 +30,23 @@
     z-index: -1;
     overflow: hidden;
 
+    &.entering {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    &.entered {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    &.exiting {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    &.exited {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
     .dropdownContent {
       max-height: 300px;
       overflow-y: scroll;
@@ -50,26 +67,6 @@
           opacity: 0.5;
           cursor: not-allowed;
         }
-      }
-
-      &.entering {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-
-      &.entered {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      &.exiting {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-
-      &.exited {
-        opacity: 0;
-        transform: translateY(-10px);
       }
     }
   }

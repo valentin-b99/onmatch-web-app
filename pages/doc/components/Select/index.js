@@ -34,10 +34,12 @@ const select = () => {
 
   return (
     <div style={{ display: 'flex', marginTop: 10, marginLeft: 10 }}>
-      <div style={{ marginRight: '20px' }}>
+      <div style={{ width: 400, marginRight: '20px' }}>
         <Select selected={selected} setSelected={setSelected} items={items} />
       </div>
-      <Select selected={selected2} setSelected={setSelected2} items={items2} />
+      <div style={{ width: 400, marginRight: '20px' }}>
+        <Select selected={selected2} setSelected={setSelected2} items={items2} />
+      </div>
     </div>
   );
 };
