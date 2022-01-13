@@ -1,0 +1,92 @@
+@import '~/styles/_variables.module.scss';
+
+.radioButton {
+  $input-radio-size: 20px;
+
+  font-family: $primaryFont;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 21px;
+  color: $colorGrey-08;
+  %transition {
+    transition: 0.3s;
+  }
+
+  input[type='radio'] {
+    display: none;
+
+    & + label {
+      position: relative;
+      display: inline-block;
+      line-height: $input-radio-size - 2px;
+      margin: 10px;
+      padding-left: $input-radio-size + 8px;
+      padding-top: 3px;
+      @extend %transition;
+      &:after,
+      &:before {
+        content: '';
+        display: block;
+        position: absolute;
+        width: $input-radio-size;
+        height: $input-radio-size;
+        line-height: $input-radio-size;
+        border-radius: 50%;
+        background: $colorWhite;
+        top: $input-radio-size / 2;
+        left: $input-radio-size / 2;
+        transform: translate(-50%, -50%);
+        @extend %transition;
+      }
+
+      &:after {
+        z-index: 1;
+        box-shadow: 0 0 0 1px $colorGreylightShade inset, 0 0 0 $input-radio-size $colorWhite inset,
+          0 0 0 0 $colorBlueLight inset;
+      }
+
+      &:before {
+        z-index: -1;
+      }
+    }
+
+    &:checked + label:after {
+      box-shadow: 0 0 0 1px $colorBlueLight inset, 0 0 0 6px $colorWhite inset,
+        0 0 0 $input-radio-size $colorBlueLight inset;
+    }
+
+    &:not(:checked):not(:disabled):hover + label {
+      color: $colorBlueLight;
+      cursor: pointer;
+      &:after {
+        box-shadow: 0 0 0 2px $colorBlueLight inset, 0 0 0 16px $colorWhite inset,
+          0 0 0 $input-radio-size $colorBlueLight inset;
+      }
+    }
+
+    &:disabled + label {
+      color: $colorGreyMiddle;
+      opacity: 0.5;
+      cursor: not-allowed;
+
+      &:after {
+        box-shadow: 0 0 0 1px $colorGreylightShade inset, 0 0 0 $input-radio-size $colorGreyMiddle inset,
+          0 0 0 0 $colorGreyMiddle inset;
+      }
+    }
+
+    &:checked + label:before {
+      background: $colorBlueLight;
+      width: $input-radio-size * 3;
+      height: $input-radio-size * 3;
+      opacity: 0;
+    }
+
+    &:checked + label {
+      color: $colorBlueLight;
+      font-weight: 600;
+      transition: none;
+    }
+  }
+}

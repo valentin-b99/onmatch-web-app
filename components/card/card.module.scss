@@ -1,0 +1,67 @@
+@import '~/styles/_variables.module.scss';
+
+.card {
+  position: relative;
+  border-radius: 5px;
+  transition: background-color 0.25s ease-out;
+
+  &.border {
+    border-width: 1px;
+    border-style: solid;
+
+    &.black {
+      border-color: $colorBlack;
+    }
+    &.blue {
+      border-color: $colorBlue;
+    }
+    &.blueLight {
+      border-color: $colorBlueLight;
+    }
+  }
+
+  &.bg {
+    &White {
+      background-color: $colorWhite;
+    }
+    &GreyLight {
+      background-color: $colorGreyLight;
+    }
+  }
+
+  &.bgHover {
+    &GreyExtraLight:hover {
+      background-color: $colorGreyExtraLight;
+    }
+  }
+
+  &.shadow {
+    &Lighter {
+      box-shadow: 0px 2px 5px $colorBlack-025;
+    }
+    &Light {
+      box-shadow: 0px 2px 5px $colorBlack-05;
+    }
+    &Strong {
+      box-shadow: 0px 5px 25px $colorBlack-05;
+    }
+  }
+
+  &.padding- {
+    &9-12 {
+      padding: 9px 12px;
+    }
+    &12-14 {
+      padding: 12px 14px;
+    }
+    &15-20 {
+      padding: 15px 20px;
+    }
+    &28-20 {
+      padding: 28px 20px;
+    }
+    &28-28 {
+      padding: 28px 28px;
+    }
+  }
+}
