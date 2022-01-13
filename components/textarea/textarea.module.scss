@@ -32,7 +32,7 @@
   .input {
     background: transparent;
     border: none;
-  
+
     &.black {
       color: $colorBlack;
     }
@@ -42,10 +42,11 @@
     &.blueLight {
       color: $colorBlueLight;
     }
-  
-    &:not(:placeholder-shown) + .label { // TODO : Faire animation
+
+    &:not(:placeholder-shown) + .label {
+      // TODO : Faire animation
       top: 0px;
-      
+
       font-size: 8px;
       line-height: 12px;
     }

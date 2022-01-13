@@ -1,19 +1,19 @@
 import Textarea from 'components/textarea/textarea';
 
-const DocTextarea = () => (
+const TextareaDoc = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
-      <Textarea label="Email"/>
+      <Textarea id="1" label="Email"/>
     </div>
 
     <div style={{ margin: '50px 0' }}>
-      <Textarea label="Blue Textarea" color="blue"/>
+      <Textarea id="2" label="Blue Textarea" color="blue"/>
     </div>
 
     <div style={{ margin: '50px 0' }}>
-      <Textarea label="Light blue Label" color="blueLight"/>
+      <Textarea id="3" label="Light blue Label" color="blueLight"/>
     </div>
-</div>
+  </div>
 );
 
-export default DocTextarea;
+export default TextareaDoc;

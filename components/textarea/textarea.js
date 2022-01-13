@@ -6,15 +6,13 @@ import css from './textarea.module.scss';
  * @param {string} color - Define the color of component (text and line).
  * @param {string} label - Define the label's text.
 */
-
-
 const Textarea = ({
+  id,
   label,
   color = 'black',
 }) => (
-  // eslint-disable-next-line jsx-a11y/label-has-associated-control
-  <label className={`${css.textArea} ${css[`${color}`]}`}>
-    <input className={`${css.input} ${css[`${color}`]}`} type="text" placeholder=""/>
+  <label htmlFor={id} className={`${css.textArea} ${css[`${color}`]}`}>
+    <input id={id} className={`${css.input} ${css[`${color}`]}`} type="text" placeholder=""/>
     <span className={css.label}>
       {label}
     </span>
