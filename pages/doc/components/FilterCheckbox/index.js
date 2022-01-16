@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import FilterCheckbox from 'components/FilterCheckbox/FilterCheckbox';
 
 const filterCheckbox = () => {
@@ -41,21 +40,10 @@ const filterCheckbox = () => {
     },
 
   ];
-  const [checked, setChecked] = useState(list.map(item => item.isChecked));
-
-  const onChange = (value, isChecked) => {
-    const newChecked = checked.map(item => {
-      if (value === item.value) {
-        return { ...item, isChecked };
-      }
-      return item;
-    });
-    setChecked(newChecked);
-  };
 
   return (
     <div>
-      <FilterCheckbox list={list} onChange={onChange} checked={checked} label="Année d'expérience professionelle" />
+      <FilterCheckbox list={list} label="Année d'expérience professionelle" />
     </div>
   );
 };
