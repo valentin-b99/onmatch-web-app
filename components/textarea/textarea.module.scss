@@ -1,54 +1,57 @@
 @import '~/styles/_variables.module.scss';
 
 .textArea {
-  position: relative;
+  display: flex;
+  position: relative; 
+  
   font-family: Poppins;
   font-style: normal;
 
-  background: transparent;
-  border: none;
+  .input {
+    border: 1px solid $colorBlack;
+    background-color: transparent;
 
-  border-bottom: 1px solid $colorBlack;
-  padding: 12px 12px;
+    padding: 0 5px;
+    height: 20px;
 
-  &.black {
-    color: $colorBlack;
-  }
-  &.blue {
-    color: $colorBlue;
-    border-bottom: 1px solid $colorBlue;
-  }
-  &.blueLight {
-    color: $colorBlueLight;
-    border-bottom: 1px solid $colorBlueLight;
+    &:not(:placeholder-shown) + .label {
+      transform: translateY(-20px);
+      font-size: 11px;
+      transition-duration: .2s;
+    }
+
+    &.color {
+      &Black {
+        color: $colorBlack;
+        border-color: $colorBlack;
+      }
+      &Blue {
+        color: $colorBlue;
+        border-color: $colorBlue;  
+      }
+      &BlueLight {
+        color: $colorBlueLight;
+        border-color: $colorBlueLight;
+      }
+    }
   }
 
   .label {
     position: absolute;
-    top: 20px;
-    left: 12px;
-  }
-
-  .input {
-    background: transparent;
-    border: none;
-
-    &.black {
-      color: $colorBlack;
-    }
-    &.blue {
-      color: $colorBlue;
-    }
-    &.blueLight {
-      color: $colorBlueLight;
-    }
-
-    &:not(:placeholder-shown) + .label {
-      // TODO : Faire animation
-      top: 0px;
-
-      font-size: 8px;
-      line-height: 12px;
+    margin: 0 15px;
+    
+    cursor: text;
+    
+    &.color {
+      &Black {
+        color: $colorBlack;
+      }
+      &Blue {
+        color: $colorBlue;  
+      }
+      &BlueLight {
+        color: $colorBlueLight;
+      }
     }
   }
 }

@@ -1,3 +1,4 @@
+import { stringCapitalize } from 'utils/formatTools';
 import css from './textarea.module.scss';
 
 /**
@@ -11,12 +12,12 @@ const Textarea = ({
   label,
   color = 'black',
 }) => (
-  <label htmlFor={id} className={`${css.textArea} ${css[`${color}`]}`}>
-    <input id={id} className={`${css.input} ${css[`${color}`]}`} type="text" placeholder=""/>
-    <span className={css.label}>
-      {label}
-    </span>
-  </label>
-);
+    <div className={css.textArea}>
+      <input id={id} className={`${css.input} ${css[`color${stringCapitalize(color)}`]}`} type="text" placeholder=" " />
+      <label htmlFor={id} className={`${css.label} ${css[`color${stringCapitalize(color)}`]}`}>
+        {label}
+      </label>
+    </div>
+  );
 
 export default Textarea;
