@@ -8,16 +8,16 @@ import { stringCapitalize } from 'utils/formatTools';
  * @param {string} shadow - Define the shadow of the card (lighter or light or strong)
  * @param {string} background - Define the background of the card (white or greyLight)
  * @param {string} backgroundHover - Define the background of the card when it's hovered (greyExtraLight)
- * @param {string} padding - Define the padding of the card (9-12 or 12-14 or 15-20 or 28-28)
+ * @param {string} padding - Define the padding of the card (9-12 or 12-14 or 15-20 or 28-20 or 28-28)
  * @param {object} children - Define the component to render in the card
 */
-
 const Card = ({
   border,
   shadow = 'light',
   background = 'white',
   backgroundHover,
   padding = '9-12',
+  cursor,
   children,
 }) => (
   <div
@@ -34,6 +34,7 @@ const Card = ({
     } ${
       css[`shadow${stringCapitalize(shadow)}`]
     }`}
+    style={{ cursor }}
   >
     {children}
   </div>

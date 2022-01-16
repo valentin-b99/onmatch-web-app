@@ -1,0 +1,47 @@
+import Card from 'components/card/card';
+import css from './onMatchSubcriptionCard.module.scss';
+
+const FORMULE_BORDER_MAPPING = {
+  standard: 'black',
+  blue: 'blue',
+  diamant: 'blueLight',
+};
+
+const FORMULE_NAME_MAPPING = {
+  standard: 'Standard',
+  blue: 'Blue',
+  diamant: 'Diamond',
+};
+
+const FORMULE_DESCRIPTION_MAPPING = {
+  standard: '1 semaine d’accés à notre CVTchèque !',
+  blue: '1 mois de CVThèque + annonces boostées !',
+  diamant: '6 mois de CVThèque  + annonces boostées !',
+};
+
+/**
+ * OnMatchSubcriptionCard component. This component is the card leading to subscription process.
+ *
+ * @param {string} formule - Define the formule of the subscription (standard/blue/diamant)
+*/
+const OnMatchSubcriptionCard = ({ formule }) => (
+  <Card
+    border={FORMULE_BORDER_MAPPING[formule]}
+    shadow="lighter"
+    padding="15-20"
+  >
+    <div className={css.title}>
+      <span className={css.title}>
+        OnMatch&nbsp;
+        <span className={`${css.formule} text-${FORMULE_BORDER_MAPPING[formule]}`}>
+          {FORMULE_NAME_MAPPING[formule]}
+        </span>
+      </span>
+      <div className={css.body}>
+        {FORMULE_DESCRIPTION_MAPPING[formule]}
+      </div>
+    </div>
+  </Card>
+);
+
+export default OnMatchSubcriptionCard;

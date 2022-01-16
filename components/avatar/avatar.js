@@ -11,7 +11,6 @@ import css from './avatar.module.scss';
  *
  * @todo function handleEdit
 */
-
 const Avatar = ({
   src,
   name,

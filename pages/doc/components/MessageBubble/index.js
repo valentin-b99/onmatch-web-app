@@ -1,6 +1,6 @@
 import MessageBubble from 'components/messageBubble/messageBubble';
 
-const messageBubble = () => (
+const MessageBubbleDoc = () => (
   <div style={{ marginLeft: 50, marginTop: 50, marginRight: 50 }}>
     <MessageBubble
       avatar="https://i.imgur.com/fttbGKi.png"
@@ -19,4 +19,4 @@ const messageBubble = () => (
   </div>
 );
 
-export default messageBubble;
+export default MessageBubbleDoc;
