@@ -44,7 +44,7 @@ const filterCheckbox = () => {
 
   const [checkedList, setCheckedList] = useState([]);
 
-  // function onChange that take a array and affect it to checkedList
+
   const onChange = (array) => {
     setCheckedList(array);
   };
