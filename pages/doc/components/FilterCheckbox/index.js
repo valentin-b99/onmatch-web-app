@@ -1,4 +1,5 @@
 import FilterCheckbox from 'components/FilterCheckbox/FilterCheckbox';
+import { useState } from 'react';
 
 const filterCheckbox = () => {
   const list = [
@@ -41,9 +42,17 @@ const filterCheckbox = () => {
 
   ];
 
+  const [checkedList, setCheckedList] = useState([]);
+
+  // function onChange that take a array and affect it to checkedList
+  const onChange = (array) => {
+    setCheckedList(array);
+  };
+
   return (
     <div>
-      <FilterCheckbox list={list} label="Année d'expérience professionelle" />
+      <FilterCheckbox list={list} label="Année d'expérience professionelle" onChange={onChange} />
+      <button onClick={() => console.log(checkedList)}>Show checkedList in console</button>
     </div>
   );
 };

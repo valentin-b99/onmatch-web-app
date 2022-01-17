@@ -3,7 +3,8 @@ import Checkbox from 'components/checkbox/checkbox';
 import style from './FilterCheckbox.module.scss';
 import { useState } from 'react';
 
-const FilterCheckbox = ({ list, label }) => {
+const FilterCheckbox = ({ list, label, onChange }) => {
+
   const [check, setCheck] = useState(list.map(item => ({
     value: item.value,
     isChecked: item.isChecked,
@@ -24,6 +25,8 @@ const FilterCheckbox = ({ list, label }) => {
     }
     );
     setCheck(newCheck);
+    const checkedList = newCheck.filter(item => item.isChecked);
+    onChange(checkedList);
   };
 
   return (
