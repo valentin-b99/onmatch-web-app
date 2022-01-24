@@ -1,7 +1,7 @@
 import FilterCheckbox from 'components/FilterCheckbox/FilterCheckbox';
 import { useState } from 'react';
 
-const filterCheckbox = () => {
+const FilterCheckboxDoc = () => {
   const list = [
     {
       value: '1',
@@ -57,4 +57,4 @@ const filterCheckbox = () => {
   );
 };
 
-export default filterCheckbox;
+export default FilterCheckboxDoc;
