@@ -30,7 +30,7 @@
     }
   },
   "rules": {
-    "indent": ["error", 2],
+    "indent": ["error", 2, { "SwitchCase": 1 }],
     "prefer-promise-reject-errors": "off",
     "react/jsx-filename-extension": "off",
     "react/no-danger": "off",
@@ -95,7 +95,8 @@
     }],
     "@next/next/no-img-element": "off",
     "react/jsx-no-useless-fragment": "off",
-    "react-hooks/exhaustive-deps": "off"
+    "react-hooks/exhaustive-deps": "off",
+    "react-hooks/rules-of-hooks": "off"
   },
   "overrides": [
     {

@@ -28,6 +28,7 @@
     "@sentry/nextjs": "^6.16.1",
     "cypress-real-events": "^1.6.0",
     "next": "^12.0.7",
+    "next-redux-wrapper": "^7.0.5",
     "next-seo": "^4.26.0",
     "prop-types": "^15.7.2",
     "ramda": "^0.27.1",
@@ -35,6 +36,9 @@
     "react-dom": "^17.0.2",
     "react-transition-group": "^4.4.2",
     "react-use": "^17.3.1",
+    "react-redux": "^7.2.6",
+    "redux": "^4.1.2",
+    "redux-thunk": "^2.4.1",
     "sass": "^1.45.1",
     "strapi-sdk-js": "^1.0.2",
     "url-join": "^4.0.1"
