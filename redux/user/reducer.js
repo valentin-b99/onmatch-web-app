@@ -2,7 +2,7 @@ import { LOAD, SET, UPDATE, RESET } from './actions';
 import { load, save, initialState } from './persist';
 
 
-const reducer = (state = initialState, action) => {
+const reducer = (state = initialState, action = null) => {
   const { type, payload } = action;
 
   switch (type) {
