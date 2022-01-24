@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
+import { useState } from 'react';
 import Checkbox from 'components/checkbox/checkbox';
 import style from './FilterCheckbox.module.scss';
-import { useState } from 'react';
 
 const FilterCheckbox = ({ list, label, onChange }) => {
 
@@ -11,14 +11,14 @@ const FilterCheckbox = ({ list, label, onChange }) => {
   }
   )));
 
-  const handleChange = (e) => {
-    const value = e.target.id;
+  const handleChange = e => {
+    const value = e.target.name;
     const isChecked = e.target.checked;
-    const newCheck = check.map((item) => {
+    const newCheck = check.map(item => {
       if (item.value === value) {
         return {
           value: item.value,
-          isChecked: isChecked,
+          isChecked,
         };
       }
       return item;
