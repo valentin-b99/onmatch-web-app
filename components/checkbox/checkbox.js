@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import styles from './Checkbox.module.scss';
+import css from './checkbox.module.scss';
 
 const Checkbox = ({ label, checked, name, disabled, onChange }) => (
-  <div className={`form-group form-check ${styles.checkbox}`} >
+  <div className={`form-group form-check ${css.checkbox}`}>
     <input
       type="checkbox"
       name={name}
@@ -13,7 +13,7 @@ const Checkbox = ({ label, checked, name, disabled, onChange }) => (
       disabled={disabled}
     />
     <label htmlFor={name}>
-      <span className={styles.customCheckbox} />
+      <span className={css.customCheckbox} />
       {label}
     </label>
   </div>

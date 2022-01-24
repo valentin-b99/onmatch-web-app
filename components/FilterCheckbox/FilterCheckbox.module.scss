@@ -1,0 +1,13 @@
+@import '~/styles/_variables.module.scss';
+
+.filterCheckbox {
+  font-family: $primaryFont;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 20px;
+
+  .checkboxList {
+    margin-top: 10px;
+  }
+}

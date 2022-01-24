@@ -1,6 +1,6 @@
 import ProfileCard from 'components/profileCard/profileCard';
 
-const DocProfileCard = () => (
+const ProfileCardDoc = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
       <ProfileCard
@@ -74,4 +74,4 @@ const DocProfileCard = () => (
   </div>
 );
 
-export default DocProfileCard;
+export default ProfileCardDoc;
