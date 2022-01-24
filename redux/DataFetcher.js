@@ -1,15 +1,34 @@
 import { useEffect } from 'react';
+import { useRouter } from 'next/router';
 import { useDispatch } from 'react-redux';
+import Strapi from 'strapi-sdk-js';
 
-import { load as loadUser } from './user/actions';
+import { set as setUser } from './user/actions';
+import strapiConfig from 'strapi.config';
+
+const PATHNAME_LOGIN_NOT_REQUIRED = ['/login', '/register'];
+
+export const strapi = new Strapi(strapiConfig);
 
 const DataFetcher = ({ children }) => {
   const dispatch = useDispatch();
+  const router = useRouter();
 
-  useEffect(() => {
+  useEffect(async () => {
     if (!process.browser) return;
-    dispatch(loadUser());
-  }, []);
+
+    await strapi.fetchUser();
+
+    if (strapi?.user) {
+      dispatch(setUser(strapi.user));
+    }
+
+    if (!strapi?.user && !PATHNAME_LOGIN_NOT_REQUIRED.includes(router.pathname)) {
+      router.push('/login', '/login');
+    } else if (strapi?.user && PATHNAME_LOGIN_NOT_REQUIRED.includes(router.pathname)) {
+      router.push('/', '/');
+    }
+  }, [strapi?.user]);
 
   return children;
 };

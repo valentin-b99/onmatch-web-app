@@ -7,8 +7,10 @@ const keys = [
 
 export const initialState = {
   locale: 'fr',
-  mail: undefined,
-  uuid: undefined,
+  email: undefined,
+  id: undefined,
+  firstName: undefined,
+  lastName: undefined,
 };
 
 const localStorageKey = 'user';
