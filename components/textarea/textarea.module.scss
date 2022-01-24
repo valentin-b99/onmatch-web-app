@@ -2,8 +2,8 @@
 
 .textArea {
   display: flex;
-  position: relative; 
-  
+  position: relative;
+
   font-family: Poppins;
   font-style: normal;
 
@@ -17,7 +17,7 @@
     &:not(:placeholder-shown) + .label {
       transform: translateY(-20px);
       font-size: 11px;
-      transition-duration: .2s;
+      transition-duration: 0.2s;
     }
 
     &.color {
@@ -26,6 +26,10 @@
       }
       &Blue {
         color: $colorBlue;
+<<<<<<< HEAD
+=======
+        border-color: $colorBlue;
+>>>>>>> 7bdb379b5d649b42bbbc540ac1f9e647357f440a
       }
       &BlueLight {
         color: $colorBlueLight;
@@ -57,16 +61,20 @@
   .label {
     position: absolute;
     margin: 0 15px;
+<<<<<<< HEAD
     top: 2px;
     
+=======
+
+>>>>>>> 7bdb379b5d649b42bbbc540ac1f9e647357f440a
     cursor: text;
-    
+
     &.color {
       &Black {
         color: $colorBlack;
       }
       &Blue {
-        color: $colorBlue;  
+        color: $colorBlue;
       }
       &BlueLight {
         color: $colorBlueLight;
