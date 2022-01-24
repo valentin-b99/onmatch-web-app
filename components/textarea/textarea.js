@@ -13,7 +13,7 @@ const Textarea = ({
   color = 'black',
 }) => (
     <div className={css.textArea}>
-      <input id={id} className={`${css.input} ${css[`color${stringCapitalize(color)}`]}`} type="text" placeholder=" " />
+      <textArea id={id} className={`${css.input} ${css[`color${stringCapitalize(color)}`]}`} placeholder=" " />
       <label htmlFor={id} className={`${css.label} ${css[`color${stringCapitalize(color)}`]}`}>
         {label}
       </label>

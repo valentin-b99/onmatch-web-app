@@ -23,15 +23,33 @@
     &.color {
       &Black {
         color: $colorBlack;
-        border-color: $colorBlack;
       }
       &Blue {
         color: $colorBlue;
-        border-color: $colorBlue;  
       }
       &BlueLight {
         color: $colorBlueLight;
-        border-color: $colorBlueLight;
+      }
+      &GreyLight {
+        color: $colorGreyLight;
+      }
+    }
+
+    &.bg {
+      &White {
+        background-color: $colorWhite;
+      }
+      &GreyLight {
+        background-color: $colorGreyLight;
+      }
+      &Blue {
+        background-color: $colorBlue;
+      }
+      &BlueLight {
+        background-color: $colorBlueLight;
+      }
+      &none {
+        background-color: none;
       }
     }
   }
@@ -39,6 +57,7 @@
   .label {
     position: absolute;
     margin: 0 15px;
+    top: 2px;
     
     cursor: text;
     
