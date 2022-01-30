@@ -12,9 +12,11 @@
     &.black {
       border-color: $colorBlack;
     }
+
     &.blue {
       border-color: $colorBlue;
     }
+
     &.blueLight {
       border-color: $colorBlueLight;
     }
@@ -24,6 +26,7 @@
     &White {
       background-color: $colorWhite;
     }
+
     &GreyLight {
       background-color: $colorGreyLight;
     }
@@ -39,9 +42,11 @@
     &Lighter {
       box-shadow: 0px 2px 5px $colorBlack-025;
     }
+
     &Light {
       box-shadow: 0px 2px 5px $colorBlack-05;
     }
+
     &Strong {
       box-shadow: 0px 5px 25px $colorBlack-05;
     }
@@ -51,15 +56,19 @@
     &9-12 {
       padding: 9px 12px;
     }
+
     &12-14 {
       padding: 12px 14px;
     }
+
     &15-20 {
       padding: 15px 20px;
     }
+
     &28-20 {
       padding: 28px 20px;
     }
+
     &28-28 {
       padding: 28px 28px;
     }

@@ -5,6 +5,7 @@
   user-select: none;
   position: relative;
   z-index: 1;
+
   .dropdownBtn {
     padding: 15px 20px;
     background: $colorWhite;
@@ -34,14 +35,17 @@
       opacity: 0;
       transform: translateY(-10px);
     }
+
     &.entered {
       opacity: 1;
       transform: translateY(0);
     }
+
     &.exiting {
       opacity: 0;
       transform: translateY(-10px);
     }
+
     &.exited {
       opacity: 0;
       transform: translateY(-10px);
