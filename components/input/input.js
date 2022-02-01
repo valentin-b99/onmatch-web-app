@@ -15,35 +15,32 @@ const Input = ({
   color = 'black',
   type = 'default',
 }) => (
-    <>
-      <div
+    <div
+      className={`
+        ${css.wrapper}
+        ${css[`color${stringCapitalize(color)}`]}
+    `}
+    >
+      <input
+        id={id}
         className={`
-          ${css.wrapper}        
-          ${css[`color${stringCapitalize(color)}`]}
+        ${css.input}
+        ${css[`type${stringCapitalize(type)}`]}
+        ${css[`color${stringCapitalize(color)}`]}
+      `}
+        placeholder=" "
+        type="text"
+      />
+      <label
+        htmlFor={id}
+        className={`
+        ${css.label}
+        ${css[`color${stringCapitalize(color)}`]}
       `}
       >
-        <input
-          id={id}
-          className={`
-          ${css.input}
-          ${css[`type${stringCapitalize(type)}`]}
-          ${css[`color${stringCapitalize(color)}`]}
-        `}
-          placeholder=" "
-          type="text"
-        />
-        <label
-          htmlFor={id}
-          className={`
-          ${css.label}
-          ${css[`color${stringCapitalize(color)}`]}
-        `}
-        >
-          {label}
-        </label>
-      </div>
-
-    </>
+        {label}
+      </label>
+    </div>
   );
 
 export default Input;
