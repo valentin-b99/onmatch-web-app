@@ -1,39 +1,49 @@
-import Textarea from 'components/textarea/textarea';
 import css from './input.module.scss';
+import { stringCapitalize } from 'utils/formatTools';
 
 /**
  * Input component. This component is for text input.
  *
- * @param {string} color - Define the color of component (text and line).
  * @param {string} label - Define the label's text.
+ * @param {string} color - Define the color of component (text and line).
  * @param {string} type - Define the type of input (default / square / round)
 */
 
 const Input = ({
-  color = 'black',
+  id,
   label,
-  type,
+  color = 'black',
+  type = 'default',
 }) => (
-  (type === 'round') ? <div
-    className={css.roundedTextarea}>
-    <input
-      className={css.roundedInput}
-      type="text"
-      placeholder={label}/>
-  </div>
+    <>
+      <div
+        className={`
+          ${css.wrapper}        
+          ${css[`color${stringCapitalize(color)}`]}
+      `}
+      >
+        <input
+          id={id}
+          className={`
+          ${css.input}
+          ${css[`type${stringCapitalize(type)}`]}
+          ${css[`color${stringCapitalize(color)}`]}
+        `}
+          placeholder=" "
+          type="text"
+        />
+        <label
+          htmlFor={id}
+          className={`
+          ${css.label}
+          ${css[`color${stringCapitalize(color)}`]}
+        `}
+        >
+          {label}
+        </label>
+      </div>
 
-    : (type === 'square') ? <div
-      className={css.squaredTextarea}>
-      <input
-        className={css.squaredInput}
-        type="text"
-        placeholder={label}/>
-    </div>
-
-      : <Textarea
-        label={label}
-        color={color}
-      />
-);
+    </>
+  );
 
 export default Input;

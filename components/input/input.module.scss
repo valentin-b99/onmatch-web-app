@@ -1,47 +1,86 @@
 @import '~/styles/_variables.module.scss';
-@import '../textarea/textarea.module.scss';
 
-.roundedTextarea {
-  position: relative;
-  height: 36px;
+.wrapper {
+  display: flex;
+  position: relative; 
 
-  padding-top: 9px;
-  padding-left: 11px;
+  &.color {
+    &Black {
+      border-color: $colorBlack;
+    }
+    &Blue {
+      border-color: $colorBlue;
+    }
+    &BlueLight {
+      border-color: $colorBlueLight;
+    }
+    &GreyLight {
+      border-color: $colorGreyLight;
+    }
+  }
 
-  border-style: solid none none solid;
-  border-radius: 18px;
-  border-width: 3px;
-  background: $colorWhite;
-  color: $colorGreyMiddle;
-
-  .roundedInput {
-    background: transparent;
+  .input {
+    font-family: $primaryFont;  
+    background-color: transparent;
     border: none;
 
-    font-family: Poppins;
-    font-size: 14px;
-    line-height: 21px;
+    padding: 6px 10px;
+
+    border-bottom: solid;
+    border-width: 1px;
+
+    
+    &.type{
+      &Round {
+      
+      padding: 5px 30px;
+    
+      border: none;
+      border-radius: 18px;
+      background-color: $colorWhite;
+      }
+    } 
+
+    &.color {
+      &Black {
+        color: $colorBlack;
+      }
+      &Blue {
+        color: $colorBlue;
+      }
+      &BlueLight {
+        color: $colorBlueLight;
+      }
+      &GreyLight {
+        color: $colorGreyLight;
+      }
+    }
+  
+    &:not(:placeholder-shown) + .label {
+      transform: translateY(-20px);
+      font-size: 11px;
+      transition-duration: .2s;
+    }
+  }  
+
+  .label {
+    position: absolute;
+    margin: 0 15px;
+    top: 2px;
+
+    cursor: text;
+    
+    &.color {
+      &Black {
+        color: $colorBlack;
+      }
+      &Blue {
+        color: $colorBlue;  
+      }
+      &BlueLight {
+        color: $colorBlueLight;
+      }
+    }
   }
 }
 
-.squaredInput {
-  position: relative;
-
-  height: 62px;
-  padding-left: 11px;
-
-  border: solid 1.5px $colorBlack;
-  border-radius: 18px;
-
-  background: $colorWhite;
-  color: $colorGreyMiddle;
-
-  .squaredInput {
-    background: transparent;
-    border: none;
-
-    font-family: Poppins;
-    font-size: 14px;
-    line-height: 21px;
-  }
-}
