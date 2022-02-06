@@ -17,6 +17,9 @@ const moduleExports = {
     }
     return config;
   },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
 };
 
 const sentryWebpackPluginOptions = {
