@@ -6,7 +6,7 @@ import Strapi from 'strapi-sdk-js';
 import { set as setUser } from './user/actions';
 import strapiConfig from 'strapi.config';
 
-const PATHNAME_LOGIN_NOT_REQUIRED = ['/login', '/register'];
+const PATHNAME_LOGIN_NOT_REQUIRED = ['/login', '/register', '/doc'];
 
 export const strapi = new Strapi(strapiConfig);
 
@@ -23,9 +23,9 @@ const DataFetcher = ({ children }) => {
       dispatch(setUser(strapi.user));
     }
 
-    if (!strapi?.user && !PATHNAME_LOGIN_NOT_REQUIRED.includes(router.pathname)) {
+    if (!strapi?.user && !PATHNAME_LOGIN_NOT_REQUIRED.some(path => router.pathname.startsWith(path))) {
       router.push('/login', '/login');
-    } else if (strapi?.user && PATHNAME_LOGIN_NOT_REQUIRED.includes(router.pathname)) {
+    } else if (strapi?.user && PATHNAME_LOGIN_NOT_REQUIRED.some(path => router.pathname.startsWith(path))) {
       router.push('/', '/');
     }
   }, [strapi?.user]);
