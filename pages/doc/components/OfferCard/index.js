@@ -8,7 +8,7 @@ const OfferCardDoc = () => (
         status="new"
         time="il y a 48 minutes"
         title="Développeur web fullstack"
-        link="/doc/components/Avatar/"
+        route="/doc/components/Avatar/"
       />
     </div>
     <div style={{ marginTop: 10, marginLeft: 10 }}>
@@ -17,7 +17,7 @@ const OfferCardDoc = () => (
         status="current"
         time="il y a 1 heure"
         title="Développeur web fullstack"
-        link="/doc/components/Avatar/"
+        route="/doc/components/Avatar/"
       />
     </div>
     <div style={{ marginTop: 10, marginLeft: 10 }}>
@@ -26,7 +26,7 @@ const OfferCardDoc = () => (
         status="expired"
         time="il y a 22 jours"
         title="Développeur web fullstack"
-        link="/doc/components/Avatar/"
+        route="/doc/components/Avatar/"
       />
     </div>
   </div>

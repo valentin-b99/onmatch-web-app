@@ -1,6 +1,7 @@
 stages:
   - install
   - build
+  - lints
   - tests
 
 variables:
@@ -29,12 +30,21 @@ build:
   dependencies:
     - install
 
-test:lint:
+lint:code:
   image: node:14.16.1-alpine
-  stage: tests
+  stage: lints
   script:
     - npm install
     - npm run lint
+  dependencies:
+    - install
+
+lint:style:
+  image: node:14.16.1-alpine
+  stage: lints
+  script:
+    - npm install
+    - npm run lint:style
   dependencies:
     - install
 

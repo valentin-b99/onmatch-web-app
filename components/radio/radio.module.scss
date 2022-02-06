@@ -1,7 +1,7 @@
 @import '~/styles/_variables.module.scss';
 
 .radioButton {
-  $input-radio-size: 20px;
+  $inputRadioSize: 20px;
 
   font-family: $primaryFont;
   font-style: normal;
@@ -19,30 +19,33 @@
     & + label {
       position: relative;
       display: inline-block;
-      line-height: $input-radio-size - 2px;
+      line-height: $inputRadioSize - 2px;
       margin: 10px;
-      padding-left: $input-radio-size + 8px;
+      padding-left: $inputRadioSize + 8px;
       padding-top: 3px;
+
       @extend %transition;
+
       &:after,
       &:before {
         content: '';
         display: block;
         position: absolute;
-        width: $input-radio-size;
-        height: $input-radio-size;
-        line-height: $input-radio-size;
+        width: $inputRadioSize;
+        height: $inputRadioSize;
+        line-height: $inputRadioSize;
         border-radius: 50%;
         background: $colorWhite;
-        top: $input-radio-size / 2;
-        left: $input-radio-size / 2;
+        top: $inputRadioSize / 2;
+        left: $inputRadioSize / 2;
         transform: translate(-50%, -50%);
+
         @extend %transition;
       }
 
       &:after {
         z-index: 1;
-        box-shadow: 0 0 0 1px $colorGreylightShade inset, 0 0 0 $input-radio-size $colorWhite inset,
+        box-shadow: 0 0 0 1px $colorGreylightShade inset, 0 0 0 $inputRadioSize $colorWhite inset,
           0 0 0 0 $colorBlueLight inset;
       }
 
@@ -53,15 +56,16 @@
 
     &:checked + label:after {
       box-shadow: 0 0 0 1px $colorBlueLight inset, 0 0 0 6px $colorWhite inset,
-        0 0 0 $input-radio-size $colorBlueLight inset;
+        0 0 0 $inputRadioSize $colorBlueLight inset;
     }
 
     &:not(:checked):not(:disabled):hover + label {
       color: $colorBlueLight;
       cursor: pointer;
+
       &:after {
         box-shadow: 0 0 0 2px $colorBlueLight inset, 0 0 0 16px $colorWhite inset,
-          0 0 0 $input-radio-size $colorBlueLight inset;
+          0 0 0 $inputRadioSize $colorBlueLight inset;
       }
     }
 
@@ -71,15 +75,15 @@
       cursor: not-allowed;
 
       &:after {
-        box-shadow: 0 0 0 1px $colorGreylightShade inset, 0 0 0 $input-radio-size $colorGreyMiddle inset,
+        box-shadow: 0 0 0 1px $colorGreylightShade inset, 0 0 0 $inputRadioSize $colorGreyMiddle inset,
           0 0 0 0 $colorGreyMiddle inset;
       }
     }
 
     &:checked + label:before {
       background: $colorBlueLight;
-      width: $input-radio-size * 3;
-      height: $input-radio-size * 3;
+      width: $inputRadioSize * 3;
+      height: $inputRadioSize * 3;
       opacity: 0;
     }
 

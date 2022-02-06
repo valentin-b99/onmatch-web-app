@@ -1,9 +1,10 @@
 /* eslint-disable no-console */
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+import { strapi } from 'redux/DataFetcher';
 import css from './register.module.scss';
 
-const Register = ({ Strapi }) => {
+const Register = () => {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -17,9 +18,9 @@ const Register = ({ Strapi }) => {
       return;
     }
 
-    const { user } = await Strapi.register({ email, password });
+    const { user } = await strapi.register({ email, password });
     if (user) {
-      Strapi.setUser(user);
+      strapi.setUser(user);
       router.push('/', '/');
     } else {
       console.error('ca marche pas');

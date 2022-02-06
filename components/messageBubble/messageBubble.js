@@ -1,7 +1,7 @@
 import Avatar from 'components/avatar/avatar';
 import css from './messageBubble.module.scss';
 
-const messageBubble = ({
+const MessageBubble = ({
   avatar,
   status,
   me,
@@ -19,4 +19,4 @@ const messageBubble = ({
   );
 };
 
-export default messageBubble;
+export default MessageBubble;

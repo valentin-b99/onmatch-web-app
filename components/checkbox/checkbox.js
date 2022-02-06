@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import css from './checkbox.module.scss';
 
 const Checkbox = ({ label, checked, name, disabled, onChange }) => (
-  <div className={`form-group form-check ${css.checkbox}`} >
+  <div className={`form-group form-check ${css.checkbox}`}>
     <input
       type="checkbox"
       name={name}

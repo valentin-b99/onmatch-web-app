@@ -3,20 +3,11 @@ import Card from 'components/card/card';
 import css from './offerCard.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
 
-/**
- * offerCard component.
- *
- * @param {string} logo - Define the logo url of the company.
- * @param {string} status - Define the status of the offer (new, current, expired).
- * @param {string} time - Define the time of the offer.
- * @param {string} title - Define the title of the offer.
- * @param {string} link - Define the link of the offer.
-*/
 
-const LinkWrapper = ({ url, children }) => (
+const LinkWrapper = ({ route, children }) => (
   <>
-    {url ? (
-      <Link href={url}>
+    {route ? (
+      <Link href={route}>
         <a>
           {children}
         </a>
@@ -25,18 +16,27 @@ const LinkWrapper = ({ url, children }) => (
   </>
 );
 
-const offerCard = ({
+/**
+ * OfferCard component.
+ *
+ * @param {string} logo - Define the logo url of the company.
+ * @param {string} status - Define the status of the offer (new, current, expired).
+ * @param {string} time - Define the time of the offer.
+ * @param {string} title - Define the title of the offer.
+ * @param {string} route - Define the route of the offer.
+*/
+const OfferCard = ({
   logo,
   status,
   time,
   title,
-  link,
+  route,
 }) => {
   // Todo: use translation system
   const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre expirée';
 
   return (
-    <LinkWrapper url={link}>
+    <LinkWrapper route={route}>
       <div className={css.offerCard}>
         <Card padding="12-14" shadow="lighter">
           <div className={css.offerCardHeader}>
@@ -59,4 +59,4 @@ const offerCard = ({
   );
 };
 
-export default offerCard;
+export default OfferCard;
