@@ -12,12 +12,12 @@ const Textarea = ({
   label,
   color = 'black',
 }) => (
-    <div className={css.textArea}>
-      <textArea id={id} className={`${css.input} ${css[`color${stringCapitalize(color)}`]}`} placeholder=" " />
-      <label htmlFor={id} className={`${css.label} ${css[`color${stringCapitalize(color)}`]}`}>
-        {label}
-      </label>
-    </div>
-  );
+  <div className={css.textArea}>
+    <textArea id={id} className={`${css.input} ${css[`color${stringCapitalize(color)}`]}`} placeholder=" " />
+    <label htmlFor={id} className={`${css.label} ${css[`color${stringCapitalize(color)}`]}`}>
+      {label}
+    </label>
+  </div>
+);
 
 export default Textarea;
