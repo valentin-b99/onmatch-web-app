@@ -5,18 +5,21 @@ import css from './textarea.module.scss';
  * TextArea component. This component is custom textArea.
  *
  * @param {string} color - Define the color of component (text and line).
- * @param {string} label - Define the label's text.
+ * @param {string} placeholder - Define the text show inside the textArea.
 */
+
 const Textarea = ({
   id,
-  label,
+  placeholder = ' ',
   color = 'black',
+  shape = 'default',
 }) => (
   <div className={css.textArea}>
-    <textArea id={id} className={`${css.input} ${css[`color${stringCapitalize(color)}`]}`} placeholder=" " />
-    <label htmlFor={id} className={`${css.label} ${css[`color${stringCapitalize(color)}`]}`}>
-      {label}
-    </label>
+    <textArea
+      id={id}
+      className={`${css.input} ${css[`color${stringCapitalize(color)}`]} ${css[`shape${stringCapitalize(shape)}`]}`}
+      placeholder={placeholder}
+    />
   </div>
 );
 
