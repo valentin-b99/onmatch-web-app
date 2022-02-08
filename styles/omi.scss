@@ -1,5 +1,5 @@
 @font-face {
-  font-family: 'OnMatchIcon';
+  font-family: OnMatchIcon;
   src: url('/fonts/OnMatchIcon/OnMatchIcon.eot?wuqjuj');
   src: url('/fonts/OnMatchIcon/OnMatchIcon.eot?wuqjuj#iefix') format('embedded-opentype'),
     url('/fonts/OnMatchIcon/OnMatchIcon.ttf?wuqjuj') format('truetype'),
@@ -13,7 +13,7 @@
 [class^='omi-'],
 [class*=' omi-'] {
   /* use !important to prevent issues with browser extensions that change fonts */
-  font-family: 'OnMatchIcon' !important;
+  font-family: OnMatchIcon, sans-serif !important;
   speak: never;
   font-style: normal;
   font-weight: normal;
@@ -33,81 +33,103 @@
 .omi-thumb-up:before {
   content: '\e905';
 }
+
 .omi-send:before {
   content: '\e906';
 }
+
 .omi-full-screen:before {
   content: '\e907';
 }
+
 .omi-volume:before {
   content: '\e908';
 }
+
 .omi-chevron-right:before {
   content: '\e909';
 }
+
 .omi-play:before {
   content: '\e90a';
 }
+
 .omi-paper-clip:before {
   content: '\e90b';
 }
+
 .omi-chevron-down:before {
   content: '\e90c';
 }
+
 .omi-add-rounded-full:before {
   content: '\e90d';
 }
+
 .omi-phone-call:before {
   content: '\e90e';
 }
+
 .omi-microphone:before {
   content: '\e90f';
 }
+
 .omi-arrow-right:before {
   content: '\e910';
 }
+
 .omi-file:before {
   content: '\e900';
 }
+
 .omi-home:before {
   content: '\e901';
 }
+
 .omi-settings:before {
   content: '\e902';
 }
+
 .omi-bubble:before {
   content: '\e903';
 }
+
 .omi-books:before {
   content: '\e904';
 }
+
 .omi-times:before {
   content: '\e911';
 }
+
 .omi-eye:before {
   content: '\e912';
 }
-.omi-paper-clip:before {
-  content: '\e913';
-}
+
 .omi-map-point:before {
   content: '\e914';
 }
+
 .omi-pen:before {
   content: '\e915';
 }
+
 .omi-star:before {
   content: '\e916';
 }
+
 .omi-large-left-arrow:before {
   content: '\e917';
 }
+
 .omi-video-camera:before {
   content: '\e918';
 }
+
 .omi-add-rounded-border:before {
   content: '\e919';
 }
+
 .omi-check:before {
   content: '\e91a';
 }

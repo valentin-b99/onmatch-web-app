@@ -1,0 +1,27 @@
+{
+  "extends": "stylelint-config-standard-scss",
+  "rules": {
+    "string-quotes": "single",
+    "selector-id-pattern": "^([a-z][a-zA-Z0-9]+|__next)$",
+    "selector-class-pattern": "^((([a-z][a-zA-Z0-9]+)(\\-[0-9]*)?)|(omi-[a-zA-Z0-9\\-]+))$",
+    "shorthand-property-no-redundant-values": null,
+    "declaration-empty-line-before": ["always", { "ignore": ["after-comment", "after-declaration", "first-nested", "inside-single-line-block"] }],
+    "selector-list-comma-newline-after": null,
+    "value-no-vendor-prefix": null,
+    "scss/at-import-no-partial-leading-underscore": null,
+    "scss/at-import-partial-extension": null,
+    "no-descending-specificity": null,
+    "color-function-notation": "legacy",
+    "alpha-value-notation": null,
+    "color-hex-length": null,
+    "length-zero-no-unit": null,
+    "selector-pseudo-element-colon-notation": "single",
+    "scss/dollar-variable-pattern": "^([a-z][a-zA-Z0-9]+)(\\-[0-9]+)?$",
+    "scss/dollar-variable-empty-line-before": null,
+    "selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["export"] }],
+    "property-case": ["lower", { "ignoreSelectors": [":export"] }],
+    "property-no-unknown": [true, { "ignoreSelectors": [":export"] }],
+    "declaration-colon-newline-after": null,
+    "value-list-comma-newline-after": null
+  }
+}
