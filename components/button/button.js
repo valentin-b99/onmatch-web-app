@@ -1,6 +1,5 @@
 import css from './button.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
-import { none } from 'ramda';
 
 /**
  * Button component. This component is custom button.
@@ -37,7 +36,7 @@ const Button = ({
       } ${
         small ? css.small : ''
       } ${
-        small && img ? background = 'white' : '' 
+        small && img ? css.bgWhite : '' 
       } ${
         border ? `${css.border} ${css[border]}` : '' 
       } ${
@@ -49,7 +48,7 @@ const Button = ({
       } ${
         css[`shadow${stringCapitalize(shadow)}`]
       }`}
-      style={{backgroundImage: `url(${img})`}}
+      style={{ backgroundImage: `url(${img})` }}
     >
       {children}
     </button>

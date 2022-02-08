@@ -40,12 +40,6 @@ const DocButton = () => (
         Voir l'entretient vidéo de julien
       </Button>
     </div>
-
-    <div style={{ margin: '50px 0' }}>
-      <Button border='black' background='greyMiddle' color="blue" >
-        Black border Grey background and blue text
-      </Button>
-    </div>
   </div>
   </>
 );
