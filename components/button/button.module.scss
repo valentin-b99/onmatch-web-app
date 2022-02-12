@@ -12,11 +12,11 @@
     border-radius: 50%;
     width: 84px;
     height: 84px;
-    
+
     display: flex;
     align-items: center;
     justify-content: center;
-    
+
     background-position: center;
     background-size: 50%;
     background-repeat: no-repeat;
@@ -34,9 +34,11 @@
     &.black {
       border-color: $colorBlack;
     }
+
     &.blue {
       border-color: $colorBlue;
     }
+
     &.light {
       border-color: $colorBlueLight;
     }
@@ -46,24 +48,31 @@
     &Light {
       background-color: $colorBlueLight;
     }
+
     &Blue {
       background-color: $colorBlue;
     }
+
     &Black {
       background-color: $colorDarkGrey;
     }
+
     &GreyMiddle {
       background-color: $colorGreyMiddle;
     }
+
     &Red {
       background-color: $colorRed;
     }
+
     &Green {
       background-color: $colorGreen;
     }
+
     &White {
       background-color: $colorWhite;
     }
+
     &Transparent {
       background-color: transparent;
     }
@@ -99,9 +108,11 @@
     &Lighter {
       box-shadow: 0px 2px 5px $colorBlack-025;
     }
+
     &Light {
       box-shadow: 0px 2px 5px $colorBlack-05;
     }
+
     &Strong {
       box-shadow: 0px 5px 25px $colorBlack-05;
     }
@@ -121,4 +132,3 @@
     padding: 5px 30px;
   }
 }
-

@@ -27,31 +27,31 @@ const Button = ({
   small = false,
   children,
 }) => (
-    <button
-      type="button"
-      className={`${
-        css.button 
-      } ${
-        children ? '' : css.icon 
-      } ${
-        small ? css.small : ''
-      } ${
-        small && img ? css.bgWhite : '' 
-      } ${
-        border ? `${css.border} ${css[border]}` : '' 
-      } ${
-        css[`bg${stringCapitalize(background)}`]
-      } ${
-        css[`padding-${padding}`]
-      } ${
-        css[`color-${stringCapitalize(color)}`]
-      } ${
-        css[`shadow${stringCapitalize(shadow)}`]
-      }`}
-      style={{ backgroundImage: `url(${img})` }}
-    >
-      {children}
-    </button>
+  <button
+    type="button"
+    className={`${
+      css.button 
+    } ${
+      children ? '' : css.icon 
+    } ${
+      small ? css.small : ''
+    } ${
+      small && img ? css.bgWhite : '' 
+    } ${
+      border ? `${css.border} ${css[border]}` : '' 
+    } ${
+      css[`bg${stringCapitalize(background)}`]
+    } ${
+      css[`padding-${padding}`]
+    } ${
+      css[`color-${stringCapitalize(color)}`]
+    } ${
+      css[`shadow${stringCapitalize(shadow)}`]
+    }`}
+    style={{ backgroundImage: `url(${img})` }}
+  >
+    {children}
+  </button>
 );
 
 export default Button;
