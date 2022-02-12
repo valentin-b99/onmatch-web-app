@@ -4,32 +4,46 @@
   display: flex;
   position: relative;
 
-  font-family: Poppins;
-  font-style: normal;
-
   .input {
-    border: 1px solid $colorBlack;
+    border: none;
+    height: 36px;
+
     background-color: transparent;
+    font-family: $primaryFont;
 
-    padding: 0 5px;
-    height: 20px;
+    &.shape {
+      &Default {
+        padding: 0 5px;
 
-    &:not(:placeholder-shown) + .label {
-      transform: translateY(-20px);
-      font-size: 11px;
-      transition-duration: 0.2s;
+        border-bottom: solid;
+        border-width: 1px;
+      }
+
+      &Round {
+        padding-left: 10px;
+        padding-top: 7px;
+
+        width: 100%;
+
+        border: none;
+        border-radius: 18px;
+        background-color: $colorWhite;
+      }
     }
 
     &.color {
       &Black {
         color: $colorBlack;
       }
+
       &Blue {
         color: $colorBlue;
       }
+
       &BlueLight {
         color: $colorBlueLight;
       }
+
       &GreyLight {
         color: $colorGreyLight;
       }
@@ -39,15 +53,19 @@
       &White {
         background-color: $colorWhite;
       }
+
       &GreyLight {
         background-color: $colorGreyLight;
       }
+
       &Blue {
         background-color: $colorBlue;
       }
+
       &BlueLight {
         background-color: $colorBlueLight;
       }
+
       &none {
         background-color: none;
       }
@@ -58,16 +76,18 @@
     position: absolute;
     margin: 0 15px;
     top: 2px;
-    
+
     cursor: text;
 
     &.color {
       &Black {
         color: $colorBlack;
       }
+
       &Blue {
         color: $colorBlue;
       }
+
       &BlueLight {
         color: $colorBlueLight;
       }

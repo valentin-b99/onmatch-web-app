@@ -11,7 +11,7 @@ const TextareaDoc = () => (
     </div>
 
     <div style={{ margin: '50px 0' }}>
-      <Textarea id="3" placeholder="Saisissez votre message ici" shape="round" />
+      <Textarea id="3" placeholder="Saisissez votre message ici" shape="round" autoresize={true} />
     </div>
 
     <div style={{ margin: '50px 0' }}>
