@@ -23,14 +23,14 @@ const Textarea = ({
   color = 'black',
   shape = 'default',
 }) => (
-    <div className={css.textArea}>
-      <textarea
-        id={id}
-        className={`${css.input} ${css[`color${stringCapitalize(color)}`]} ${css[`shape${stringCapitalize(shape)}`]}`}
-        placeholder={placeholder}
-        onChange={autoresize ? handleAutoResize(onChange) : onChange}
-      />
-    </div>
-  );
+  <div className={css.textArea}>
+    <textarea
+      id={id}
+      className={`${css.input} ${css[`color${stringCapitalize(color)}`]} ${css[`shape${stringCapitalize(shape)}`]}`}
+      placeholder={placeholder}
+      onChange={autoresize ? handleAutoResize(onChange) : onChange}
+    />
+  </div>
+);
 
 export default Textarea;
