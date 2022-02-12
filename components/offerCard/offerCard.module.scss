@@ -1,0 +1,53 @@
+@import '~/styles/_variables.module.scss';
+
+.offerCard {
+  width: 100%;
+
+  .offerCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .offerCardHeader,
+  .offerCardTime {
+    font-family: $primaryFont;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 10px;
+    line-height: 15px;
+  }
+
+  .offerCardTitle {
+    color: $colorDarkGrey;
+  }
+
+  .statusNew {
+    color: $colorGreen;
+  }
+
+  .statusCurrent {
+    color: $colorOrange;
+  }
+
+  .statusExpired {
+    color: $colorRed;
+  }
+
+  .offerCardLogo {
+    clear: both;
+    max-width: 134px;
+    max-height: 23px;
+    margin-top: 30px;
+  }
+
+  .offerCardLogo img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .offerCardTime {
+    color: $colorDarkGrey;
+    margin-top: 15px;
+  }
+}

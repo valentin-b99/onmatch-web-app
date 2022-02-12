@@ -42,7 +42,6 @@ docker-compose.yml
 
 # Cypress
 cypress/fixtures
-cypress/plugins
+cypress/downloads
 cypress/screenshots
-cypress/support
 cypress/videos

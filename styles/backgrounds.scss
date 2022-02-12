@@ -1,53 +1,69 @@
 @import '_variables.module.scss';
 
-.bg-white {
+.bgWhite {
   background-color: $colorWhite !important;
 }
-.bg-white08 {
+
+.bgWhite-08 {
   background-color: $colorWhite-08 !important;
 }
-.bg-white09 {
+
+.bgWhite-09 {
   background-color: $colorWhit-09 !important;
 }
-.bg-greyExtraLight {
+
+.bgGreyExtraLight {
   background-color: $colorWhitegreyExtraLight !important;
 }
-.bg-GreyLight {
+
+.bgGreyLight {
   background-color: $colorGreyLight !important;
 }
-.bg-darkGrey {
+
+.bgDarkGrey {
   background-color: $colorDarkGrey !important;
 }
-.bg-grey08 {
+
+.bgGrey-08 {
   background-color: $colorGrey08 !important;
 }
-.bg-greyMiddle {
+
+.bgGreyMiddle {
   background-color: $colorGreyMiddle !important;
 }
-.bg-darkBlue {
+
+.bgDarkBlue {
   background-color: $colorDarkBlue !important;
 }
-.bg-blue {
+
+.bgBlue {
   background-color: $colorBlue !important;
 }
-.bg-blueLight {
+
+.bgBlueLight {
   background-color: $colorBlueLight !important;
 }
-.bg-black {
+
+.bgBlack {
   background-color: $colorBlack !important;
 }
-.bg-black07 {
+
+.bgBlack-07 {
   background-color: $colorBlack-07 !important;
 }
-.bg-red {
+
+.bgRed {
   background-color: $colorRed !important;
 }
-.bg-orange {
+
+.bgOrange {
   background-color: $colorOrange !important;
 }
-.bg-green {
+
+.bgGreen {
   background-color: $colorGreen !important;
 }
-.bg-gradient-darkBlue-to-blueLight {
+
+.bgGradientDarkBlueToBlueLight {
   background-color: $gradientColorDarkBlueToBlue !important;
 }

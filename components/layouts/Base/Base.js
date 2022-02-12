@@ -37,15 +37,15 @@ const LayoutBase = ({
       additionalLinkTags={additionalLinkTags}
     />
 
-    <div className="content-wrapper">
+    <div className="contentWrapper">
       <Sidebar user={MOCKED_USER} backToPrevious={backToPrevious}>
         {sidebarContent}
       </Sidebar>
       <Topbar>
         {topbarContent}
       </Topbar>
-      <div className="page-container">
-        <div className="page-content">
+      <div className="pageContainer">
+        <div className="pageContent">
           {children}
         </div>
         <Footer />

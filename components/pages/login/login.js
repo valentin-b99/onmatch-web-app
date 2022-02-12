@@ -1,9 +1,10 @@
 /* eslint-disable no-console */
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+import { strapi } from 'redux/DataFetcher';
 import css from './login.module.scss';
 
-const Login = ({ Strapi }) => {
+const Login = () => {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -11,9 +12,9 @@ const Login = ({ Strapi }) => {
   const submitForm = async event => {
     event.preventDefault();
 
-    const { user } = await Strapi.login({ identifier: email, password });
+    const { user } = await strapi.login({ identifier: email, password });
     if (user) {
-      Strapi.setUser(user);
+      strapi.setUser(user);
       router.push('/', '/');
     } else {
       console.error('ca marche pas');
@@ -24,7 +25,7 @@ const Login = ({ Strapi }) => {
     <div className={css.backgroundColor}>
       <img className={css.logoPrimary} src="/imgs/logo/LogoOnMatchLoginPage.png" alt="" />
       <button type="button" className={css.actionicon} onClick={() => console.log('TODO: rediriger vers Onmatch.fr')}>
-          <img src="/imgs/login/Action-icon.png" alt="" />
+        <img src="/imgs/login/Action-icon.png" alt="" />
       </button>
       <div className={css.loginRegrouped}>
         <div className={css.logo2}>
