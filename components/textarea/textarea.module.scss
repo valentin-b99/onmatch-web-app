@@ -1,9 +1,5 @@
 @import '~/styles/_variables.module.scss';
 
-.input-no-resize {
-  resize: none;
-}
-
 .inputWrapper {
   display: flex;
   flex-direction: column-reverse;
