@@ -1,0 +1,60 @@
+@import '~/styles/_variables.module.scss';
+
+.mainCard {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  .contentWrapper {
+    display: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+
+    .content {
+      margin-left: 20px;
+      color: $colorDarkGrey;
+
+      .profile {
+        margin-bottom: 300px;
+
+        .name, .localisation {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          font-style: $primaryFont;
+        }
+
+        .name {
+          font-weight: bolder;
+          font-size: 24px;
+          line-height: 24px;
+        }
+
+        .localisation {
+          font-size: 14px;
+          line-height: 22px;
+        }
+      }
+
+      .skillText {
+        margin-bottom: 6px;
+        font-weight: bolder;
+      }
+
+      .skills {
+        display: flex;
+        flex-direction: row;
+        margin-bottom: 60px;
+
+        .skill {
+          margin-left: 3px;
+        }
+
+        .empty {
+          color: $colorGreyMiddle;
+        }
+      }
+    }
+  }
+}
