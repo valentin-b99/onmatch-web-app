@@ -11,8 +11,8 @@
   position: absolute;
   width: 35px;
   height: 35px;
-  left: 1835px;
-  top: 50px;
+  left: 95%;
+  top: 2%;
   border: none;
   background: transparent;
 }
@@ -31,14 +31,14 @@
   max-height: 447px;
   width: 100%;
   height: 100%;
-  background: #eeeeee;
+  background: #EEEEEE;
   box-shadow: 0px 0px 100px #090723;
   border-radius: 5px;
-  border-top: 5px solid #17c7ff;
+  border-top: 5px solid $colorBlueLight;
 }
 
 .loginWithOther {
-  font-family: Poppins, arial, sans-serif;
+  font-family: $primaryFont;
   font-style: normal;
   font-weight: 600;
   font-size: 14px;
@@ -46,12 +46,13 @@
   text-align: center;
   letter-spacing: 1px;
   font-feature-settings: 'pnum' on, 'lnum' on;
-  color: #5984aa;
+  color: $colorBlueMiddle;
   padding-top: 15px;
 }
 
 .loginWithEmail {
-  font-family: Poppins, arial, sans-serif;
+
+  font-family: $primaryFont;
   font-style: normal;
   font-weight: 600;
   font-size: 13px;
@@ -59,7 +60,7 @@
   text-align: center;
   letter-spacing: 1px;
   font-feature-settings: 'pnum' on, 'lnum' on;
-  color: #5984aa;
+  color: $colorBlueMiddle;
   padding-top: 25px;
 }
 
@@ -68,40 +69,37 @@
   max-height: 45px;
   width: 100%;
   height: 100%;
-  background: #17c7ff;
+  background: $colorBlueLight;
   border-radius: 50px;
   border: none;
   box-shadow: none;
-
-  font-family: Poppins, arial, sans-serif;
+  font-family: $primaryFont;
   font-style: normal;
   font-weight: 600;
   font-size: 16px;
   line-height: 24px;
-  color: #f0efff;
+  color: #F0EFFF;
 }
 
-.btnLogin:hover,
-.formContent2:hover,
-.actionicon:hover,
-.btnRegister:hover {
+.btnLogin:hover, .formContent2:hover, .actionicon:hover, .btnRegister:hover {
   cursor: pointer;
 }
 
 .btnLogin:hover {
-  background-color: #ffffff;
-  color: #17c7ff;
-  border-color: #17c7ff;
+  background-color: $colorWhite;
+  color: $colorBlueLight;
+  border-color: $colorBlueLight;
 }
 
+
 .formBorder {
-  background: #004e92;
+  background: $colorBlue;
   height: 1px;
   width: 100%;
 }
 
 .smallFormBorder {
-  background: #004e92;
+  background: $colorBlue;
   height: 1px;
   width: 15%;
   margin-bottom: 5px;
@@ -111,7 +109,7 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #5984aa;
+  color: $colorBlueMiddle;
   padding-top: 30px;
   width: 100%;
 }
@@ -120,7 +118,7 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #5984aa;
+  color: $colorBlueMiddle;
   padding-top: 30px;
 }
 
@@ -130,7 +128,7 @@
 
 .oneLineDisplaying {
   display: block ruby;
-  font-family: Poppins, arial, sans-serif;
+  font-family: $primaryFont;
   font-style: normal;
   font-weight: 600;
   font-size: 13px;
@@ -139,18 +137,18 @@
   letter-spacing: 1px;
   text-transform: uppercase;
   font-feature-settings: 'pnum' on, 'lnum' on;
-  color: #5984aa;
+  color: $colorBlueMiddle;
   padding-top: 10px;
 }
 
 .oneLineDisplayingOther {
   display: block ruby;
-  font-family: Poppins, arial, sans-serif;
+  font-family: $primaryFont;
   font-style: normal;
   font-weight: 500;
   font-size: 14px;
   line-height: 21px;
-  color: #5984aa;
+  color: $colorBlueMiddle;
   letter-spacing: 0px;
 }
 
@@ -169,16 +167,16 @@
   max-height: 82px;
   width: 100%;
   height: 100%;
-  background: #eeeeee;
+  background: #EEEEEE;
   box-shadow: 0px 0px 100px #090723;
   border-radius: 5px;
-  font-family: Poppins, arial, sans-serif;
+  font-family: $primaryFont;
   font-style: normal;
   font-weight: 600;
   font-size: 14px;
   line-height: 21px;
   align-items: center;
-  color: #004e92;
+  color: $colorBlue;
   padding-left: 10px;
   display: flex;
   margin-top: 15px;
@@ -194,10 +192,93 @@
 
 .loginRegrouped {
   position: absolute;
-  left: 40%;
-  top: 23%;
+  left:40%;
+  top:23%;
 }
 
 .logo2 {
   text-align: center;
+}
+
+.circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: $colorWhite;  
+}
+
+.circle i {
+  color: $colorBlue;
+  font-size: 20px;
+  line-height: 40px;
+  text-align: center;
+}
+
+.circleClose {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: $colorDarkBlue;  
+}
+
+.circleClose i {
+  color: $colorWhite;
+  font-size: 15px;
+  line-height: 40px;
+  text-align: center;
+}
+
+@media only screen and (max-width: 810px) {
+  .loginRegrouped {
+    position: absolute !important; 
+    left:28% !important;
+    top:15% !important;
+  }
+
+  .logoPrimary {
+    max-width: 70%;
+    max-height: 85%;
+    left: 16.5%;
+    top: 85px;
+  }
+
+  .actionicon {
+    left: 92%;
+  }
+}
+
+@media only screen and (max-width: 375px) {
+  .loginRegrouped {
+    position: absolute !important; 
+    left:20% !important;
+    top:15% !important;
+  }
+
+  .cardLogin {
+    max-width: 250px;
+    max-height: 420px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cardContent {
+    padding: 0px 24px;
+  }
+
+  .actionicon {
+    left: 88%;
+  }
+
+  .oneLineDisplaying {
+    font-size: 9px;
+  }
+
+  .oneLineDisplayingOther, .formContent2 {
+    font-size: 10px;
+  }
+
+  .cardRegister {
+    max-width: 250px;
+    font-size: 9px;
+  }
 }

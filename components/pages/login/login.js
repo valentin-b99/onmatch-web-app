@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { strapi } from 'redux/DataFetcher';
 import css from './login.module.scss';
+import Input from 'components/input/input';
 
 const Login = () => {
   const router = useRouter();
@@ -40,7 +41,9 @@ const Login = () => {
     <div className={css.backgroundColor}>
       <img className={css.logoPrimary} src="/imgs/logo/LogoOnMatchLoginPage.png" alt="" />
       <button type="button" className={css.actionicon} onClick={redirectOnMatch}>
-        <img src="/imgs/login/Action-icon.png" alt="" />
+        <div className={css.circleClose}>
+          <i className="omi-times" />
+        </div>
       </button>
       <div className={css.loginRegrouped}>
         <div className={css.logo2}>
@@ -59,20 +62,20 @@ const Login = () => {
                   &nbsp;OU AVEC MON EMAIL&nbsp;
                   <div className={css.smallFormBorder} />
                 </div>
-                <input
-                  className={css.formContent}
+                <Input
+                  id="email"
                   type="email"
-                  placeholder="Email"
-                  onChange={v => setEmail(v.target.value)}
+                  label="Email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
                 />
-                <div className={css.formBorder} />
-                <input
-                  className={css.formContent}
+                <Input
+                  id="password"
                   type="password"
-                  placeholder="Mot de passe"
-                  onChange={v => setPassword(v.target.value)}
+                  label="Mot de passe"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
                 />
-                <div className={css.formBorder} />
                 <div className={css.oneLineDisplayingOther}>
                   <input type="checkbox" />
                   Rester connecter&nbsp;&nbsp;
@@ -96,7 +99,9 @@ const Login = () => {
           Créer un compte OnMatch.
           <div className={css.divRegister}>
             <button type="button" className={css.btnRegister} onClick={redirectRegister}>
-              <img src="/imgs/login/btnRegister.png" alt="" />
+              <div className={css.circle}>
+                <i className="omi-arrow-right" />
+              </div>
             </button>
           </div>
         </div>
