@@ -31,7 +31,7 @@
   max-height: 447px;
   width: 100%;
   height: 100%;
-  background: #EEEEEE;
+  background: #eeeeee;
   box-shadow: 0px 0px 100px #090723;
   border-radius: 5px;
   border-top: 5px solid $colorBlueLight;
@@ -78,7 +78,7 @@
   font-weight: 600;
   font-size: 16px;
   line-height: 24px;
-  color: #F0EFFF;
+  color: #f0efff;
 }
 
 .btnLogin:hover, .formContent2:hover, .actionicon:hover, .btnRegister:hover {
@@ -90,7 +90,6 @@
   color: $colorBlueLight;
   border-color: $colorBlueLight;
 }
-
 
 .formBorder {
   background: $colorBlue;
@@ -167,7 +166,7 @@
   max-height: 82px;
   width: 100%;
   height: 100%;
-  background: #EEEEEE;
+  background: #eeeeee;
   box-shadow: 0px 0px 100px #090723;
   border-radius: 5px;
   font-family: $primaryFont;
@@ -192,8 +191,8 @@
 
 .loginRegrouped {
   position: absolute;
-  left:40%;
-  top:23%;
+  left: 40%;
+  top: 23%;
 }
 
 .logo2 {
@@ -204,7 +203,7 @@
   width: 40px;
   height: 40px;
   border-radius: 20px;
-  background: $colorWhite;  
+  background: $colorWhite;
 }
 
 .circle i {
@@ -218,7 +217,7 @@
   width: 40px;
   height: 40px;
   border-radius: 20px;
-  background: $colorDarkBlue;  
+  background: $colorDarkBlue;
 }
 
 .circleClose i {
@@ -230,9 +229,9 @@
 
 @media only screen and (max-width: 810px) {
   .loginRegrouped {
-    position: absolute !important; 
-    left:28% !important;
-    top:15% !important;
+    position: absolute !important;
+    left: 28% !important;
+    top: 15% !important;
   }
 
   .logoPrimary {
@@ -249,9 +248,9 @@
 
 @media only screen and (max-width: 375px) {
   .loginRegrouped {
-    position: absolute !important; 
-    left:20% !important;
-    top:15% !important;
+    position: absolute !important;
+    left: 20% !important;
+    top: 15% !important;
   }
 
   .cardLogin {
