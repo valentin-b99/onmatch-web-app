@@ -1,6 +1,6 @@
 import Input from 'components/input/input';
 
-const DocInput = () => (
+const InputDoc = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
       <Input id="1" label="Text Input" />
@@ -48,4 +48,4 @@ const DocInput = () => (
   </div>
 );
 
-export default DocInput;
+export default InputDoc;
