@@ -1,46 +1,88 @@
+import React from 'react';
+
 import css from './input.module.scss';
-import { stringCapitalize } from 'utils/formatTools';
+
 
 /**
- * Input component. This component is for text input.
+ * TextInput component. This component is custom text input.
  *
- * @param {string} label - Define the label's text.
- * @param {string} color - Define the color of component (text and line).
- * @param {string} type - Define the type of input (default / square / round)
+ * @param {string} id - Required | It's id of component. This is used for link input and label.
+ * @param {string} label - It's label of text input.
+ * @param {string} value - Define the value of text input.
+ * @param {Function} onChange - Define onChange method for get changement.
+ * @param {Function} onFocus - Define onFocus method for input.
+ * @param {Function} onBlur - Define onBlur method for input.
+ * @param {boolean} autofocus - Autofocus property like textarea input.
+ * @param {boolean} required - Define if input is required.
+ * @param {boolean | string} error - Define if input is error and the message.
+ * @param {boolean} disabled - Define if input is disabled.
+ * @param {Integer} maxLength - Define the max length of input.
+ * @param {string} type - Define the type of input. Default: text.
+ * @param {string} className - Define the classes.
+ * @param {function} onKeyDown - Define the function on key is pressed.
+ * @param {string} autocomplete - Define the autocomplete status.
 */
-
-const Input = ({
+const TextInput = ({
   id,
   label,
-  color = 'black',
-  type = 'default',
-}) => (
-  <div
-    className={`
-        ${css.wrapper}
-        ${css[`color${stringCapitalize(color)}`]}
-    `}
-  >
-    <input
-      id={id}
-      className={`
-        ${css.input}
-        ${css[`type${stringCapitalize(type)}`]}
-        ${css[`color${stringCapitalize(color)}`]}
-      `}
-      placeholder=" "
-      type="text"
-    />
-    <label
-      htmlFor={id}
-      className={`
-        ${css.label}
-        ${css[`color${stringCapitalize(color)}`]}
-      `}
-    >
-      {label}
-    </label>
-  </div>
-);
+  value,
+  onChange,
+  onFocus,
+  onBlur,
+  autofocus,
+  required,
+  error,
+  disabled,
+  maxLength,
+  type = 'text',
+  className = '',
+  onKeyDown,
+  autocomplete,
+}, ref) => {
+  // eslint-disable-next-line react/destructuring-assignment
+  const handleClick = () => ref?.current?.focus();
 
-export default Input;
+  return (
+    <>
+      <div
+        className={`${
+          css.inputWrapper
+        } ${
+          error ? css.inputError : ''
+        } ${
+          disabled ? css.inputDisabled : ''
+        } ${
+          className
+        }`}
+      >
+        <input
+          type={type}
+          id={id}
+          className={css.textInput}
+          autoFocus={autofocus}
+          required={required}
+          placeholder=" "
+          disabled={disabled}
+          value={value}
+          onChange={onChange}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          maxLength={maxLength}
+          onKeyDown={onKeyDown}
+          ref={ref}
+          autoComplete={autocomplete}
+        />
+        <label htmlFor={id} onClick={handleClick} aria-hidden="true">
+          {label}
+        </label>
+      </div>
+      {error && typeof error === 'string' && (
+        <div className={css.errorMessage}>
+          {error}
+        </div>
+      )}
+    </>
+  );
+};
+
+export default React.forwardRef(TextInput);
