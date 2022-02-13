@@ -4,11 +4,13 @@ import { useState } from 'react';
 import { strapi } from 'redux/DataFetcher';
 import css from './login.module.scss';
 import Input from 'components/input/input';
+import Checkbox from 'components/checkbox/checkbox';
 
 const Login = () => {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
 
   const submitForm = async event => {
     event.preventDefault();
@@ -28,7 +30,7 @@ const Login = () => {
   };
 
   const redirectForgetPassword = () => {
-    const url = '/forgetPassword';
+    const url = '/forget-password';
     router.push(url);
   };
 
@@ -53,15 +55,15 @@ const Login = () => {
           <div className={css.cardLogin}>
             <div className={css.cardContent}>
               <div className={css.loginWithOther}>
-                SE CONNECTER AVEC
-                <img src="/imgs/login/Linkedin.png" alt="" className={css.imgFormat} />
+                SE CONNECTER
+                {/* <img src="/imgs/login/Linkedin.png" alt="" className={css.imgFormat} /> */}
               </div>
               <div className={css.loginWithEmail}>
-                <div className={css.oneLineDisplaying}>
+                {/* <div className={css.oneLineDisplaying}>
                   <div className={css.smallFormBorder} />
                   &nbsp;OU AVEC MON EMAIL&nbsp;
                   <div className={css.smallFormBorder} />
-                </div>
+                </div> */}
                 <Input
                   id="email"
                   type="email"
@@ -77,8 +79,12 @@ const Login = () => {
                   onChange={e => setPassword(e.target.value)}
                 />
                 <div className={css.oneLineDisplayingOther}>
-                  <input type="checkbox" />
-                  Rester connecter&nbsp;&nbsp;
+                  <Checkbox
+                    name="rememberMe"
+                    label="Rester connecté"
+                    checked={rememberMe}
+                    onChange={() => setRememberMe(!rememberMe)}
+                  />
                   <button
                     type="button"
                     className={css.formContent2}
