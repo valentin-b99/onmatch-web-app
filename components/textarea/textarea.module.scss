@@ -1,0 +1,144 @@
+@import '~/styles/_variables.module.scss';
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column-reverse;
+
+  position: relative;
+  margin: 10px 0;
+
+  .textInput {
+    color: $colorDarkBlue;
+    font-size: 16px;
+    font-family: $primaryFont;
+
+    border: none;
+    background: none;
+
+    border-bottom: 1px solid $colorBlue;
+    box-sizing: border-box;
+
+    height: 40px;
+
+    outline: none;
+    filter: none;
+    transition: border-color 0.3s ease-out;
+
+    padding: 10px 15px;
+    min-height: 75px;
+    cursor: auto;
+
+    resize: vertical;
+
+    &:focus {
+      border-color: $colorBlueLight;
+      transition: border-color 0.3s ease-out;
+    }
+
+    &:focus + label,
+    &:not(:placeholder-shown):focus + label {
+      transform: translateY(-20px);
+      font-size: 11px;
+      color: $colorBlueLight;
+      transition-property: transform, font-size, color;
+      transition-duration: 0.3s;
+      transition-timing-function: ease-out;
+    }
+
+    &:not(:placeholder-shown) + label {
+      transform: translateY(-20px);
+      font-size: 11px;
+      color: $colorBlueMiddle;
+      transition-property: transform, font-size, color;
+      transition-duration: 0.3s;
+      transition-timing-function: ease-out;
+    }
+  }
+
+  .textInput:-webkit-autofill,
+  .textInput:-webkit-autofill:hover,
+  .textInput:-webkit-autofill:focus,
+  .textInput:-webkit-autofill:active {
+    color: $colorBlueLight;
+    -webkit-text-fill-color: $colorBlueLight !important;
+  }
+
+  .textInput:-moz-autofill,
+  .textInput:-moz-autofill:hover,
+  .textInput:-moz-autofill:focus,
+  .textInput:-moz-autofill:active {
+    color: $colorBlueLight;
+    -webkit-text-fill-color: $colorBlueLight !important;
+  }
+
+  label {
+    font-size: 14px;
+    color: $colorBlueMiddle;
+
+    position: absolute;
+    top: 12px;
+    left: 0;
+    margin: 0 10px;
+    cursor: text;
+
+    padding: 0 5px;
+    width: fit-content;
+
+    outline: none;
+
+    transition-property: transform, font-size, color;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out;
+  }
+
+  ::-ms-reveal {
+    display: none;
+  }
+}
+
+.inputError {
+  .textInput {
+    border-color: $colorRed;
+
+    &:focus {
+      border-color: $colorRed;
+    }
+
+    &:focus + label,
+    &:not(:placeholder-shown):focus + label {
+      color: $colorRed;
+    }
+
+    &:not(:placeholder-shown) + label {
+      color: $colorRed;
+    }
+  }
+
+  label {
+    color: $colorRed;
+  }
+}
+
+.inputDisabled {
+  .textInput {
+    cursor: not-allowed !important;
+    color: $colorGreyMiddle;
+    border-color: $colorGreyMiddle;
+  }
+
+  label {
+    cursor: not-allowed !important;
+    color: $colorGreyMiddle;
+  }
+}
+
+.errorMessage {
+  color: $colorRed;
+  font-size: 13px;
+  margin-top: -8px;
+  text-align: left;
+}
+
+.inputNoResize {
+  resize: none !important;
+}

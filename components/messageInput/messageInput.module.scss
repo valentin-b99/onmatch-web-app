@@ -1,0 +1,11 @@
+@import '~/styles/_variables.module.scss';
+
+.messageInput {
+  background: $colorWhite;
+  border-radius: 24px;
+  overflow: hidden;
+
+  > textarea {
+    border: none !important;
+  }
+}
