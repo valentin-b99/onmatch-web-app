@@ -1,0 +1,30 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import css from './checkbox.module.scss';
+
+const Checkbox = ({ label, checked, name, disabled, onChange }) => (
+  <div className={`form-group form-check ${css.checkbox}`}>
+    <input
+      type="checkbox"
+      name={name}
+      id={name}
+      defaultChecked={checked}
+      onChange={onChange}
+      disabled={disabled}
+    />
+    <label htmlFor={name}>
+      <span className={css.customCheckbox} />
+      {label}
+    </label>
+  </div>
+);
+
+Checkbox.propTypes = {
+  label: PropTypes.string.isRequired,
+  checked: PropTypes.bool.isRequired,
+  name: PropTypes.string.isRequired,
+  disabled: PropTypes.bool.isRequired,
+  onChange: PropTypes.func.isRequired,
+};
+
+export default Checkbox;

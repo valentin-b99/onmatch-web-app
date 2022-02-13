@@ -1,5 +1,5 @@
 # Rebuild the source code only when needed
-FROM node:14.16.1-alpine
+FROM node:16.11.1-alpine
 
 ARG NODE_ENV=production
 ARG PORT=80
@@ -14,6 +14,6 @@ COPY package*.json ./
 RUN npm install
 
 # Copying source files
-COPY . .
+COPY ./ ./
 
 CMD sh docker/docker.sh

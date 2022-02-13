@@ -1,0 +1,51 @@
+@import '~/styles/_variables.module.scss';
+
+.messageCard {
+  max-width: fit-content;
+
+  .avatarMessage {
+    display: flex;
+  }
+
+  .avatar {
+    margin-top: 10px;
+    margin-left: 10px;
+  }
+
+  .message {
+    margin-left: 24px;
+    overflow: hidden;
+  }
+
+  .message + .time {
+    font-family: $primaryFont;
+    font-style: normal;
+  }
+
+  .messageContent {
+    font-weight: normal;
+    font-size: 13px;
+    line-height: 15px;
+    color: $colorDarkGrey;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .messageName {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 36px;
+    color: $colorDarkGrey;
+  }
+
+  .time {
+    font-weight: bold;
+    font-size: 15px;
+    line-height: 16px;
+    color: $colorDarkGrey;
+    margin-left: 5px;
+    margin-top: 10px;
+  }
+}

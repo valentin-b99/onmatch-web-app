@@ -1,3 +1,5 @@
+/* eslint-disable no-param-reassign */
+
 // This file sets a custom webpack configuration to use your Next.js app
 // with Sentry.
 // https://nextjs.org/docs/api-reference/next.config.js/introduction
@@ -14,6 +16,9 @@ const moduleExports = {
       };
     }
     return config;
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
   },
 };
 

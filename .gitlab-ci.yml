@@ -1,10 +1,79 @@
 stages:
-  - test
+  - install
+  - build
+  - lints
+  - tests
 
-test:
+variables:
+  npm_config_cache: '$CI_PROJECT_DIR/.npm'
+  CYPRESS_CACHE_FOLDER: '$CI_PROJECT_DIR/cache/Cypress'
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+    - .next/
+    - .npm/
+    - cache/Cypress
+
+install:
   image: node:14.16.1-alpine
-  stage: test
-  before_script:
-    - npm install
+  stage: install
   script:
-    - npm test
+    - npm install
+
+build:
+  image: node:14.16.1-alpine
+  stage: build
+  script:
+    - npm run build
+  dependencies:
+    - install
+
+lint:code:
+  image: node:14.16.1-alpine
+  stage: lints
+  script:
+    - npm install
+    - npm run lint
+  dependencies:
+    - install
+
+lint:style:
+  image: node:14.16.1-alpine
+  stage: lints
+  script:
+    - npm install
+    - npm run lint:style
+  dependencies:
+    - install
+
+test:components:
+  image: cypress/browsers:node14.17.0-chrome88-ff89
+  stage: tests
+  script:
+    - npm ci
+    - npm run test:components
+  dependencies:
+    - install
+    - build
+  artifacts:
+    paths:
+      - cypress/screenshots
+      - cypress/videos
+    expire_in: 1 day
+
+test:integrations:
+  image: cypress/browsers:node14.17.0-chrome88-ff89
+  stage: tests
+  script:
+    - npm ci
+    - npm run test:integrations
+  dependencies:
+    - install
+    - build
+  artifacts:
+    paths:
+      - cypress/screenshots
+      - cypress/videos
+    expire_in: 1 day
