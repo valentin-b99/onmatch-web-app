@@ -1,13 +1,20 @@
 /* eslint-disable no-console */
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+import Link from 'next/link';
+import { toast } from 'react-toastify';
 import { strapi } from 'redux/DataFetcher';
+
+
 import css from './login.module.scss';
+
+import Card from 'components/card/card';
 import Input from 'components/input/input';
 import Checkbox from 'components/checkbox/checkbox';
 
 const Login = () => {
   const router = useRouter();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
@@ -15,102 +22,80 @@ const Login = () => {
   const submitForm = async event => {
     event.preventDefault();
 
-    const { user } = await strapi.login({ identifier: email, password });
-    if (user) {
-      strapi.setUser(user);
-      router.push('/', '/');
-    } else {
-      console.error('ca marche pas');
+    try {
+      const { user } = await strapi.login({ identifier: email, password });
+      if (user) {
+        strapi.setUser(user);
+        router.push('/', '/');
+      } else {
+        toast.error('Oops ! Les identifiants ne correspondent pas...');
+      }
+    } catch (e) {
+      toast.error('Oops ! Une erreur est survenue...');
     }
   };
 
-  const redirectOnMatch = () => {
-    const url = 'https://onmatch.fr/';
-    router.push(url);
-  };
-
-  const redirectForgetPassword = () => {
-    const url = '/forget-password';
-    router.push(url);
-  };
-
-  const redirectRegister = () => {
-    const url = '/register';
-    router.push(url);
-  };
-
   return (
-    <div className={css.backgroundColor}>
-      <img className={css.logoPrimary} src="/imgs/logo/LogoOnMatchLoginPage.png" alt="" />
-      <button type="button" className={css.actionicon} onClick={redirectOnMatch}>
-        <div className={css.circleClose}>
-          <i className="omi-times" />
+    <div className={css.container}>
+      <a href="https://onmatch.fr" className={`${css.btn} ${css.closeBtn}`}>
+        <i className="omi-times" />
+      </a>
+
+      <div className={css.modalContainer}>
+        <div className={css.header}>
+          <img src="/imgs/logo/small-transparent.png" alt="Logo Erisium" />
         </div>
-      </button>
-      <div className={css.loginRegrouped}>
-        <div className={css.logo2}>
-          <img src="/imgs/logo/LogoLogin2.png" alt="" />
-        </div>
-        <form onSubmit={submitForm}>
-          <div className={css.cardLogin}>
-            <div className={css.cardContent}>
-              <div className={css.loginWithOther}>
-                SE CONNECTER
-                {/* <img src="/imgs/login/Linkedin.png" alt="" className={css.imgFormat} /> */}
-              </div>
-              <div className={css.loginWithEmail}>
-                {/* <div className={css.oneLineDisplaying}>
-                  <div className={css.smallFormBorder} />
-                  &nbsp;OU AVEC MON EMAIL&nbsp;
-                  <div className={css.smallFormBorder} />
-                </div> */}
-                <Input
-                  id="email"
-                  type="email"
-                  label="Email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
+        <Card padding="28-28" background="greyLight" className={css.modalWrapper}>
+          <h1 className={css.modalTitle}>
+            Se connecter
+          </h1>
+          <div className={css.modalContent}>
+            <form onSubmit={submitForm}>
+              <Input
+                id="email"
+                type="email"
+                label="Email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                className={css.input}
+              />
+              <Input
+                id="password"
+                type="password"
+                label="Mot de passe"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                className={css.input}
+              />
+              <div className={css.oneLineDisplayingOther}>
+                <Checkbox
+                  name="rememberMe"
+                  label="Rester connecté"
+                  checked={rememberMe}
+                  onChange={() => setRememberMe(!rememberMe)}
                 />
-                <Input
-                  id="password"
-                  type="password"
-                  label="Mot de passe"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                />
-                <div className={css.oneLineDisplayingOther}>
-                  <Checkbox
-                    name="rememberMe"
-                    label="Rester connecté"
-                    checked={rememberMe}
-                    onChange={() => setRememberMe(!rememberMe)}
-                  />
-                  <button
-                    type="button"
-                    className={css.formContent2}
-                    onClick={redirectForgetPassword}
-                  >
+                <Link href="/forget-password">
+                  <a>
                     Mot de passe oublié ?
-                  </button>
-                </div>
-                <div className={css.btnConnextion}>
-                  <input className={css.btnLogin} type="submit" value="Se connecter" />
-                </div>
+                  </a>
+                </Link>
               </div>
-            </div>
-            <br />
+              <div className={css.btnConnextion}>
+                <input className={css.btnLogin} type="submit" value="Se connecter Todo use btn component" />
+              </div>
+            </form>
           </div>
-        </form>
-        <div className={css.cardRegister}>
-          Créer un compte OnMatch.
-          <div className={css.divRegister}>
-            <button type="button" className={css.btnRegister} onClick={redirectRegister}>
-              <div className={css.circle}>
+        </Card>
+        <Link href="/register">
+          <a className={css.modalFooterWrapper}>
+            <Card padding="15-20" background="greyLight" className={css.modalFooter}>
+              Créer un compte OnMatch.
+              <div className={css.arrow}>
                 <i className="omi-arrow-right" />
               </div>
-            </button>
-          </div>
-        </div>
+            </Card>
+          </a>
+        </Link>
       </div>
     </div>
   );
