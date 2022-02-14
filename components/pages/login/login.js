@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { toast } from 'react-toastify';
 import { strapi } from 'redux/DataFetcher';
 
-
 import css from './login.module.scss';
 
 import Card from 'components/card/card';
