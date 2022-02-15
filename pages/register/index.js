@@ -1,7 +1,10 @@
-import LayoutRegister from 'components/pages/register/register';
+import Base from 'components/layouts/Base/Base';
+import RegisterPage from 'components/pages/register/register';
 
-const Register = ({ Stapi }) => (
-  <LayoutRegister Strapi={Stapi} />
+const Register = () => (
+  <Base onlyNecessary title="Register" description="Register description">
+    <RegisterPage />
+  </Base>
 );
 
 export default Register;
