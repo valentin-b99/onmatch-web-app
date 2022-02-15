@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import css from './checkbox.module.scss';
 
 const Checkbox = ({ label, checked, name, disabled, onChange }) => (
@@ -18,13 +17,5 @@ const Checkbox = ({ label, checked, name, disabled, onChange }) => (
     </label>
   </div>
 );
-
-Checkbox.propTypes = {
-  label: PropTypes.string.isRequired,
-  checked: PropTypes.bool.isRequired,
-  name: PropTypes.string.isRequired,
-  disabled: PropTypes.bool.isRequired,
-  onChange: PropTypes.func.isRequired,
-};
 
 export default Checkbox;
