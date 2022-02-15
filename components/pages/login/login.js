@@ -40,61 +40,63 @@ const Login = () => {
         <i className="omi-times" />
       </a>
 
-      <div className={css.modalContainer}>
-        <div className={css.header}>
-          <img src="/imgs/logo/small-transparent.png" alt="Logo Erisium" />
-        </div>
-        <Card padding="28-28" background="greyLight" className={css.modalWrapper}>
-          <h1 className={css.modalTitle}>
-            Se connecter
-          </h1>
-          <div className={css.modalContent}>
-            <form onSubmit={submitForm}>
-              <Input
-                id="email"
-                type="email"
-                label="Email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                className={css.input}
-              />
-              <Input
-                id="password"
-                type="password"
-                label="Mot de passe"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                className={css.input}
-              />
-              <div className={css.oneLineDisplayingOther}>
-                <Checkbox
-                  name="rememberMe"
-                  label="Rester connecté"
-                  checked={rememberMe}
-                  onChange={() => setRememberMe(!rememberMe)}
-                />
-                <Link href="/forget-password">
-                  <a>
-                    Mot de passe oublié ?
-                  </a>
-                </Link>
-              </div>
-              <div className={css.btnConnextion}>
-                <input className={css.btnLogin} type="submit" value="Se connecter Todo use btn component" />
-              </div>
-            </form>
+      <div className={css.modalContainerWrapper}>
+        <div className={css.modalContainer}>
+          <div className={css.header}>
+            <img src="/imgs/logo/small-transparent.png" alt="Logo Erisium" />
           </div>
-        </Card>
-        <Link href="/register">
-          <a className={css.modalFooterWrapper}>
-            <Card padding="15-20" background="greyLight" className={css.modalFooter}>
-              Créer un compte OnMatch.
-              <div className={css.arrow}>
-                <i className="omi-arrow-right" />
-              </div>
-            </Card>
-          </a>
-        </Link>
+          <Card padding="28-28" background="greyLight" className={css.modalWrapper}>
+            <h1 className={css.modalTitle}>
+              Se connecter
+            </h1>
+            <div className={css.modalContent}>
+              <form onSubmit={submitForm}>
+                <Input
+                  id="email"
+                  type="email"
+                  label="Email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  className={css.input}
+                />
+                <Input
+                  id="password"
+                  type="password"
+                  label="Mot de passe"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  className={css.input}
+                />
+                <div className={css.oneLineDisplayingOther}>
+                  <Checkbox
+                    name="rememberMe"
+                    label="Rester connecté"
+                    checked={rememberMe}
+                    onChange={() => setRememberMe(!rememberMe)}
+                  />
+                  <Link href="/forget-password">
+                    <a>
+                      Mot de passe oublié ?
+                    </a>
+                  </Link>
+                </div>
+                <div className={css.btnConnextion}>
+                  <input className={css.btnLogin} type="submit" value="Se connecter Todo use btn component" />
+                </div>
+              </form>
+            </div>
+          </Card>
+          <Link href="/register">
+            <a className={css.modalFooterWrapper}>
+              <Card padding="15-20" background="greyLight" className={css.modalFooter}>
+                Créer un compte OnMatch.
+                <div className={css.arrow}>
+                  <i className="omi-arrow-right" />
+                </div>
+              </Card>
+            </a>
+          </Link>
+        </div>
       </div>
     </div>
   );

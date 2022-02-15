@@ -1,118 +1,129 @@
 /* eslint-disable no-console */
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+import Link from 'next/link';
+import { toast } from 'react-toastify';
 import { strapi } from 'redux/DataFetcher';
+
 import css from './register.module.scss';
+
+import Card from 'components/card/card';
+import Input from 'components/input/input';
+import Checkbox from 'components/checkbox/checkbox';
 
 const Register = () => {
   const router = useRouter();
+
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [passwordCheck, setPasswordCheck] = useState('');
+  const [passwordConfirm, setPasswordConfirm] = useState('');
+  const [acceptTerms, setAcceptTerms] = useState(false);
 
   const submitForm = async event => {
     event.preventDefault();
 
-    if (password !== passwordCheck) {
-      console.error('pas même mdp');
-      return;
-    }
-
-    const { user } = await strapi.register({ email, password });
-    if (user) {
-      strapi.setUser(user);
-      router.push('/', '/');
-    } else {
-      console.error('ca marche pas');
+    try {
+      const { user } = await strapi.register({ email, password });
+      if (user) {
+        strapi.setUser(user);
+        router.push('/', '/');
+      } else {
+        toast.error('Oops ! Le compte n\'a pas pu être créé...');
+      }
+    } catch (e) {
+      toast.error('Oops ! Une erreur est survenue...');
     }
   };
 
   return (
-    <div className={css.backgroundColor}>
-      <form onSubmit={submitForm}>
-        <div className={css.cardRegister}>
-          <div className={css.stepper}>
-            <button type="button" className={css.stepperButton} onClick={() => console.log('TODO: Goto step 1')}>
-              <img src="/imgs/register/Step_1.png" alt=""/>
-            </button>
-            <img src="/imgs/register/Rectangle.png" alt=""/>
-            <button type="button" className={css.stepperButton} onClick={() => console.log('TODO: Goto step 2')}>
-              <img src="/imgs/register/Step_2.png" alt=""/>
-            </button>
-            <img src="/imgs/register/Rectangle.png" alt=""/>
-            <button type="button" className={css.stepperButton} onClick={() => console.log('TODO: Goto step 3')}>
-              <img src="/imgs/register/Step_3.png" alt=""/>
-            </button>
-            <img src="/imgs/register/Rectangle.png" alt=""/>
-            <button type="button" className={css.stepperButton} onClick={() => console.log('TODO: Goto step 4')}>
-              <img src="/imgs/register/Step_4.png" alt=""/>
-            </button>
+    <div className={css.container}>
+      <a href="https://onmatch.fr" className={`${css.btn} ${css.closeBtn}`}>
+        <i className="omi-times" />
+      </a>
+
+      <div className={css.modalContainerWrapper}>
+        <div className={css.modalContainer}>
+          <div className={css.header}>
+            <div className={css.stepperContainer}>
+              <div className={css.stepper}>
+                <div className={`${css.step} ${css.active}`}>1</div>
+                <div className={css.step}>2</div>
+                <div className={css.step}>3</div>
+                <div className={css.step}>4</div>
+              </div>
+            </div>
           </div>
-          <div className={css.cardContent}>
-            <div className={css.registerTitle}>
+          <Card padding="28-28" background="greyLight" className={css.modalWrapper}>
+            <h1 className={css.modalTitle}>
               Créer un compte OnMatch.
-            </div>
-            <div className={css.registerForm}>
-              <input
-                className={css.formContent}
-                type="lastName"
-                placeholder="Nom"
-                onChange={v => setEmail(v.target.value)}
-              />
-              <div className={css.formBorder} />
-              <input
-                className={css.formContent}
-                type="firstName"
-                placeholder="Prénom"
-                onChange={v => setEmail(v.target.value)}
-              />
-              <div className={css.formBorder} />
-              <input
-                className={css.formContent}
-                type="email"
-                placeholder="Email"
-                onChange={v => setEmail(v.target.value)}
-              />
-              <div className={css.formBorder} />
-              <input
-                className={css.formContent}
-                type="password"
-                placeholder="Mot de passe"
-                onChange={v => setPassword(v.target.value)}
-              />
-              <div className={css.formBorder} />
-              <div className={css.oneLineDisplaying}>
-                Utilisez au moins 8 caractères avec des lettres, des chiffres et des symboles
-              </div>
-              <input
-                className={css.formContent}
-                type="passwordCheck"
-                placeholder="Confirmer Mot de passe"
-                onChange={v => setPasswordCheck(v.target.value)}
-              />
-              <div className={css.formBorder} />
-              <div className={css.termsFrame}>
-                <input type="checkbox" />
-                <div className={css.termsText}>
-                  J’accepte les conditions d’utilisation ainsi que notre politique de confidentialité.
+            </h1>
+            <div className={css.modalContent}>
+              <form onSubmit={submitForm}>
+                <Input
+                  id="lastName"
+                  type="text"
+                  label="Nom"
+                  value={lastName}
+                  onChange={e => setLastName(e.target.value)}
+                  className={css.input}
+                />
+                <Input
+                  id="firstName"
+                  type="text"
+                  label="Prénom"
+                  value={firstName}
+                  onChange={e => setFirstName(e.target.value)}
+                  className={css.input}
+                />
+                <Input
+                  id="email"
+                  type="email"
+                  label="Email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  className={css.input}
+                />
+                <Input
+                  id="password"
+                  type="password"
+                  label="Mot de passe"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  className={css.input}
+                />
+                <Input
+                  id="passwordConfirm"
+                  type="password"
+                  label="Mot de passe"
+                  value={passwordConfirm}
+                  onChange={e => setPasswordConfirm(e.target.value)}
+                  className={css.input}
+                />
+                <Checkbox
+                  name="acceptTerms"
+                  // eslint-disable-next-line max-len
+                  label={`J’accepte les <a href="#">conditions d’utilisation</a> ainsi que notre <a href="#">politique de confidentialité.</a>`}
+                  checked={acceptTerms}
+                  onChange={() => setAcceptTerms(!acceptTerms)}
+                  className={css.terms}
+                />
+                <div className={css.btnConnextion}>
+                  <input className={css.btnLogin} type="submit" value="Continuer Todo use btn component" />
                 </div>
-              </div>
-              <div className={css.btnConnexion}>
-                <input className={css.registerButton} type="submit" value="Continuer" />
-              </div>
+              </form>
             </div>
-            <div className={css.redirectFrame}>
-              <button type="button" className={css.redirectText} onClick={() => console.log('redirect. login')}>
-                J’ai déjà un compte
-              </button>
-            </div>
-          </div>
-          <br />
+          </Card>
+          <Link href="/login">
+            <a className={css.modalFooter}>
+              J&apos;ai déjà un compte
+            </a>
+          </Link>
         </div>
-      </form>
+      </div>
     </div>
   );
 };
-
 
 export default Register;
