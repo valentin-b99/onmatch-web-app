@@ -1,6 +1,7 @@
 @import '~/styles/_variables.module.scss';
 
 .button {
+  display: flex;
   position: relative;
 
   text-align: center;
@@ -14,8 +15,7 @@
     height: 84px;
 
     display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 0;
 
     background-position: center;
     background-size: 50%;
@@ -126,9 +126,23 @@
     &5-30 {
       padding: 5px 30px;
     }
+
+    .eye {
+      margin-left: 10px;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 24px;
+    }
   }
 
-  &.small {
-    padding: 5px 30px;
+  &:hover {
+    cursor: pointer;
   }
+}
+
+.content {
+  font-style: $primaryFont;
+  font-size: 16px;
+  line-height: 16px;
+  font-weight: 507px;
 }
