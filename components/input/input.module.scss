@@ -93,6 +93,7 @@
 
 .inputError {
   .textInput {
+    color: $colorRed;
     border-color: $colorRed;
 
     &:focus {
