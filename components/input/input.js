@@ -8,6 +8,7 @@ import css from './input.module.scss';
  *
  * @param {string} id - Required | It's id of component. This is used for link input and label.
  * @param {string} label - It's label of text input.
+ * @param {string} placeholder - Define if it is a placeholder (and content) or label with animation.
  * @param {string} value - Define the value of text input.
  * @param {Function} onChange - Define onChange method for get changement.
  * @param {Function} onFocus - Define onFocus method for input.
@@ -25,6 +26,7 @@ import css from './input.module.scss';
 const TextInput = ({
   id,
   label,
+  placeholder = ' ',
   value,
   onChange,
   onFocus,
@@ -61,7 +63,7 @@ const TextInput = ({
           className={css.textInput}
           autoFocus={autofocus}
           required={required}
-          placeholder=" "
+          placeholder={placeholder}
           disabled={disabled}
           value={value}
           onChange={onChange}

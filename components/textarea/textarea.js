@@ -17,6 +17,7 @@ const handleAutoResising = onChange => e => {
  *
  * @param {string} id - Required | It's id of component. This is used for link input and label.
  * @param {string} label - It's label of textarea.
+ * @param {string} placeholder - Define if it is a placeholder (and content) or label with animation.
  * @param {string} value - Define the value of textarea.
  * @param {Function} onChange - Define onChange method for get changement.
  * @param {Function} onFocus - Define onFocus method for input.
@@ -30,7 +31,7 @@ const handleAutoResising = onChange => e => {
  * @param {Integer} maxLine - Define the max height (in lines) of input. This property is used for input resizing.
  * @param {boolean} noResize - Define if resizing is allowed.
  * @param {boolean} autoResize - Define if resizing is auto.
- * @param {string} classNames - Define the classNames of the wrapper.
+ * @param {string} className - Define the className of the wrapper.
 */
 const TextArea = ({
   id,
@@ -50,7 +51,7 @@ const TextArea = ({
   maxLine = 10000,
   noResize,
   autoResize,
-  classNames = '',
+  className = '',
 }, ref) => {
   useEffect(() => {
     setTimeout(() => {
@@ -70,7 +71,7 @@ const TextArea = ({
         } ${
           disabled ? css.inputDisabled : ''
         } ${
-          classNames
+          className
         }`}
       >
         <textarea
