@@ -6,24 +6,25 @@
 
   text-align: center;
   white-space: nowrap;
+  justify-content: center;
   border-radius: 40px;
   border: none;
 
-  &.icon {
+  transition: box-shadow 0.3s linear;
+
+  &.iconShape {
     border-radius: 50%;
-    width: 84px;
-    height: 84px;
 
-    display: flex;
-    padding: 0;
+    &.size- {
+      &Small {
+        width: 56px;
+        height: 56px;
+      }
 
-    background-position: center;
-    background-size: 50%;
-    background-repeat: no-repeat;
-
-    &.small {
-      width: 56px;
-      height: 56px;
+      &Medium {
+        width: 84px;
+        height: 84px;
+      }
     }
   }
 
@@ -106,43 +107,74 @@
 
   &.shadow {
     &Lighter {
-      box-shadow: 0px 2px 5px $colorBlack-025;
+      box-shadow: inset 0 0 0 transparent, inset 0 0 0 transparent, 0px 2px 5px $colorBlack-025;
     }
 
     &Light {
-      box-shadow: 0px 2px 5px $colorBlack-05;
+      box-shadow: inset 0 0 0 transparent, inset 0 0 0 transparent, 0px 2px 5px $colorBlack-05;
     }
 
     &Strong {
-      box-shadow: 0px 5px 25px $colorBlack-05;
+      box-shadow: inset 0 0 0 transparent, inset 0 0 0 transparent, 0px 5px 25px $colorBlack-05;
     }
   }
 
-  &.padding- {
-    &13-30 {
-      padding: 13px 30px;
-    }
-
-    &5-30 {
+  &.size- {
+    &Small {
       padding: 5px 30px;
     }
 
-    .eye {
-      margin-left: 10px;
-      font-weight: 500;
-      font-size: 24px;
-      line-height: 24px;
+    &Medium {
+      padding: 13px 30px;
     }
+
+    &Large {
+      padding: 13px 30px;
+      width: 100%;
+    }
+  }
+
+  &.primary {
+    background-color: $colorBlueLight;
+  }
+
+  &.secondary {
+    background-color: $colorBlue;
+  }
+
+  &.tertiary {
+    background-color: $colorDarkGrey;
   }
 
   &:hover {
     cursor: pointer;
+    box-shadow: inset 0 0 11px $colorGreyLight, inset 0 0 3px $colorGreylightShade;
   }
-}
 
-.content {
-  font-style: $primaryFont;
-  font-size: 16px;
-  line-height: 16px;
-  font-weight: 507px;
+  .content {
+    display: flex;
+    font-style: $primaryFont;
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: 507px;
+
+    text-align: center;
+    white-space: nowrap;
+
+    .icon {
+      &Small {
+        position: relative;
+        top: 12%;
+        left: 12%;
+        font-size: 30px;
+      }
+
+      &Medium {
+        position: relative;
+        top: 10%;
+        left: 10%;
+        font-size: 42px;
+      }
+    }
+  }
 }
