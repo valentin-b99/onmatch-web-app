@@ -2,7 +2,7 @@ import Link from 'next/link';
 import css from './button.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
 
-const ButtonWrapper = ({ route, children, className}) => (
+const ButtonWrapper = ({ route, children, className }) => (
   route ? (
     <Link href={route}>
       <a className={className}>
