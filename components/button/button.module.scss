@@ -1,12 +1,14 @@
 @import '~/styles/_variables.module.scss';
+@import '~/styles/backgrounds.scss';
+@import '~/styles/texts.scss';
 
 .button {
   display: flex;
   position: relative;
 
-  text-align: center;
   white-space: nowrap;
   justify-content: center;
+  align-items: center;
   border-radius: 40px;
   border: none;
 
@@ -15,7 +17,7 @@
   &.iconShape {
     border-radius: 50%;
 
-    &.size- {
+    &.size {
       &Small {
         width: 56px;
         height: 56px;
@@ -40,68 +42,8 @@
       border-color: $colorBlue;
     }
 
-    &.light {
+    &.blueLight {
       border-color: $colorBlueLight;
-    }
-  }
-
-  &.bg {
-    &Light {
-      background-color: $colorBlueLight;
-    }
-
-    &Blue {
-      background-color: $colorBlue;
-    }
-
-    &Black {
-      background-color: $colorDarkGrey;
-    }
-
-    &GreyMiddle {
-      background-color: $colorGreyMiddle;
-    }
-
-    &Red {
-      background-color: $colorRed;
-    }
-
-    &Green {
-      background-color: $colorGreen;
-    }
-
-    &White {
-      background-color: $colorWhite;
-    }
-
-    &Transparent {
-      background-color: transparent;
-    }
-  }
-
-  &.color- {
-    &White {
-      color: $colorWhite;
-    }
-
-    &Black {
-      color: $colorBlack;
-    }
-
-    &Blue {
-      color: $colorBlue;
-    }
-
-    &BlueLight {
-      color: $colorBlueLight;
-    }
-
-    &Red {
-      color: $colorRed;
-    }
-
-    &Orange {
-      color: $colorOrange;
     }
   }
 
@@ -119,7 +61,7 @@
     }
   }
 
-  &.size- {
+  &.size {
     &Small {
       padding: 5px 30px;
     }
@@ -134,16 +76,20 @@
     }
   }
 
+  &.noPadding {
+    padding: 0;
+  }
+
   &.primary {
-    background-color: $colorBlueLight;
+    background-color: $colorBlueLight !important;
   }
 
   &.secondary {
-    background-color: $colorBlue;
+    background-color: $colorBlue !important;
   }
 
   &.tertiary {
-    background-color: $colorDarkGrey;
+    background-color: $colorDarkGrey !important;
   }
 
   &:hover {
@@ -164,15 +110,11 @@
     .icon {
       &Small {
         position: relative;
-        top: 12%;
-        left: 12%;
         font-size: 30px;
       }
 
       &Medium {
         position: relative;
-        top: 10%;
-        left: 10%;
         font-size: 42px;
       }
     }

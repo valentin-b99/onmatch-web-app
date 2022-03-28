@@ -4,7 +4,7 @@ const DocButton = () => (
   <>
     <div style={{ maxWidth: 135, margin: '50px auto' }}>
       <div style={{ margin: '50px 0' }}>
-        <Button primary={true} route="http://localhost:3000/login">
+        <Button primary route="/login">
           Continuer
         </Button>
       </div>
@@ -34,12 +34,6 @@ const DocButton = () => (
 
     <div style={{ maxWidth: 325, margin: '50px auto' }}>
       <div style={{ margin: '50px 0' }}>
-        <Button size='small' background='blue'>
-          Voir l'entretient vidéo de julien
-        </Button>
-      </div>
-
-      <div style={{ margin: '50px 0' }}>
         <Button size='large' icon='check'>
           Se Connecter
         </Button>
@@ -49,3 +43,11 @@ const DocButton = () => (
 );
 
 export default DocButton;
+
+/*
+      <div style={{ margin: '50px 0' }}>
+        <Button size='small' background='blue'>
+          Voir l'entretient vidéo de julien
+        </Button>
+      </div>
+*/

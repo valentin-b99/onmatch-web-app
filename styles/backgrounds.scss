@@ -9,11 +9,11 @@
 }
 
 .bgWhite-09 {
-  background-color: $colorWhit-09 !important;
+  background-color: $colorWhite-09 !important;
 }
 
 .bgGreyExtraLight {
-  background-color: $colorWhitegreyExtraLight !important;
+  background-color: $colorGreyExtraLight !important;
 }
 
 .bgGreyLight {
@@ -25,7 +25,7 @@
 }
 
 .bgGrey-08 {
-  background-color: $colorGrey08 !important;
+  background-color: $colorGrey-08 !important;
 }
 
 .bgGreyMiddle {
@@ -66,4 +66,8 @@
 
 .bgGradientDarkBlueToBlueLight {
   background-color: $gradientColorDarkBlueToBlue !important;
+}
+
+.bgTransparent {
+  background-color: $colorTransparent !important;
 }

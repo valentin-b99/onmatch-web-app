@@ -24,6 +24,8 @@ $colorRed: #f42e4a;
 $colorOrange: #ffa500;
 $colorGreen: #4ad082;
 
+$colorTransparent: transparent;
+
 // Specificité pour la ScrollBar
 $scrollbarHover: #004683;
 
@@ -55,6 +57,7 @@ $topBarHeight: 80px;
   colorRed: $colorRed;
   colorOrange: $colorOrange;
   colorGreen: $colorGreen;
+  colorTransparent: $colorTransparent;
   scrollbarHover: $scrollbarHover;
   gradientColorBlue: $gradientColorDarkBlueToBlue;
 }
