@@ -22,16 +22,6 @@
     }
   }
 
-  &.bg {
-    &White {
-      background-color: $colorWhite;
-    }
-
-    &GreyLight {
-      background-color: $colorGreyLight;
-    }
-  }
-
   &.bgHover {
     &GreyExtraLight:hover {
       background-color: $colorGreyExtraLight;
