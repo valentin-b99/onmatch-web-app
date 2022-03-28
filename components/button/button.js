@@ -46,36 +46,36 @@ const Button = ({
   secondary,
   tertiary,
 }) => (
-    <ButtonWrapper route={route}>
-      <div>
-        <button
-          type="button"
-          className={[
-            className,
-            css.button,
-            border ? `${css.border} ${css[border]}` : '',
-            primary ? css.primary : '',
-            secondary ? css.secondary : '',
-            tertiary ? css.tertiary : '',
-            children ? '' : css.iconShape,
-            icon && !children ? css.noPadding : '',
-            css[`size${stringCapitalize(size)}`],
-            css[`text${stringCapitalize(color)}`],
-            css[`bg${stringCapitalize(background)}`],
-            css[`shadow${stringCapitalize(shadow)}`],
-          ].join(' ')}
-        >
-          <div className={css.content}>
-            {icon && (
-              <div className={!children ? css[`icon${stringCapitalize(size)}`] : ''}>
-                <i className={`omi-${icon}`} />
-              </div>
-            )}
-            {children}
-          </div>
-        </button>
-      </div>
-    </ButtonWrapper>
-  );
+  <ButtonWrapper route={route}>
+    <div>
+      <button
+        type="button"
+        className={[
+          className,
+          css.button,
+          border ? `${css.border} ${css[border]}` : '',
+          primary ? css.primary : '',
+          secondary ? css.secondary : '',
+          tertiary ? css.tertiary : '',
+          children ? '' : css.iconShape,
+          icon && !children ? css.noPadding : '',
+          css[`size${stringCapitalize(size)}`],
+          css[`text${stringCapitalize(color)}`],
+          css[`bg${stringCapitalize(background)}`],
+          css[`shadow${stringCapitalize(shadow)}`],
+        ].join(' ')}
+      >
+        <div className={css.content}>
+          {icon && (
+            <div className={!children ? css[`icon${stringCapitalize(size)}`] : ''}>
+              <i className={`omi-${icon}`} />
+            </div>
+          )}
+          {children}
+        </div>
+      </button>
+    </div>
+  </ButtonWrapper>
+);
 
 export default Button;
