@@ -27,9 +27,7 @@ const ButtonWrapper = ({ route, children, className }) => (
  * @param {bool} primary - Define the component on the primary settings (style)
  * @param {bool} secondary - Define the component  on the secondary settings (style)
  * @param {bool} tertiary - Define the component  on the tertiary settings (style)
- * 
 */
-
 const Button = ({
   route,
   className = '',
@@ -44,20 +42,23 @@ const Button = ({
   secondary,
   tertiary,
 }) => (
-  <ButtonWrapper route={route} className={[
-    className,
-    css.button,
-    border ? `${css.border} ${css[border]}` : '',
-    !primary && !secondary && !tertiary ? css[`bg${stringCapitalize(background)}`] : '',
-    primary ? css.bgBlueLight : '',
-    secondary ? css.bgBlue : '',
-    tertiary ? css.bgDarkGrey : '',
-    children ? '' : css.iconShape,
-    icon && !children ? css.noPadding : '',
-    css[`size${stringCapitalize(size)}`],
-    css[`text${stringCapitalize(color)}`],
-    css[`shadow${stringCapitalize(shadow)}`],
-  ].join(' ')}>
+  <ButtonWrapper
+    route={route}
+    className={[
+      className,
+      css.button,
+      border ? `${css.border} ${css[border]}` : '',
+      !primary && !secondary && !tertiary ? css[`bg${stringCapitalize(background)}`] : '',
+      primary ? css.bgBlueLight : '',
+      secondary ? css.bgBlue : '',
+      tertiary ? css.bgDarkGrey : '',
+      children ? '' : css.iconShape,
+      icon && !children ? css.noPadding : '',
+      css[`size${stringCapitalize(size)}`],
+      css[`text${stringCapitalize(color)}`],
+      css[`shadow${stringCapitalize(shadow)}`],
+    ].join(' ')}
+  >
     <div className={css.content}>
       {icon && (
         <div className={!children ? css[`icon${stringCapitalize(size)}`] : ''}>
