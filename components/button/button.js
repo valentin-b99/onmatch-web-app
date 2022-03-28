@@ -2,16 +2,14 @@ import Link from 'next/link';
 import css from './button.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
 
-const ButtonWrapper = ({ route, children }) => (
-  <>
-    {route ? (
-      <Link href={route}>
-        <a>
-          {children}
-        </a>
-      </Link>
-    ) : children}
-  </>
+const ButtonWrapper = ({ route, children, className}) => (
+  route ? (
+    <Link href={route}>
+      <a className={className}>
+        {children}
+      </a>
+    </Link>
+  ) : <button type="button" className={className}>{children}</button>
 );
 
 /**
@@ -46,34 +44,27 @@ const Button = ({
   secondary,
   tertiary,
 }) => (
-  <ButtonWrapper route={route}>
-    <div>
-      <button
-        type="button"
-        className={[
-          className,
-          css.button,
-          border ? `${css.border} ${css[border]}` : '',
-          primary ? css.primary : '',
-          secondary ? css.secondary : '',
-          tertiary ? css.tertiary : '',
-          children ? '' : css.iconShape,
-          icon && !children ? css.noPadding : '',
-          css[`size${stringCapitalize(size)}`],
-          css[`text${stringCapitalize(color)}`],
-          css[`bg${stringCapitalize(background)}`],
-          css[`shadow${stringCapitalize(shadow)}`],
-        ].join(' ')}
-      >
-        <div className={css.content}>
-          {icon && (
-            <div className={!children ? css[`icon${stringCapitalize(size)}`] : ''}>
-              <i className={`omi-${icon}`} />
-            </div>
-          )}
-          {children}
+  <ButtonWrapper route={route} className={[
+    className,
+    css.button,
+    border ? `${css.border} ${css[border]}` : '',
+    !primary && !secondary && !tertiary ? css[`bg${stringCapitalize(background)}`] : '',
+    primary ? css.bgBlueLight : '',
+    secondary ? css.bgBlue : '',
+    tertiary ? css.bgDarkGrey : '',
+    children ? '' : css.iconShape,
+    icon && !children ? css.noPadding : '',
+    css[`size${stringCapitalize(size)}`],
+    css[`text${stringCapitalize(color)}`],
+    css[`shadow${stringCapitalize(shadow)}`],
+  ].join(' ')}>
+    <div className={css.content}>
+      {icon && (
+        <div className={!children ? css[`icon${stringCapitalize(size)}`] : ''}>
+          <i className={`omi-${icon}`} />
         </div>
-      </button>
+      )}
+      {children}
     </div>
   </ButtonWrapper>
 );
