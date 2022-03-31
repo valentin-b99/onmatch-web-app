@@ -1,5 +1,9 @@
 @import '~/styles/_variables.module.scss';
 
+.card {
+  border-radius: 16px;
+}
+
 .mainCard {
   display: flex;
   flex-direction: row;
@@ -17,7 +21,13 @@
 
       .profile {
         display: inline-flex;
-        margin-bottom: 40px;
+        justify-content: center;
+        align-items: center;
+
+        .avatarBorder {
+          border: 1px solid $colorBlueLight;
+          border-radius: 50%;
+        }
 
         .name, .localisation {
           white-space: nowrap;
@@ -44,21 +54,42 @@
         }
       }
 
-      .title {
+      .title, .offer {
         font-weight: bolder;
         font-size: 24px;
-        line-height: 24px;
+        line-height: 28px;
 
         .link {
           font-size: 12px;
-          line-height: 12px;
+          line-height: auto;
           color: $colorBlueLight;
           margin-bottom: 46px;
         }
+
+        .description {
+          font-size: 13px;
+          line-height: 15px;
+          color: $colorGreyMiddle;
+          margin-bottom: 20px;
+        }
+
+        .textOverTitle {
+          font-weight: normal;
+          font-size: 18px;
+          line-height: auto;
+        }
+      }
+
+      .title, .textOverTitle {
+        margin-top: 40px;
+      }
+
+      .offer {
+        margin-top: 14px;
       }
 
       .skillText {
-        margin-top: 88px;
+        margin-top: 33px;
         margin-bottom: 6px;
         font-weight: bolder;
       }
@@ -66,6 +97,7 @@
       .skills {
         display: flex;
         flex-direction: row;
+
         margin-bottom: 60px;
 
         .skill {
@@ -76,6 +108,11 @@
         .empty {
           color: $colorGreyMiddle;
         }
+      }
+
+      .button {
+        display: flex;
+        justify-content: center;
       }
     }
   }
