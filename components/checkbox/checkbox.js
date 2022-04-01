@@ -1,9 +1,9 @@
+/* eslint-disable jsx-a11y/label-has-associated-control */
 import React from 'react';
-import PropTypes from 'prop-types';
 import css from './checkbox.module.scss';
 
-const Checkbox = ({ label, checked, name, disabled, onChange }) => (
-  <div className={`form-group form-check ${css.checkbox}`}>
+const Checkbox = ({ label, checked, name, disabled, onChange, className = '' }) => (
+  <div className={`form-group form-check ${css.checkbox} ${className}`}>
     <input
       type="checkbox"
       name={name}
@@ -14,17 +14,9 @@ const Checkbox = ({ label, checked, name, disabled, onChange }) => (
     />
     <label htmlFor={name}>
       <span className={css.customCheckbox} />
-      {label}
+      <span dangerouslySetInnerHTML={{ __html: label }} />
     </label>
   </div>
 );
-
-Checkbox.propTypes = {
-  label: PropTypes.string.isRequired,
-  checked: PropTypes.bool.isRequired,
-  name: PropTypes.string.isRequired,
-  disabled: PropTypes.bool.isRequired,
-  onChange: PropTypes.func.isRequired,
-};
 
 export default Checkbox;

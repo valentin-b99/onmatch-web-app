@@ -1,3 +1,7 @@
+import { ToastContainer } from 'react-toastify';
+
+import 'react-toastify/dist/ReactToastify.css';
+
 import Head from '../Head/Head';
 import Footer from './components/Footer/Footer';
 import Sidebar from './components/Sidebar/Sidebar';
@@ -24,6 +28,7 @@ const LayoutBase = ({
   noIndexAndFollow,
   additionalMetaTags = [],
   additionalLinkTags = [],
+  onlyNecessary,
 }) => (
   <>
     <Head
@@ -37,20 +42,34 @@ const LayoutBase = ({
       additionalLinkTags={additionalLinkTags}
     />
 
-    <div className="contentWrapper">
-      <Sidebar user={MOCKED_USER} backToPrevious={backToPrevious}>
-        {sidebarContent}
-      </Sidebar>
-      <Topbar>
-        {topbarContent}
-      </Topbar>
-      <div className="pageContainer">
-        <div className="pageContent">
-          {children}
+    <ToastContainer
+      position="top-right"
+      autoClose={5000}
+      hideProgressBar
+      newestOnTop={false}
+      closeOnClick
+      rtl={false}
+      pauseOnFocusLoss
+      draggable
+      pauseOnHover={false}
+    />
+
+    {!onlyNecessary ? (
+      <div className="contentWrapper">
+        <Sidebar user={MOCKED_USER} backToPrevious={backToPrevious}>
+          {sidebarContent}
+        </Sidebar>
+        <Topbar>
+          {topbarContent}
+        </Topbar>
+        <div className="pageContainer">
+          <div className="pageContent">
+            {children}
+          </div>
+          <Footer />
         </div>
-        <Footer />
       </div>
-    </div>
+    ) : children}
   </>
 );
 

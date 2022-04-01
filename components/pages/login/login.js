@@ -1,89 +1,101 @@
 /* eslint-disable no-console */
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+import Link from 'next/link';
+import { toast } from 'react-toastify';
 import { strapi } from 'redux/DataFetcher';
+
 import css from './login.module.scss';
+
+import Card from 'components/card/card';
+import Input from 'components/input/input';
+import Checkbox from 'components/checkbox/checkbox';
 
 const Login = () => {
   const router = useRouter();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
 
   const submitForm = async event => {
     event.preventDefault();
 
-    const { user } = await strapi.login({ identifier: email, password });
-    if (user) {
-      strapi.setUser(user);
-      router.push('/', '/');
-    } else {
-      console.error('ca marche pas');
+    try {
+      const { user } = await strapi.login({ identifier: email, password });
+      if (user) {
+        strapi.setUser(user);
+        router.push('/', '/');
+      } else {
+        toast.error('Oops ! Les identifiants ne correspondent pas...');
+      }
+    } catch (e) {
+      toast.error('Oops ! Une erreur est survenue...');
     }
   };
 
   return (
-    <div className={css.backgroundColor}>
-      <img className={css.logoPrimary} src="/imgs/logo/LogoOnMatchLoginPage.png" alt="" />
-      <button type="button" className={css.actionicon} onClick={() => console.log('TODO: rediriger vers Onmatch.fr')}>
-        <img src="/imgs/login/Action-icon.png" alt="" />
-      </button>
-      <div className={css.loginRegrouped}>
-        <div className={css.logo2}>
-          <img src="/imgs/logo/LogoLogin2.png" alt="" />
-        </div>
-        <form onSubmit={submitForm}>
-          <div className={css.cardLogin}>
-            <div className={css.cardContent}>
-              <div className={css.loginWithOther}>
-                SE CONNECTER AVEC
-                <img src="/imgs/login/Linkedin.png" alt="" className={css.imgFormat} />
-              </div>
-              <div className={css.loginWithEmail}>
-                <div className={css.oneLineDisplaying}>
-                  <div className={css.smallFormBorder} />
-                  &nbsp;OU AVEC MON EMAIL&nbsp;
-                  <div className={css.smallFormBorder} />
-                </div>
-                <input
-                  className={css.formContent}
+    <div className={css.container}>
+      <a href="https://onmatch.fr" className={`${css.btn} ${css.closeBtn}`}>
+        <i className="omi-times" />
+      </a>
+
+      <div className={css.modalContainerWrapper}>
+        <div className={css.modalContainer}>
+          <div className={css.header}>
+            <img src="/imgs/logo/small-transparent.png" alt="Logo Erisium" />
+          </div>
+          <Card padding="28-28" background="greyLight" className={css.modalWrapper}>
+            <h1 className={css.modalTitle}>
+              Se connecter
+            </h1>
+            <div className={css.modalContent}>
+              <form onSubmit={submitForm}>
+                <Input
+                  id="email"
                   type="email"
-                  placeholder="Email"
-                  onChange={v => setEmail(v.target.value)}
+                  label="Email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  className={css.input}
                 />
-                <div className={css.formBorder} />
-                <input
-                  className={css.formContent}
+                <Input
+                  id="password"
                   type="password"
-                  placeholder="Mot de passe"
-                  onChange={v => setPassword(v.target.value)}
+                  label="Mot de passe"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  className={css.input}
                 />
-                <div className={css.formBorder} />
                 <div className={css.oneLineDisplayingOther}>
-                  <input type="checkbox" />
-                  Rester connecter&nbsp;&nbsp;
-                  <button
-                    type="button"
-                    className={css.formContent2}
-                    onClick={() => console.log('TODO: Mot de passe oublié')}
-                  >
-                    Mot de passe oublié ?
-                  </button>
+                  <Checkbox
+                    name="rememberMe"
+                    label="Rester connecté"
+                    checked={rememberMe}
+                    onChange={() => setRememberMe(!rememberMe)}
+                  />
+                  <Link href="/forget-password">
+                    <a>
+                      Mot de passe oublié ?
+                    </a>
+                  </Link>
                 </div>
                 <div className={css.btnConnextion}>
-                  <input className={css.btnLogin} type="submit" value="Se connecter" />
+                  <input className={css.btnLogin} type="submit" value="Se connecter Todo use btn component" />
                 </div>
-              </div>
+              </form>
             </div>
-            <br />
-          </div>
-        </form>
-        <div className={css.cardRegister}>
-          Créer un compte OnMatch.
-          <div className={css.divRegister}>
-            <button type="submit" className={css.btnRegister}>
-              <img src="/imgs/login/btnRegister.png" alt="" />
-            </button>
-          </div>
+          </Card>
+          <Link href="/register">
+            <a className={css.modalFooterWrapper}>
+              <Card padding="15-20" background="greyLight" className={css.modalFooter}>
+                Créer un compte OnMatch.
+                <div className={css.arrow}>
+                  <i className="omi-arrow-right" />
+                </div>
+              </Card>
+            </a>
+          </Link>
         </div>
       </div>
     </div>

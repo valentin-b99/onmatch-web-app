@@ -22,16 +22,6 @@
     }
   }
 
-  &.bg {
-    &White {
-      background-color: $colorWhite;
-    }
-
-    &GreyLight {
-      background-color: $colorGreyLight;
-    }
-  }
-
   &.bgHover {
     &GreyExtraLight:hover {
       background-color: $colorGreyExtraLight;
@@ -53,6 +43,10 @@
   }
 
   &.padding- {
+    &0 {
+      padding: 0;
+    }
+
     &9-12 {
       padding: 9px 12px;
     }

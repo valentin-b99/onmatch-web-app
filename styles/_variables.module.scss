@@ -11,18 +11,21 @@ $colorGreyMiddle: #9d9d9d;
 $colorGreylightShade: #ccc;
 
 $colorDarkBlue: #001743;
+$colorDarkBlueHover: #00266d;
 $colorBlue: #004e92;
+$colorBlueMiddle: #5984aa;
 $colorBlueLight: #17c7ff;
 
 $colorBlack: #000;
 $colorBlack-025: rgba(0, 0, 0, 0.25);
 $colorBlack-05: rgba(0, 0, 0, 0.5);
 $colorBlack-07: rgba(0, 0, 0, 0.7);
-$colorBlack-25: rgba(0, 0, 0, 0.25);
 
 $colorRed: #f42e4a;
 $colorOrange: #ffa500;
 $colorGreen: #4ad082;
+
+$colorTransparent: transparent;
 
 // Specificité pour la ScrollBar
 $scrollbarHover: #004683;
@@ -47,7 +50,9 @@ $topBarHeight: 80px;
   colorGrey-08: $colorGrey-08;
   colorGreyMiddle: $colorGreyMiddle;
   colorDarkBlue: $colorDarkBlue;
+  colorDarkBlueHover: $colorDarkBlueHover;
   colorBlue: $colorBlue;
+  colorBlueMiddle: $colorBlueMiddle;
   colorBlueLight: $colorBlueLight;
   colorBlack: $colorBlack;
   colorBlack-05: $colorBlack-05;
@@ -55,6 +60,7 @@ $topBarHeight: 80px;
   colorRed: $colorRed;
   colorOrange: $colorOrange;
   colorGreen: $colorGreen;
+  colorTransparent: $colorTransparent;
   scrollbarHover: $scrollbarHover;
   gradientColorBlue: $gradientColorDarkBlueToBlue;
 }
