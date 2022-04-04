@@ -19,9 +19,6 @@ install:
       - .npm/
   script:
     - npm install
-  only:
-    changes:
-      - package.json
 
 build:
   stage: build
