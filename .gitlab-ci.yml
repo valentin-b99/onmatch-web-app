@@ -1,3 +1,5 @@
+image: node:16.14.1-alpine
+
 stages:
   - install
   - build
@@ -8,31 +10,44 @@ variables:
   npm_config_cache: '$CI_PROJECT_DIR/.npm'
   CYPRESS_CACHE_FOLDER: '$CI_PROJECT_DIR/cache/Cypress'
 
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - node_modules/
-    - .next/
-    - .npm/
-    - cache/Cypress
-
 install:
-  image: node:14.16.1-alpine
   stage: install
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
   script:
     - npm install
+  only:
+    changes:
+      - package.json
 
 build:
-  image: node:14.16.1-alpine
   stage: build
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+      - .next/
+      - cache/Cypress
+    policy: pull-push
   script:
     - npm run build
   dependencies:
     - install
 
 lint:code:
-  image: node:14.16.1-alpine
   stage: lints
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+      - .next/
+      - cache/Cypress
+    policy: pull
   script:
     - npm install
     - npm run lint
@@ -40,8 +55,15 @@ lint:code:
     - install
 
 lint:style:
-  image: node:14.16.1-alpine
   stage: lints
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+      - .next/
+      - cache/Cypress
+    policy: pull
   script:
     - npm install
     - npm run lint:style
@@ -51,6 +73,14 @@ lint:style:
 test:components:
   image: cypress/browsers:node14.17.0-chrome88-ff89
   stage: tests
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+      - .next/
+      - cache/Cypress
+    policy: pull-push
   script:
     - npm ci
     - npm run test:components
@@ -66,6 +96,14 @@ test:components:
 test:integrations:
   image: cypress/browsers:node14.17.0-chrome88-ff89
   stage: tests
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+      - .next/
+      - cache/Cypress
+    policy: pull-push
   script:
     - npm ci
     - npm run test:integrations
