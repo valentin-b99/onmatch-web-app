@@ -5,7 +5,7 @@ const MainCardDoc = () => (
     <div style={{ margin: '50px 0' }}>
       <MainCard
         username="andrew-jacobi"
-        name="Andrew Jacobi"
+        name="Andrianina Rakoto-Andriambalo"
         localisation="Marseille"
         avatar="https://i.imgur.com/fttbGKi.png"
         profession="Développeur Web"
@@ -41,6 +41,7 @@ const MainCardDoc = () => (
         ]}
         skillsText="Compétence requises"
         skills={[
+          ["https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png", "React"],
           ["https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png", "PHP"],
           ["https://valentin-bonnet.net/assets/images/skills/development/node-js.png", "Node"],
           ["https://i.imgur.com/6hLcxfc.png", "Anglais", "(courant)"]

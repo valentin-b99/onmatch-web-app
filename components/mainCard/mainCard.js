@@ -49,27 +49,27 @@ const MainCard = ({
 }) => (
   <Card padding="28-28" shadow="lighter" className={css.card}>
     <div className={css.mainCard}>
-      <div className={css.contentWrapper}>
-        <div className={css.content}>
-          <div className={css.profile}>
-            <div className={`${avatarBorder ? `${css.avatarBorder}` : ''}`}>
-              <Avatar src={avatar} name={name} size="medium" />
+      <div className={css.content}>
+        <div className={css.profile}>
+          <div className={`${avatarBorder ? `${css.avatarBorder}` : ''}`}>
+            <Avatar src={avatar} name={name} size="medium" />
+          </div>
+          <div className={css.text}>
+            <div className={css.name}>
+              {name}
             </div>
-            <div className={css.text}>
-              <div className={css.name}>
-                {name}
-              </div>
-              <div className={css.localisation}>
-                {localisation}
-                <br />
-                <i className="omi-map-point" />
-                &nbsp;
-                ~35 km
-              </div>
+            <div className={css.localisation}>
+              {localisation}
+              <br />
+              <i className="omi-map-point" />
+              &nbsp;
+              ~35 km
             </div>
           </div>
+        </div>
+        <div className={css.center}> 
           {offerTitle
-              && <div className={css.offer}>
+              && <div className={css.title}>
                 {offerTitle}
                 <div className={css.description}>
                   {offerDesc}
@@ -77,17 +77,19 @@ const MainCard = ({
               </div>
           }
           {offers
-              && offers.map(([info, label]) =>
-                <table key={info}>
-                  <tr>
-                    <th>
-                      {info}
-                      :&nbsp;
-                    </th>
-                    <th><Label label={label} small /></th>
-                  </tr>
-                </table>
-              )
+              && <div className={css.offers}>
+                {offers.map(([info, label]) =>
+                  <table key={info}>
+                    <tr>
+                      <th>
+                        {info}
+                        :&nbsp;
+                      </th>
+                      <th><Label label={label} small /></th>
+                    </tr>
+                  </table>
+                )}
+              </div>
           }
           {profession
               && <div className={css.title}>
@@ -112,11 +114,14 @@ const MainCard = ({
                 </div>
               </div>
           }
+        </div>
+        <div className={css.bottom}>
           <div className={css.skillText}>
             {skillsText}
           </div>
           <div className={css.skills}>
             {skills.slice(0, 6).map(([skill, title, subtitle]) => (
+              // eslint-disable-next-line max-len
               <SkillCard key={skill} img={skill} size="large" className={css.skill} title={title} subtitle={subtitle} />
             ))}
             {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
