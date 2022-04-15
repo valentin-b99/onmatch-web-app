@@ -1,0 +1,98 @@
+/* eslint-disable no-console */
+import css from './message.module.scss';
+import Card from 'components/card/card';
+import QuestionCard from 'components/questionCard/questionCard';
+import Avatar from 'components/avatar/avatar';
+import Label from 'components/label/label';
+import SkillCard from 'components/skillCard/skillCard';
+import { stringLowerCase } from 'utils/formatTools';
+
+const Home = ({
+  name,
+  localisation,
+  avatar,
+  avatarBorder = true,
+  skillsText,
+  skills = [],
+  offerTitle,
+  offerDesc,
+  offers = [],
+  status = 'New',
+}) => (
+  <div className={css.card}>
+    <div className={css.content}>
+      <Card background="greyExtraLight" padding="28-28">
+        <div className={css.status}>
+          <div className={css[`${stringLowerCase(status)}`]}>
+            {status === 'New' && 'Candidature en attente'}
+            {status === 'Current' && 'Pré-entretien visionné'}
+            {status === 'Expired' && 'Candidature refusée'}
+          </div>
+        </div>
+        <div className={css.profile}>
+          <div className={`${avatarBorder ? `${css.avatarBorder}` : ''}`}>
+            <Avatar src={avatar} name={name} size="medium" />
+          </div>
+          <div className={css.text}>
+            <div className={css.name}>
+              {name}
+            </div>
+            <div className={css.localisation}>
+              {localisation}
+              <br />
+              <i className="omi-map-point" />
+              &nbsp;
+              ~35 km
+            </div>
+          </div>
+        </div>
+        <div className={css.center}> 
+          {offerTitle
+              && <div className={css.title}>
+                {offerTitle}
+                <div className={css.description}>
+                  {offerDesc}
+                </div>
+              </div>
+          }
+          {offers
+              && <div className={css.offers}>
+                {offers.map(([info, label]) =>
+                  <table key={info}>
+                    <tr>
+                      <th>
+                        {info}
+                        :&nbsp;
+                      </th>
+                      <th><Label label={label} small /></th>
+                    </tr>
+                  </table>
+                )}
+              </div>
+          }
+        </div>
+        <div className={css.bottom}>
+          <div className={css.skillText}>
+            {skillsText}
+          </div>
+          <div className={css.skills}>
+            {skills.slice(0, 6).map(([skill, title, subtitle]) => (
+              // eslint-disable-next-line max-len
+              <SkillCard key={skill} img={skill} size="large" className={css.skill} title={title} subtitle={subtitle} />
+            ))}
+            {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
+            {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
+          </div>
+        </div>
+        <div className={css.questionCard}>
+          <div className={css.questionCardText}>Pré-entretien:</div>
+          <QuestionCard id="1">
+            Présentez vous brièvement.
+          </QuestionCard>
+        </div>
+      </Card>
+    </div>
+  </div>
+);
+
+export default Home;
