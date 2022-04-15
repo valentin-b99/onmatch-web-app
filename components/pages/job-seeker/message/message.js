@@ -7,6 +7,21 @@ import Label from 'components/label/label';
 import SkillCard from 'components/skillCard/skillCard';
 import { stringLowerCase } from 'utils/formatTools';
 
+/**
+ * Candidature page's component.
+ *
+ * @param {string} name - Define the name of the company of the job application.
+ * @param {string} localisation - Define the localisation of the job application.
+ * @param {string} avatar - Define the link of the image of the company avatar.
+ * @param {string} avatarBorder - Define the blue border on avatar.
+ * @param {string} status - Define the status of the job application
+ * @param {string} offerTitle - Define the offer title the user postulate for.
+ * @param {string} offerDesc - Define the description of the offer for which the user is applying for.
+ * @param {string} skillsText - Define the text above the skills.
+ * @param {Array} skills - Define the skills image of the user.
+ * @param {Array} offers - Define the informations of the job offer.
+ * 
+*/
 const Home = ({
   name,
   localisation,
