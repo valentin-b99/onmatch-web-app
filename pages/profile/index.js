@@ -1,13 +1,14 @@
+import ProfilePage from 'components/pages/profile/profilePage';
 import LayoutBase from 'components/layouts/Base/Base';
+import SidebarProfile from 'components/pages/profile/sideBarprofile';
 
-const Profile = ({ previousPath }) => (
+const Profile = () => (
   <LayoutBase
-    sidebarContent="Profile page sidebar content"
+    sidebarContent={<SidebarProfile />}
     topbarContent={<h3>Profile</h3>}
-    backToPrevious={previousPath}
     title="Profile"
   >
-    Profile page
+    <ProfilePage />
   </LayoutBase>
 );
 
