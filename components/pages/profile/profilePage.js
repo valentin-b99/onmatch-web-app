@@ -1,8 +1,6 @@
 const ProfilePage = () => (
 
-  <div>  
-    Composant middle  
-  </div>
+  <div />
    
 );
        
