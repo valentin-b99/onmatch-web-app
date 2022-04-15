@@ -17,17 +17,17 @@ const SidebarProfile = () => (
       shadow="lighter"
       padding="15-20"
     >
-      <div className={css.TextColor}> Numéro </div>
-      <div className={css.TextColor}> Mail </div>
-      <div className={css.TextColor}> Mot de passe </div>
-      <div className={css.TextColor}> Modifier le mot de passe </div>
+      <div className={css.textColor}> Numéro </div>
+      <div className={css.textColor}> Mail </div>
+      <div className={css.textColor}> Mot de passe </div>
+      <div className={css.textColor}> Modifier le mot de passe </div>
     </Card>
 
     <Card
       shadow="lighter"
       padding="15-20"
     >
-      <div className={css.TextAlignement}> Location </div>
+      <div className={css.textAlignement}> Location </div>
     </Card>
   </div>
 );
