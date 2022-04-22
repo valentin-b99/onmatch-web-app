@@ -1,10 +1,11 @@
-/* eslint-disable no-console */
 import css from './message.module.scss';
-import Card from 'components/card/card';
+
 import QuestionCard from 'components/questionCard/questionCard';
+import SkillCard from 'components/skillCard/skillCard';
 import Avatar from 'components/avatar/avatar';
 import Label from 'components/label/label';
-import SkillCard from 'components/skillCard/skillCard';
+import Card from 'components/card/card';
+
 import { stringLowerCase } from 'utils/formatTools';
 
 /**
@@ -13,18 +14,20 @@ import { stringLowerCase } from 'utils/formatTools';
  * @param {string} name - Define the name of the company of the job application.
  * @param {string} localisation - Define the localisation of the job application.
  * @param {string} avatar - Define the link of the image of the company avatar.
- * @param {string} avatarBorder - Define the blue border on avatar.
  * @param {string} status - Define the status of the job application
  * @param {string} offerTitle - Define the offer title the user postulate for.
  * @param {string} offerDesc - Define the description of the offer for which the user is applying for.
  * @param {string} skillsText - Define the text above the skills.
- * @param {Array} skills - Define the skills image of the user.
- * @param {Array} offers - Define the informations of the job offer.
+ * @param {string[][]} skills - Define skills information ([img],[title],[subtitle]).
+ * @param {string[]} offers - Define the informations of the job offer.
+ * @param {boolean} avatarBorder - Define the blue border on avatar (no-border/border).
+ * @param {integer} distance - Define the distance from the user/company (in km)
  * 
 */
 const Home = ({
   name,
   localisation,
+  distance,
   avatar,
   avatarBorder = true,
   skillsText,
@@ -38,14 +41,14 @@ const Home = ({
     <div className={css.content}>
       <Card background="greyExtraLight" padding="28-28">
         <div className={css.status}>
-          <div className={css[`${stringLowerCase(status)}`]}>
+          <div className={css[stringLowerCase(status)]}>
             {status === 'New' && 'Candidature en attente'}
             {status === 'Current' && 'Pré-entretien visionné'}
             {status === 'Expired' && 'Candidature refusée'}
           </div>
         </div>
         <div className={css.profile}>
-          <div className={`${avatarBorder ? `${css.avatarBorder}` : ''}`}>
+          <div className={`${avatarBorder ? css.avatarBorder : ''}`}>
             <Avatar src={avatar} name={name} size="medium" />
           </div>
           <div className={css.text}>
@@ -57,34 +60,37 @@ const Home = ({
               <br />
               <i className="omi-map-point" />
               &nbsp;
-              ~35 km
+              ~
+              {distance}
+              {' '}
+              km
             </div>
           </div>
         </div>
         <div className={css.center}> 
-          {offerTitle
-              && <div className={css.title}>
-                {offerTitle}
-                <div className={css.description}>
-                  {offerDesc}
-                </div>
+          {offerTitle && (
+            <div className={css.title}>
+              {offerTitle}
+              <div className={css.description}>
+                {offerDesc}
               </div>
-          }
-          {offers
-              && <div className={css.offers}>
-                {offers.map(([info, label]) =>
-                  <table key={info}>
-                    <tr>
-                      <th>
-                        {info}
-                        :&nbsp;
-                      </th>
-                      <th><Label label={label} small /></th>
-                    </tr>
-                  </table>
-                )}
-              </div>
-          }
+            </div>
+          )}
+          {offers && (
+            <div className={css.offers}>
+              {offers.map(([info, label]) =>
+                <table key={info}>
+                  <tr>
+                    <th>
+                      {info}
+                      :&nbsp;
+                    </th>
+                    <th><Label label={label} small /></th>
+                  </tr>
+                </table>
+              )}
+            </div>
+          )}
         </div>
         <div className={css.bottom}>
           <div className={css.skillText}>
@@ -92,10 +98,9 @@ const Home = ({
           </div>
           <div className={css.skills}>
             {skills.slice(0, 6).map(([skill, title, subtitle]) => (
-              // eslint-disable-next-line max-len
               <SkillCard key={skill} img={skill} size="large" className={css.skill} title={title} subtitle={subtitle} />
             ))}
-            {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
+            {skills.length  && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
           </div>
         </div>
