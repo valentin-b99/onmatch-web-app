@@ -97,10 +97,10 @@ const Home = ({
             {skillsText}
           </div>
           <div className={css.skills}>
-            {skills.slice(0, 6).map(([skill, title, subtitle]) => (
+            {skills.slice(0, 4).map(([skill, title, subtitle]) => (
               <SkillCard key={skill} img={skill} size="large" className={css.skill} title={title} subtitle={subtitle} />
             ))}
-            {skills.length  && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
+            {skills.length > 4 && <SkillCard content={`+${skills.length - 4}`} size="small" className={css.skill} />}
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
           </div>
         </div>
