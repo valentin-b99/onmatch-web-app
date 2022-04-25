@@ -1,8 +1,8 @@
 import Base from 'components/layouts/Base/Base';
-import MessagePage from 'components/pages/job-seeker/message/message';
+import MessagePage from 'components/pages/job-seeker/messages/messages';
 import OfferCard from 'components/offerCard/offerCard';
 
-const Message = () => (
+const Messages = () => (
   <Base
     sidebarContent={
       <>
@@ -137,4 +137,4 @@ const Message = () => (
   </Base>
 );
 
-export default Message;
+export default Messages;

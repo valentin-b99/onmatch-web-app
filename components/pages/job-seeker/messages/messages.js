@@ -1,4 +1,4 @@
-import css from './message.module.scss';
+import css from './messages.module.scss';
 
 import QuestionCard from 'components/questionCard/questionCard';
 import SkillCard from 'components/skillCard/skillCard';
@@ -21,10 +21,10 @@ import { stringLowerCase } from 'utils/formatTools';
  * @param {string[][]} skills - Define skills information ([img],[title],[subtitle]).
  * @param {string[]} offers - Define the informations of the job offer.
  * @param {boolean} avatarBorder - Define the blue border on avatar (no-border/border).
- * @param {integer} distance - Define the distance from the user/company (in km)
+ * @param {int} distance - Define the distance from the user/company (in km)
  * 
 */
-const Home = ({
+const Messages = ({
   name,
   localisation,
   distance,
@@ -62,7 +62,7 @@ const Home = ({
               &nbsp;
               ~
               {distance}
-              {' '}
+              &nbsp;
               km
             </div>
           </div>
@@ -100,7 +100,7 @@ const Home = ({
             {skills.slice(0, 4).map(([skill, title, subtitle]) => (
               <SkillCard key={skill} img={skill} size="large" className={css.skill} title={title} subtitle={subtitle} />
             ))}
-            {skills.length > 4 && <SkillCard content={`+${skills.length - 4}`} size="small" className={css.skill} />}
+            {skills.length > 4 && <SkillCard content={`+${skills.length - 4}`} size="large" className={css.skill} />}
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
           </div>
         </div>
@@ -115,4 +115,4 @@ const Home = ({
   </div>
 );
 
-export default Home;
+export default Messages;
