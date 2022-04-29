@@ -16,6 +16,8 @@
     align-items: center;
     cursor: pointer;
     justify-content: space-between;
+    text-overflow: ellipsis;
+    overflow: hidden
   }
 
   .dropdownContentWrapper {
