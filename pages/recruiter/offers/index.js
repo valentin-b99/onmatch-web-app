@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import OffersPage from 'components/pages/recruiter/offers/offers';
 import Base from 'components/layouts/Base/Base';
 import OfferCard from 'components/offerCard/offerCard';
