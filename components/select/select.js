@@ -22,7 +22,7 @@ const Select = ({ selected, setSelected, items }) => {
       </div>
       <Transition in={isActive} timeout={{ appear: 0, enter: 0, exit: 250 }}>
         {state => (
-          <div className={`${css.dropdownContentWrapper} ${css[state]} ${isActive ? css.space : ''}`}>
+          <div className={`${css.dropdownContentWrapper} ${css[state]} ${isActive ? css.spacing : ''}`}>
             <div className={css.dropdownContent}>
               {items.map(item => (
                 <div
