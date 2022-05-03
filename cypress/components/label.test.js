@@ -8,10 +8,15 @@ const DEFAULT_PROPS = {
 describe('Test the default props of Avatar component', () => {
   it('Should have a label', () => {
     mount(<Label {...DEFAULT_PROPS} />);
-    cy.get('div[class*="_label_"]').find('label').should('eq', DEFAULT_PROPS.label);
+    cy.get('div[class*="_label_"]').should('have.text', DEFAULT_PROPS.label);
   });
 
   it('Should have rounded side border', () => {
+    mount(<Label {...DEFAULT_PROPS} />);
+    cy.get('div[class*="_label_"]').should('have.css', 'border-radius', '100px');
+  });
+
+  it('Should have a blue border', () => {
     mount(<Label {...DEFAULT_PROPS} />);
     cy.get('div[class*="_label_"]').should('have.css', 'border-radius', '100px');
   });
