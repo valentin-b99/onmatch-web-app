@@ -8,8 +8,7 @@ const DEFAULT_PROPS = {
 };
 
 const unbSpace = '\xa0';
-
-const child = 'some text';
+const child = 'Présentez vous brièvement.';
 
 describe('Test the default props of QuestionCard component', () => {
   it('Should have text as children', () => {
@@ -27,6 +26,13 @@ describe('Test the default props of QuestionCard component', () => {
     );
     cy.get('div[class*="_title_"]').should('have.text', `Question${unbSpace}${DEFAULT_PROPS.id}:`);
   });
+
+  it('Should have a "play" omi-icon', () => {
+    mount(
+      <QuestionCard {...DEFAULT_PROPS}/>
+    );
+    cy.get('i[class*="omi-play"]').should('exist');
+  });   
 });
 
 describe('Test the default shape of QuestionCard component', () => {
