@@ -95,5 +95,3 @@ describe('Test the "link" property of MessageCard component', () => {
     cy.get('a').should('have.attr', 'href', DEFAULT_PROPS.link);
   });
 });
-
-// TODO : check property "link" => LinkWrapper => Link
