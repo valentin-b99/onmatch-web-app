@@ -10,6 +10,7 @@ const DEFAULT_PROPS = {
   message:'Bonjour, merci beaucoup je suis très intéréssé par...',
   time:'Il y a 1 heure',
   status:'connected',
+  link: '/doc/components/Card',
 };
 
 describe('Test the default props of MessageCard component', () => {
@@ -85,6 +86,13 @@ describe('Test the "status" property of MessageCard component', () => {
       .should('have.css', 'bottom', '0px')
       .should('have.css', 'right', '0px')
       .should('have.css', 'border-radius', '50%');
+  });
+});
+
+describe('Test the "link" property of MessageCard component', () => {
+  it('Should have a link that can be access by clicking on the component', () => {
+    mount(<MessageCard {...DEFAULT_PROPS}/>);
+    cy.get('a').should('have.attr', 'href', DEFAULT_PROPS.link);
   });
 });
 
