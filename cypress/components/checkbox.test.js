@@ -84,7 +84,7 @@ describe('Test the checked prop of CheckBox component when on true', () => {
 
   it('Should have transparent background', () => {
     mount(<Checkbox {...CHECKED_PROPS}/>);
-    cy.get('label').should('have.css', 'background-color', Style.colorVoid);
+    cy.get('label').should('have.css', 'background-color', 'rgba(0, 0, 0, 0)');
   });
 
   it('Should have a weight of 600', () => {
@@ -106,7 +106,7 @@ describe('Test the "disabled" props of Checkbox component', () => {
 
   it('Should have transparent background', () => {
     mount(<Checkbox {...DISABLED_PROPS}/>);
-    cy.get('label').should('have.css', 'background-color', Style.colorVoid);
+    cy.get('label').should('have.css', 'background-color', 'rgba(0, 0, 0, 0)');
   });
   
   it('Should have a weight of 500', () => {
@@ -122,7 +122,7 @@ describe('Test the onChange prop (click event) of Checkbox component', () => {
       cy.get('label').click({ multiple: true })
         .should('have.css', 'color', hexToRgb(Style.colorBlueLight))
         .should('have.css', 'font-weight', '600');
-      cy.get('span').should('have.css', 'background-color', Style.colorVoid);
+      cy.get('span').should('have.css', 'background-color', 'rgba(0, 0, 0, 0)');
     });
   });
 
