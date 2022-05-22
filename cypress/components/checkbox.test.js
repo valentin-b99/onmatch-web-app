@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { mount } from '@cypress/react';
 import { hexToRgb } from 'utils/formatTools';
 
@@ -117,7 +116,7 @@ describe('Test the "disabled" props of Checkbox component', () => {
 
 describe('Test the onChange prop (click event) of Checkbox component', () => {
   describe('Test clic on unchecked Checkbox component', () => {
-    it('Should turn component into checked one when clic on label', () => {
+    it('Should turn into checked one when clicked on', () => {
       mount(<Checkbox {...DEFAULT_PROPS}/>);
       cy.get('label').click({ multiple: true })
         .should('have.css', 'color', hexToRgb(Style.colorBlueLight))
@@ -127,7 +126,7 @@ describe('Test the onChange prop (click event) of Checkbox component', () => {
   });
 
   describe('Test clic on checked Checkbox component', () => {
-    it('Should turn component into unchecked one when clic on label', () => {
+    it('Should turn into unchecked one when clicked on', () => {
       mount(<Checkbox {...CHECKED_PROPS}/>);
       cy.get('label').click({ multiple: true })
         .should('have.css', 'color', `${Style['colorGrey-08']}`)
