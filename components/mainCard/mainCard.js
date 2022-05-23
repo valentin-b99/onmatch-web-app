@@ -1,9 +1,13 @@
+import Link from 'next/link';
+
 import Label from 'components/label/label';
 import Button from 'components/button/button';
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';
+
 import css from './mainCard.module.scss';
+
 
 /**
  * MainCard component.
@@ -51,7 +55,7 @@ const MainCard = ({
     <div className={css.mainCard}>
       <div className={css.content}>
         <div className={css.profile}>
-          <div className={`${avatarBorder ? `${css.avatarBorder}` : ''}`}>
+          <div className={`${avatarBorder ? css.avatarBorder : ''}`}>
             <Avatar src={avatar} name={name} size="medium" />
           </div>
           <div className={css.text}>
@@ -68,61 +72,67 @@ const MainCard = ({
           </div>
         </div>
         <div className={css.center}> 
-          {offerTitle
-              && <div className={css.title}>
-                {offerTitle}
-                <div className={css.description}>
-                  {offerDesc}
-                </div>
+          {offerTitle && (
+            <div className={css.title}>
+              {offerTitle}
+              <div className={css.description}>
+                {offerDesc}
               </div>
-          }
-          {offers
-              && <div className={css.offers}>
-                {offers.map(([info, label]) =>
-                  <table key={info}>
-                    <tr>
-                      <th>
-                        {info}
-                        :&nbsp;
-                      </th>
-                      <th><Label label={label} small /></th>
-                    </tr>
-                  </table>
-                )}
+            </div>
+          )}
+          {offers && ( 
+            <div className={css.offers}>
+              {offers.map(offer =>
+                <table key={offer.id}>
+                  <tr>
+                    <th>
+                      {offer.text}
+                      :&nbsp;
+                    </th>
+                    <th><Label label={offer.label} small /></th>
+                  </tr>
+                </table>
+              )}
+            </div>
+          )}
+          {profession && (
+            <div className={css.title}>
+              {profession}
+              <div className={css.link}>
+                <Link href={resume}>
+                  Voir son CV
+                </Link>
               </div>
-          }
-          {profession
-              && <div className={css.title}>
-                {profession}
-                <div className={css.link}>
-                  <a href={resume}>
-                    Voir son CV
-                  </a>
-                </div>
+            </div>
+          )}
+          {job && ( 
+            <div className={css.title}>
+              <div className={css.textOverTitle}>
+                A postulé:
               </div>
-          }
-          {job
-              && <div className={css.title}>
-                <div className={css.textOverTitle}>
-                  A postulé:
-                </div>
-                {job}
-                <div className={css.link}>
-                  <a href={jobLink}>
-                    Consulter l&apos;offre
-                  </a>
-                </div>
+              {job}
+              <div className={css.link}>
+                <Link href={jobLink}>
+                  Consulter l&apos;offre
+                </Link>
               </div>
-          }
+            </div>
+          )}
         </div>
         <div className={css.bottom}>
           <div className={css.skillText}>
             {skillsText}
           </div>
           <div className={css.skills}>
-            {skills.slice(0, 6).map(([skill, title, subtitle]) => (
-              // eslint-disable-next-line max-len
-              <SkillCard key={skill} img={skill} size="large" className={css.skill} title={title} subtitle={subtitle} />
+            {skills.slice(0, 6).map(skill => (
+              <SkillCard 
+                key={skill.id} 
+                img={skill.icon} 
+                size="large" 
+                className={css.skill} 
+                title={skill.title} 
+                subtitle={skill.subtitle} 
+              />
             ))}
             {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
