@@ -26,14 +26,31 @@ const CONTENT_PROPS = {
 };
 
 describe('Test the default props of SkillCard component', () => {
-  it('Should have a image with a blue border', () => {
+  it('Should have an image', () => {
     mount(<SkillCard {...DEFAULT_PROPS} />);
     cy.get('div[class*="_icon_"]')
-      .should('have.css', 'backgroundImage', `url("${DEFAULT_PROPS.img}")`)
-      .should('have.css', 'border', `1px solid ${hexToRgb(Style.colorBlueLight)}`)
-      .should('have.css', 'border-radius', '50%');
-    // cy.get('div[class*="_icon_"]').invoke('outerWidth').should('be.greaterThan', 27).should('be.lessThan', 31);
-    // cy.get('div[class*="_icon_"]').invoke('outerHeight').should('be.greaterThan', 27).should('be.lessThan', 31);
+      .should('have.css', 'backgroundImage', `url("${DEFAULT_PROPS.img}")`);
+  });
+  it('Should have a blue border', () => {
+    mount(<SkillCard {...DEFAULT_PROPS} />);
+    cy.get('div[class*="_icon_"]')
+      .should('have.css', 'border', `1px solid ${hexToRgb(Style.colorBlueLight)}`);
+  });
+  it('Should be round of have 52px of width', () => {
+    mount(<SkillCard {...DEFAULT_PROPS} />);
+    cy.get('div[class*="_icon_"]')
+      .should('have.css', 'border-radius', '50%')
+      .should('have.css', 'width', '52px');
+  });
+  it('Should have a width of 66px', () => {
+    mount(<SkillCard {...DEFAULT_PROPS} />);
+    cy.get('div[class*="_skillCard_"]').invoke('outerWidth').should('eq', 66);
+  });
+
+  it('Shouldnt\'t have title nor subtitle', () => {
+    mount(<SkillCard {...DEFAULT_PROPS} />);
+    cy.get('div[class*="_texts_"]').should('have.value', '');
+    cy.get('div[class*="_texts_"]').should('have.value', '');
   });
 });
 
