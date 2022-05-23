@@ -5,26 +5,22 @@ import MessageCard from 'components/messageCard/messageCard';
 import Style from 'styles/_variables.module.scss';
 
 const DEFAULT_PROPS = {
-  avatar:'https://i.imgur.com/fttbGKi.png',
-  name:'Emilie Rose',
-  message:'Bonjour, merci beaucoup je suis très intéréssé par...',
-  time:'Il y a 1 heure',
-  status:'connected',
+  avatar: 'https://i.imgur.com/fttbGKi.png',
+  name: 'Emilie Rose',
+  message: 'Bonjour, merci beaucoup je suis très intéréssé par...',
+  time: 'Il y a 1 heure',
+  status: 'connected',
   link: '/doc/components/Card',
 };
 
 describe('Test the default props of MessageCard component', () => {
   it('Should have an image', () => {
-    mount(
-      <MessageCard {...DEFAULT_PROPS}/>
-    );
+    mount(<MessageCard {...DEFAULT_PROPS}/>);
     cy.get('img').should('have.attr', 'src', DEFAULT_PROPS.avatar);
   });
 
-  it('Should have an a name, a message and a time stamp', () => {
-    mount(
-      <MessageCard {...DEFAULT_PROPS}/>
-    );
+  it('Should have an a name, a message and a timestamp', () => {
+    mount(<MessageCard {...DEFAULT_PROPS}/>);
     cy.get('div[class*="_messageName_"]').should('have.text', DEFAULT_PROPS.name);
     cy.get('div[class*="_messageContent_"]').should('have.text', DEFAULT_PROPS.message);
     cy.get('div[class*="_time_"]').should('have.text', DEFAULT_PROPS.time);
