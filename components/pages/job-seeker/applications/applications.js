@@ -1,4 +1,4 @@
-import css from './messages.module.scss';
+import css from './applications.module.scss';
 
 import QuestionCard from 'components/questionCard/questionCard';
 import SkillCard from 'components/skillCard/skillCard';
@@ -24,7 +24,7 @@ import { stringLowerCase } from 'utils/formatTools';
  * @param {int} distance - Define the distance from the user/company (in km)
  * 
 */
-const Messages = ({
+const Applications = ({
   name,
   localisation,
   distance,
@@ -115,4 +115,4 @@ const Messages = ({
   </div>
 );
 
-export default Messages;
+export default Applications;

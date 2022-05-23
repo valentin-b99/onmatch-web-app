@@ -1,0 +1,138 @@
+import Base from 'components/layouts/Base/Base';
+import ApplicationsPage from 'components/pages/job-seeker/applications/applications';
+import OfferCard from 'components/offerCard/offerCard';
+
+const Messages = () => (
+  <Base
+    sidebarContent={
+      <>
+        <OfferCard
+          logo="https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg"
+          status="new"
+          time="il y a 48 minutes"
+          title="Développeur web fullstack"
+          route="/doc/components/Avatar/"
+          backgroundHover="greyExtraLight"
+        />
+        <div style={{ marginTop: 20 }} />
+        <OfferCard
+          logo="https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg"
+          status="current"
+          time="il y a 1 heure"
+          title="Développeur web fullstack"
+          route="/doc/components/Avatar/"
+          backgroundHover="greyExtraLight"
+        />
+        <div style={{ marginTop: 20 }} />
+        <OfferCard
+          logo="https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg"
+          status="expired"
+          time="il y a 22 jours"
+          title="Développeur web fullstack"
+          route="/doc/components/Avatar/"
+          backgroundHover="greyExtraLight"
+        />
+      </>
+    }
+    topbarContent={<h3>Applications</h3>}
+    title="Applications"
+  >
+    <ApplicationsPage 
+      username="avisto"
+      name="AVISTO"
+      localisation="Aix-en-Provence"
+      distance="6"
+      avatar="http://www.avisto.com/wp-content/uploads/2019/04/avisto-logo-color.svg"
+      avatarBorder
+      offerTitle="Développeur web full Stack"
+      offerDesc="Dans un contexte favorisant la montée en compétences, 
+                vous serez en lien avec des expets techniques, 
+                agin de paticiper aux différents cycles de développement de l’application, 
+                en suivant les principes de l’agilité."
+      offerLink="https://www.e-epitech.com/Offre/Details/92008"
+      offers={[
+        ['Type de Contrat', 'CDD'],
+        ['Prise de poste', 'Immédiate'],
+        ['Formation', 'BAC+4'],
+        ['Expérience', 'Développement Web: 1 an'],
+        ['Salaire (en euros)', '25K/30K annuel'],
+      ]}
+      skillsText="Compétence requises"
+      skills={[
+        ['https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 'React'],
+        ['https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 'PHP'],
+        ['https://valentin-bonnet.net/assets/images/skills/development/node-js.png', 'Node'],
+        ['https://i.imgur.com/6hLcxfc.png', 'Anglais', '(courant)'],
+      ]}
+      status="New"
+    />
+    <div style={{ margin: '50px 0' }}/>
+    <ApplicationsPage 
+      username="organilog"
+      name="ORGANILOG"
+      localisation="Saint Nazaire"
+      distance="35"
+      avatar="https://fr.organilog.com/wp-content/uploads/2014/04/Organilog-logo-white-1500px.png"
+      avatarBorder
+      offerTitle="Agent télécommunication"
+      offerDesc="La solution de gestion d'interventions Organilog est une application professionnelle 
+                disponible sur web et mobile. 
+                Organilog révolutionne l'approche métier des travailleurs itinérants. 
+                Fort d'un concept moderne, avec une approche d'évolution constante, 
+                nous recherchons un·e Développeur·euse PHP, pour favoriser l'évolution de notre plateforme.
+                Poste à pourvoir soit en télétravail, soit dans nos bureaux près de Saint Nazaire."
+      offerLink="https://www.e-epitech.com/Offre/Details/92008"
+      offers={[
+        ['Type de Contrat', 'CDD'],
+        ['Prise de poste', 'Immédiate'],
+        ['Horaire', 'Lundi-Vendredi (en journée)'],
+        ['Expérience', 'Développement Web: 1 an'],
+        ['Salaire', '32 000 € - 38 000 € par an'],
+      ]}
+      skillsText="Compétence requises"
+      skills={[
+        ['https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 'React'],
+        ['https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 'PHP'],
+        ['https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 'MySQL'],
+        ['https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 'MySQL'],
+        ['https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 'MySQL'],
+        ['https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 'MySQL'],
+        ['https://imgur.com/a/SseGVut', 'Git', '(bitbucket)'],
+      ]}
+      status="Current"
+    />
+    <div style={{ margin: '50px 0' }}/>
+    <ApplicationsPage 
+      username="selltim"
+      name="SELLTIM"
+      localisation="Lanester"
+      distance="102"
+      avatar="https://imgur.com/a/YLebSdM"
+      avatarBorder
+      offerTitle="Développeur web"
+      offerDesc="Sous la responsabilité du responsable web, 
+                vous êtes en charge de développer des sites internet, 
+                sites vitrine, sites e-commerce ou click and collect.
+                Nous développons des sites notamment sous Wordpress, Woo commerce, Prestashop, Shopify."
+      offerLink="https://www.e-epitech.com/Offre/Details/92008"
+      offers={[
+        ['Type de Contrat', 'CDD'],
+        ['Prise de poste', 'mars/avril 2022'],
+        ['Durée contrat', '4 mois'],
+        ['Formation', 'Diplôme Développement Web BAC+3'],
+        ['Expérience', 'Développement Web: 1 an'],
+        ['Salaire (en euros)', '25K/30K annuel'],
+      ]}
+      skillsText="Compétence requises"
+      skills={[
+        ['https://imgur.com/a/RM8eWGx', 'WordPress', '.'],
+        ['https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 'PHP'],
+        ['https://imgur.com/a/LzGE9Js', 'Prestashop'],
+        ['https://cdn.shopify.com/assets/images/logos/shopify-bag.png', 'Shopify'],
+      ]}
+      status="Expired"
+    />
+  </Base>
+);
+
+export default Messages;
