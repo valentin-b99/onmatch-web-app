@@ -50,12 +50,38 @@ const Messages = () => (
                 agin de paticiper aux différents cycles de développement de l’application, 
                 en suivant les principes de l’agilité."
       offerLink="https://www.e-epitech.com/Offre/Details/92008"
+      
       offers={[
-        ['Type de Contrat', 'CDD'],
-        ['Prise de poste', 'Immédiate'],
-        ['Formation', 'BAC+4'],
-        ['Expérience', 'Développement Web: 1 an'],
-        ['Salaire (en euros)', '25K/30K annuel'],
+        {
+          id: '1',
+          title: 'Type de Contrat',
+          label: 'CDD',
+        },
+        {
+          id: '2',
+          title: 'Prise de poste',
+          label: 'mars/avril 2022',
+        },
+        {
+          id: '3',
+          title: 'Durée contrat',
+          label: '4 mois',
+        },
+        {
+          id: '4',
+          title: 'Formation',
+          label: 'BAC+4',
+        },
+        {
+          id: '5',
+          title: 'Expérience',
+          label: 'Développement Web: 1 an',
+        },
+        {
+          id: '6',
+          title: 'Salaire (en euros)',
+          label: '25K/30K annuel',
+        },
       ]}
       skillsText="Compétence requises"
       skills={[
@@ -98,12 +124,38 @@ const Messages = () => (
                 nous recherchons un·e Développeur·euse PHP, pour favoriser l'évolution de notre plateforme.
                 Poste à pourvoir soit en télétravail, soit dans nos bureaux près de Saint Nazaire."
       offerLink="https://www.e-epitech.com/Offre/Details/92008"
+      
       offers={[
-        ['Type de Contrat', 'CDD'],
-        ['Prise de poste', 'Immédiate'],
-        ['Horaire', 'Lundi-Vendredi (en journée)'],
-        ['Expérience', 'Développement Web: 1 an'],
-        ['Salaire', '32 000 € - 38 000 € par an'],
+        {
+          id: '1',
+          title: 'Type de Contrat',
+          label: 'CDD',
+        },
+        {
+          id: '2',
+          title: 'Prise de poste',
+          label: 'mars/avril 2022',
+        },
+        {
+          id: '3',
+          title: 'Horaire',
+          label: '4 mois',
+        },
+        {
+          id: '4',
+          title: 'Formation',
+          label: 'Diplôme Développement Web BAC+3',
+        },
+        {
+          id: '5',
+          title: 'Expérience',
+          label: 'Lundi-Vendredi - 9h-18h',
+        },
+        {
+          id: '6',
+          title: 'Salaire (en euros)',
+          label: '32K/38K annuel',
+        },
       ]}
       skillsText="Compétence requises"
       skills={[
@@ -138,7 +190,7 @@ const Messages = () => (
       name="SELLTIM"
       localisation="Lanester"
       distance="102"
-      avatar="https://imgur.com/a/YLebSdM"
+      avatar="https://imgur.com/a/Q7W3IjQ"
       avatarBorder
       offerTitle="Développeur web"
       offerDesc="Sous la responsabilité du responsable web, 
@@ -147,12 +199,36 @@ const Messages = () => (
                 Nous développons des sites notamment sous Wordpress, Woo commerce, Prestashop, Shopify."
       offerLink="https://www.e-epitech.com/Offre/Details/92008"
       offers={[
-        ['Type de Contrat', 'CDD'],
-        ['Prise de poste', 'mars/avril 2022'],
-        ['Durée contrat', '4 mois'],
-        ['Formation', 'Diplôme Développement Web BAC+3'],
-        ['Expérience', 'Développement Web: 1 an'],
-        ['Salaire (en euros)', '25K/30K annuel'],
+        {
+          id: '1',
+          title: 'Type de Contrat',
+          label: 'CDD',
+        },
+        {
+          id: '2',
+          title: 'Prise de poste',
+          label: 'mars/avril 2022',
+        },
+        {
+          id: '3',
+          title: 'Durée contrat',
+          label: '4 mois',
+        },
+        {
+          id: '4',
+          title: 'Formation',
+          label: 'Diplôme Développement Web BAC+3',
+        },
+        {
+          id: '5',
+          title: 'Expérience',
+          label: 'Développement Web: 1 an',
+        },
+        {
+          id: '6',
+          title: 'Salaire (en euros)',
+          label: '25K/30K annuel',
+        },
       ]}
       skillsText="Compétence requises"
       skills={[

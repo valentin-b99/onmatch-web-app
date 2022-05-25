@@ -78,14 +78,14 @@ const Applications = ({
           )}
           {offers && (
             <div className={css.offers}>
-              {offers.map(([info, label]) =>
-                <table key={info}>
+              {offers.map(offer =>
+                <table key={offer.id}>
                   <tr>
                     <th>
-                      {info}
+                      {offer.title}
                       :&nbsp;
                     </th>
-                    <th><Label label={label} small /></th>
+                    <th><Label label={offer.label} small /></th>
                   </tr>
                 </table>
               )}
@@ -97,8 +97,14 @@ const Applications = ({
             {skillsText}
           </div>
           <div className={css.skills}>
-            {skills.slice(0, 4).map(([skill, title, subtitle]) => (
-              <SkillCard key={skill} img={skill} size="large" className={css.skill} title={title} subtitle={subtitle} />
+            {skills.slice(0, 4).map(skill => (
+              <SkillCard 
+                key={skill.id} 
+                img={skill.img} 
+                size="large" 
+                className={css.skill} 
+                title={skill.title} 
+                subtitle={skill.subtitle} />
             ))}
             {skills.length > 4 && <SkillCard content={`+${skills.length - 4}`} size="large" className={css.skill} />}
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
