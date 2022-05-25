@@ -65,16 +65,11 @@ describe('Test the props of unchecked Radio component', () => {
 
   it('Should have white background', () => {
     mount(<Radio {...DEFAULT_PROPS}/>);
-    // cy.get('label:after').should('have.css', 'background-color', hexToRgb(Style.colorWhite));
     cy.get('label')
       .then($els => {
-        // get Window reference from element 
         const win = $els[0].ownerDocument.defaultView;
-        // use getComputedStyle to read the pseudo selector
         const before = win.getComputedStyle($els[0], 'before');
-        // read the value of the `content` CSS property
         const contentValue = before.getPropertyValue('background-color');
-        // the returned value will have double quotes around it, but this is correct
         expect(contentValue).to.eq(hexToRgb(Style.colorWhite));
       });
   });
