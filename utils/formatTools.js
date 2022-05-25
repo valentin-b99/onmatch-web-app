@@ -1,5 +1,4 @@
 export const stringCapitalize = str => str.charAt(0).toUpperCase() + str.slice(1);
-export const stringLowerCase = str => str.toLowerCase();
 
 export const hexToRgb = hex => {
   // Expand shorthand form (e.g. "03F") to full form (e.g. "0033FF")
