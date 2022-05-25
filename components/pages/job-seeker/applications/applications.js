@@ -5,8 +5,7 @@ import SkillCard from 'components/skillCard/skillCard';
 import Avatar from 'components/avatar/avatar';
 import Label from 'components/label/label';
 import Card from 'components/card/card';
-
-import { stringLowerCase } from 'utils/formatTools';
+import { stringCapitalize } from 'utils/formatTools';
 
 /**
  * Candidature page's component.
@@ -35,16 +34,17 @@ const Applications = ({
   offerTitle,
   offerDesc,
   offers = [],
-  status = 'New',
+  questions = [],
+  status = 'new',
 }) => (
   <div className={css.card}>
     <div className={css.content}>
       <Card background="greyExtraLight" padding="28-28">
         <div className={css.status}>
-          <div className={css[stringLowerCase(status)]}>
-            {status === 'New' && 'Candidature en attente'}
-            {status === 'Current' && 'Pré-entretien visionné'}
-            {status === 'Expired' && 'Candidature refusée'}
+          <div className={css[`status${stringCapitalize(status)}`]}>
+            {stringCapitalize(status) === 'New' && 'Candidature en attente'}
+            {stringCapitalize(status) === 'Current' && 'Pré-entretien visionné'}
+            {stringCapitalize(status) === 'Expired' && 'Candidature refusée'}
           </div>
         </div>
         <div className={css.profile}>
@@ -110,11 +110,25 @@ const Applications = ({
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
           </div>
         </div>
-        <div className={css.questionCard}>
-          <div className={css.questionCardText}>Pré-entretien:</div>
-          <QuestionCard id="1">
-            Présentez vous brièvement.
-          </QuestionCard>
+        <div className={css.question}>
+          <div className={css.questionText}>
+            Pré-entretien:
+          </div>
+          <div className={css.questionCards}>
+            {questions.slice(0, 3).map(question => (
+              <div className={css.questionCard} key={question.id}>
+                <QuestionCard id={question.id}>
+                  {question.text}
+                </QuestionCard>
+              </div>
+            ))}
+            {questions.length > 3 && ( 
+              <div className={css.questionLabel}>
+                <Label label={`+${questions.length - 4}`}/>
+              </div>
+            )}
+            {questions.length === 0 && <span className={css.empty}>Aucune question</span>}
+          </div>
         </div>
       </Card>
     </div>

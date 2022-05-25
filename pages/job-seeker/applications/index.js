@@ -50,7 +50,6 @@ const Messages = () => (
                 agin de paticiper aux différents cycles de développement de l’application, 
                 en suivant les principes de l’agilité."
       offerLink="https://www.e-epitech.com/Offre/Details/92008"
-      
       offers={[
         {
           id: '1',
@@ -107,6 +106,12 @@ const Messages = () => (
         },
       ]}
       status="New"
+      questions={[
+        {
+          id: '1',
+          text: 'Présentez vous brièvement.',
+        },
+      ]}
     />
     <div style={{ margin: '50px 0' }}/>
     <ApplicationsPage 
@@ -124,7 +129,6 @@ const Messages = () => (
                 nous recherchons un·e Développeur·euse PHP, pour favoriser l'évolution de notre plateforme.
                 Poste à pourvoir soit en télétravail, soit dans nos bureaux près de Saint Nazaire."
       offerLink="https://www.e-epitech.com/Offre/Details/92008"
-      
       offers={[
         {
           id: '1',
@@ -139,7 +143,7 @@ const Messages = () => (
         {
           id: '3',
           title: 'Horaire',
-          label: '4 mois',
+          label: 'Lundi-Vendredi - 9h-18h',
         },
         {
           id: '4',
@@ -149,7 +153,7 @@ const Messages = () => (
         {
           id: '5',
           title: 'Expérience',
-          label: 'Lundi-Vendredi - 9h-18h',
+          label: 'Développement Web : 6 mois',
         },
         {
           id: '6',
@@ -183,6 +187,21 @@ const Messages = () => (
         [''],
       ]}
       status="Current"
+      questions={[
+        {
+          id: '1',
+          text: 'Présentez vous brièvement.',
+        },
+        {
+          id: '2',
+          text: 'Quesqui est petit et marron ?',
+        },
+        {
+          id: '3',
+          text: 'Combien de membre comporte OnMatch ?',
+        },
+        {}, {}, {},
+      ]}
     />
     <div style={{ margin: '50px 0' }}/>
     <ApplicationsPage 
@@ -254,6 +273,12 @@ const Messages = () => (
         },
       ]}
       status="Expired"
+      questions={[
+        {
+          id: '1',
+          text: 'Présentez vous brièvement.',
+        },
+      ]}
     />
   </Base>
 );
