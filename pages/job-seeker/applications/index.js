@@ -59,10 +59,26 @@ const Messages = () => (
       ]}
       skillsText="Compétence requises"
       skills={[
-        ['https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 'React'],
-        ['https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 'PHP'],
-        ['https://valentin-bonnet.net/assets/images/skills/development/node-js.png', 'Node'],
-        ['https://i.imgur.com/6hLcxfc.png', 'Anglais', '(courant)'],
+        {
+          id: '1',
+          img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 
+          title: 'React', 
+        },
+        {
+          id: '2',
+          img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 
+          title: 'PHP', 
+        },
+        {
+          id: '3',
+          img: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 
+          title: 'MySQL', 
+        },
+        {
+          id: '4',
+          img: 'https://cdn.shopify.com/assets/images/logos/shopify-bag.png', 
+          title: 'Shopify', 
+        },
       ]}
       status="New"
     />
@@ -91,13 +107,28 @@ const Messages = () => (
       ]}
       skillsText="Compétence requises"
       skills={[
-        ['https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 'React'],
-        ['https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 'PHP'],
-        ['https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 'MySQL'],
-        ['https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 'MySQL'],
-        ['https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 'MySQL'],
-        ['https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 'MySQL'],
-        ['https://imgur.com/a/SseGVut', 'Git', '(bitbucket)'],
+        {
+          id: '1',
+          img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 
+          title: 'React', 
+        },
+        {
+          id: '2',
+          img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 
+          title: 'PHP', 
+        },
+        {
+          id: '3',
+          img: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 
+          title: 'MySQL', 
+        },
+        {
+          id: '4',
+          img: 'https://cdn.shopify.com/assets/images/logos/shopify-bag.png', 
+          title: 'Shopify', 
+        },
+        ['additionnal skills for example'],
+        [''],
       ]}
       status="Current"
     />
@@ -125,10 +156,26 @@ const Messages = () => (
       ]}
       skillsText="Compétence requises"
       skills={[
-        ['https://imgur.com/a/RM8eWGx', 'WordPress', '.'],
-        ['https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 'PHP'],
-        ['https://imgur.com/a/LzGE9Js', 'Prestashop'],
-        ['https://cdn.shopify.com/assets/images/logos/shopify-bag.png', 'Shopify'],
+        {
+          id: '1',
+          img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 
+          title: 'React', 
+        },
+        {
+          id: '2',
+          img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 
+          title: 'PHP', 
+        },
+        {
+          id: '3',
+          img: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 
+          title: 'MySQL', 
+        },
+        {
+          id: '4',
+          img: 'https://cdn.shopify.com/assets/images/logos/shopify-bag.png', 
+          title: 'Shopify', 
+        },
       ]}
       status="Expired"
     />
