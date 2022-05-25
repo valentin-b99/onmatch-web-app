@@ -100,7 +100,9 @@ const MainCard = ({
               {profession}
               <div className={css.link}>
                 <Link href={resume}>
-                  Voir son CV
+                  <a>
+                    Voir son CV
+                  </a>
                 </Link>
               </div>
             </div>
@@ -113,7 +115,9 @@ const MainCard = ({
               {job}
               <div className={css.link}>
                 <Link href={jobLink}>
-                  Consulter l&apos;offre
+                  <a>
+                    Consulter l&apos;offre
+                  </a>
                 </Link>
               </div>
             </div>
@@ -144,8 +148,8 @@ const MainCard = ({
           </div>
         </div>
       </div>
-    </div >
-  </Card >
+    </div>
+  </Card>
 );
 
 export default MainCard;
