@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import css from './home.module.scss';
 import MainCard from 'components/mainCard/mainCard';
 import Button from 'components/button/button';
@@ -18,9 +17,22 @@ const Home = () => (
           resume="https://imgur.com/a/pSOSfGl"
           skillsText="Les compétences de Andrew"
           skills={[
-            ['https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 'PHP'],
-            ['https://valentin-bonnet.net/assets/images/skills/development/node-js.png', 'Node'],
-            ['https://i.imgur.com/6hLcxfc.png', 'Anglais', '(courant)'],
+            {
+              id: '1',
+              icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
+              title: 'PHP',
+            },
+            {
+              id: '2',
+              icon: 'https://valentin-bonnet.net/assets/images/skills/development/node-js.png',
+              title: 'Node',
+            },
+            {
+              id: '3',
+              icon: 'https://i.imgur.com/6hLcxfc.png',
+              title: 'Anglais',
+              subtitle: 'Courant',
+            },
           ]}
           buttonText="Voir l'entretient vidéo avec Andrew"
           buttonRoute="https://imgur.com/a/pSOSfGl"
