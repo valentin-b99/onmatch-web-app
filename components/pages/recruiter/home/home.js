@@ -2,40 +2,36 @@ import css from './home.module.scss';
 import MainCard from 'components/mainCard/mainCard';
 import Button from 'components/button/button';
 
-const Home = () => (
+const Home = ({
+  username,
+  name,
+  localisation,
+  avatar,
+  profession,
+  job,
+  jobLink,
+  resume,
+  skillsText,
+  buttonText,
+  buttonRoute,
+  skills,
+}) => (
   <>
     <div className={css.card}>
       <div className={css.center}>
         <MainCard
-          username="andrew-jacobi"
-          name="Andrew Jacobi"
-          localisation="Marseille"
-          avatar="https://i.imgur.com/fttbGKi.png"
-          profession="Développeur Web"
-          job="Développeur web full Stack"
-          jobLink="https://fr.wikipedia.org/wiki/D%C3%A9veloppeur_full_stack"
-          resume="https://imgur.com/a/pSOSfGl"
-          skillsText="Les compétences de Andrew"
-          skills={[
-            {
-              id: '1',
-              icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
-              title: 'PHP',
-            },
-            {
-              id: '2',
-              icon: 'https://valentin-bonnet.net/assets/images/skills/development/node-js.png',
-              title: 'Node',
-            },
-            {
-              id: '3',
-              icon: 'https://i.imgur.com/6hLcxfc.png',
-              title: 'Anglais',
-              subtitle: 'Courant',
-            },
-          ]}
-          buttonText="Voir l'entretient vidéo avec Andrew"
-          buttonRoute="https://imgur.com/a/pSOSfGl"
+          username={username}
+          name={name}
+          localisation={localisation}
+          avatar={avatar}
+          profession={profession}
+          job={job}
+          jobLink={jobLink}
+          resume={resume}
+          skillsText={skillsText}
+          skills={skills}
+          buttonText={buttonText}
+          buttonRoute={buttonRoute}
         />
       </div>
     </div>
