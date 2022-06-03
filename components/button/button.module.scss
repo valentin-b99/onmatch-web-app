@@ -1,0 +1,110 @@
+@import '~/styles/_variables.module.scss';
+@import '~/styles/backgrounds.scss';
+@import '~/styles/texts.scss';
+
+.button {
+  display: flex;
+  position: relative;
+
+  white-space: nowrap;
+  justify-content: center;
+  align-items: center;
+  border-radius: 40px;
+  border: none;
+
+  transition: box-shadow 0.3s linear;
+
+  &.iconShape {
+    border-radius: 50%;
+
+    &.size {
+      &Small {
+        width: 56px;
+        height: 56px;
+      }
+
+      &Medium {
+        width: 84px;
+        height: 84px;
+      }
+    }
+  }
+
+  &.border {
+    border-width: 1px;
+    border-style: solid;
+
+    &.black {
+      border-color: $colorBlack;
+    }
+
+    &.blue {
+      border-color: $colorBlue;
+    }
+
+    &.blueLight {
+      border-color: $colorBlueLight;
+    }
+  }
+
+  &.shadow {
+    &Lighter {
+      box-shadow: inset 0 0 0 transparent, inset 0 0 0 transparent, 0px 2px 5px $colorBlack-025;
+    }
+
+    &Light {
+      box-shadow: inset 0 0 0 transparent, inset 0 0 0 transparent, 0px 2px 5px $colorBlack-05;
+    }
+
+    &Strong {
+      box-shadow: inset 0 0 0 transparent, inset 0 0 0 transparent, 0px 5px 25px $colorBlack-05;
+    }
+  }
+
+  &.size {
+    &Small {
+      padding: 5px 30px;
+    }
+
+    &Medium {
+      padding: 13px 30px;
+    }
+
+    &Large {
+      padding: 13px 30px;
+      width: 100%;
+    }
+  }
+
+  &.noPadding {
+    padding: 0;
+  }
+
+  &:hover {
+    cursor: pointer;
+    box-shadow: inset 0 0 11px $colorGreyLight, inset 0 0 3px $colorGreylightShade;
+  }
+
+  .content {
+    display: flex;
+    font-style: $primaryFont;
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: 507px;
+
+    text-align: center;
+    white-space: nowrap;
+
+    .icon {
+      &Small {
+        position: relative;
+        font-size: 30px;
+      }
+
+      &Medium {
+        position: relative;
+        font-size: 42px;
+      }
+    }
+  }
+}
