@@ -1,5 +1,6 @@
 import { mount } from '@cypress/react';
 import Label from 'components/label/label';
+import Style from 'styles/_variables.module.scss';
 import { hexToRgb } from 'utils/formatTools';
 
 const DEFAULT_PROPS = {
