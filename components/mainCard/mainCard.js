@@ -25,8 +25,12 @@ import css from './mainCard.module.scss';
  * @param {string} offerTitle - Define the offer ttle the user postulate for.
  * @param {string} offerDesc - Define the description of the offer for which the user is applying.
  * @param {string} skillsText - Define the text above the skills.
+ * @param {string} buttonRoute - Define link which button redirect on click.
+ * @param {string} className - Define the additional classNames on the card
  * @param {Array} skills - Define the skills image of the user.
  * @param {Array} offers - Define the informations of the job offer.
+ * @param {bool} jobSeeker - Define the mainCard content (resume and application).
+ * @param {bool} recruiter - Define the mainCard content (offer's informations).
  *
 */
 const MainCard = ({
@@ -46,8 +50,9 @@ const MainCard = ({
   buttonRoute,
   jobSeeker,
   recruiter,
+  className,
 }) => (
-  <Card padding="28-28" shadow="lighter" className={css.card}>
+  <Card padding="28-28" shadow="lighter" className={`${css.card} ${className}`}>
     <div className={css.mainCard}>
       <div className={css.content}>
         <div className={css.profile}>
