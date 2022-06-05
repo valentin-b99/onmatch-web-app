@@ -4,7 +4,6 @@ const MainCardDoc = () => (
   <div style={{ maxWidth: 447, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
       <MainCard
-        username="andrew-jacobi"
         name="Andrianina Rakoto-Andriambalo"
         localisation="Marseille"
         avatar="https://i.imgur.com/fttbGKi.png"
@@ -31,13 +30,12 @@ const MainCardDoc = () => (
             subtitle: 'Courant',
           }
         ]}
-        buttonText="Voir l'entretient vidéo avec Andrew"
+        jobSeeker
       />
     </div >
 
     <div style={{ margin: '50px 0' }}>
       <MainCard
-        username="avisto"
         name="AVISTO"
         localisation="Aix-en-Provence"
         avatar="https://imgur.com/a/B6u5pyM"
@@ -96,7 +94,7 @@ const MainCardDoc = () => (
             subtitle: 'Courant',
           }
         ]}
-        buttonText="En savoir plus"
+        recruiter
       />
     </div >
   </div >

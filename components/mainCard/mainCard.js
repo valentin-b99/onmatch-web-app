@@ -24,15 +24,10 @@ import css from './mainCard.module.scss';
  * @param {string} resume - Define the link of the resume of the user.
  * @param {string} offerTitle - Define the offer ttle the user postulate for.
  * @param {string} offerDesc - Define the description of the offer for which the user is applying.
- * @param {string} buttonText - Define the text of the button at the bottom of the maincard.
  * @param {string} skillsText - Define the text above the skills.
  * @param {Array} skills - Define the skills image of the user.
  * @param {Array} offers - Define the informations of the job offer.
  *
- * TODO :
- *  - Géolocalisation -> Estimation distance
- *  - Récupérer de manière dynamique le nom des skills à afficher (+ niveau de maîtrise)
- *  - Système édition avatar (resizing)
 */
 const MainCard = ({
   name,
@@ -48,8 +43,10 @@ const MainCard = ({
   offerTitle,
   offerDesc,
   offers = [],
-  buttonText,
+  //  buttonText,
   buttonRoute,
+  jobSeeker,
+  recruiter,
 }) => (
   <Card padding="28-28" shadow="lighter" className={css.card}>
     <div className={css.mainCard}>
@@ -72,16 +69,14 @@ const MainCard = ({
           </div>
         </div>
         <div className={css.center}> 
-          {offerTitle && (
-            <div className={css.title}>
-              {offerTitle}
-              <div className={css.description}>
-                {offerDesc}
-              </div>
-            </div>
-          )}
-          {offers && ( 
+          { recruiter && (
             <div className={css.offers}>
+              <div className={css.title}>
+                {offerTitle}
+                <div className={css.description}>
+                  {offerDesc}
+                </div>
+              </div>
               {offers.map(offer =>
                 <table key={offer.id}>
                   <tr>
@@ -95,7 +90,7 @@ const MainCard = ({
               )}
             </div>
           )}
-          {profession && (
+          { jobSeeker && (
             <div className={css.title}>
               {profession}
               <div className={css.link}>
@@ -104,11 +99,7 @@ const MainCard = ({
                     Voir son CV
                   </a>
                 </Link>
-              </div>
-            </div>
-          )}
-          {job && ( 
-            <div className={css.title}>
+              </div>       
               <div className={css.textOverTitle}>
                 A postulé:
               </div>
@@ -143,7 +134,8 @@ const MainCard = ({
           </div>
           <div className={css.button}>
             <Button size="small" background="blue" route={buttonRoute}>
-              {buttonText}
+              {recruiter && 'En savoir plus'}
+              {jobSeeker && `Voir l'entretient vidéo avec ${name.split(' ')[0]}`}
             </Button>
           </div>
         </div>
