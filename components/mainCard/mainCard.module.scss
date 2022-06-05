@@ -64,9 +64,20 @@
         }
       }
 
-      .offers {
+      .offer {
         display: flex;
         flex-direction: column;
+
+        .offers {
+          display: grid;
+          grid-template-columns: 3fr 4fr;
+
+          .text {
+            font-weight: bold;
+            font-size: 18px;
+
+          }
+        }
       }
     }
 

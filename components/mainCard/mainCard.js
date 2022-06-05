@@ -70,7 +70,7 @@ const MainCard = ({
         </div>
         <div className={css.center}> 
           { recruiter && (
-            <div className={css.offers}>
+            <div className={css.offer}>
               <div className={css.title}>
                 {offerTitle}
                 <div className={css.description}>
@@ -78,15 +78,15 @@ const MainCard = ({
                 </div>
               </div>
               {offers.map(offer =>
-                <table key={offer.id}>
-                  <tr>
-                    <th>
-                      {offer.text}
-                      :&nbsp;
-                    </th>
-                    <th><Label label={offer.label} small /></th>
-                  </tr>
-                </table>
+                <div className={css.offers} key={offer.id}>
+                  <div className={css.text}>
+                    {offer.text}
+                    :&nbsp;
+                  </div>
+                  <div className={css.label}>
+                    <Label label={offer.label} small />
+                  </div>
+                </div>
               )}
             </div>
           )}
