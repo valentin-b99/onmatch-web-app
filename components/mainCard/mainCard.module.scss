@@ -2,6 +2,8 @@
 
 .card {
   border-radius: 16px;
+  max-width: 447px;
+  height: 660px;
 }
 
 .mainCard {
@@ -13,6 +15,7 @@
       display: inline-flex;
       justify-content: center;
       align-items: center;
+      margin-bottom: 15px;
 
       .avatarBorder {
         border: 1px solid $colorBlueLight;
@@ -39,15 +42,16 @@
     .center {
       display: grid;
       row-gap: 25px;
-      margin-top: 15px;
 
-      .title {
+      .title,
+      .resume {
         font-weight: bolder;
         font-size: 24px;
 
         .link {
           font-size: 12px;
           color: $colorBlueLight;
+          margin-bottom: 46px;
         }
 
         .description {
@@ -64,9 +68,14 @@
         }
       }
 
+      .resume {
+        margin-top: 40px;
+      }
+
       .offer {
         display: flex;
         flex-direction: column;
+        row-gap: 8px;
 
         .offers {
           display: grid;
@@ -82,7 +91,7 @@
     }
 
     .bottom {
-      margin-top: 40px;
+      margin-top: 30px;
 
       .skillText {
         font-weight: bolder;
@@ -103,9 +112,14 @@
         }
       }
 
+      .lowButton,
       .button {
         display: flex;
         justify-content: center;
+        margin-top: 50px;
+      }
+
+      .lowButton {
         margin-top: 60px;
       }
     }

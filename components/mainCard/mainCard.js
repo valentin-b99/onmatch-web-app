@@ -43,7 +43,6 @@ const MainCard = ({
   offerTitle,
   offerDesc,
   offers = [],
-  //  buttonText,
   buttonRoute,
   jobSeeker,
   recruiter,
@@ -91,7 +90,7 @@ const MainCard = ({
             </div>
           )}
           { jobSeeker && (
-            <div className={css.title}>
+            <div className={css.resume}>
               {profession}
               <div className={css.link}>
                 <Link href={resume}>
@@ -132,7 +131,7 @@ const MainCard = ({
             {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
           </div>
-          <div className={css.button}>
+          <div className={jobSeeker ? css.lowButton : css.button}>
             <Button size="small" background="blue" route={buttonRoute}>
               {recruiter && 'En savoir plus'}
               {jobSeeker && `Voir l'entretient vidéo avec ${name.split(' ')[0]}`}
