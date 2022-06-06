@@ -52,6 +52,8 @@ const Offers = () => (
       offerLink="https://www.e-epitech.com/Offre/Details/92008"
       offers={[
         { 
+          id: '1',
+          select: 'Séléction ',
           title: 'Type de Contrat', 
           content: [
             { value: 'cdd', label: 'CDD' },
@@ -60,18 +62,29 @@ const Offers = () => (
           ],
         },
         {
+
+          id: '2',
+          select: 'Séléction',
           title: 'Prise de poste', 
           content: [{ value: 'immédiate', label: 'Immédiate' }],
         },
         {
+
+          id: '3',
+          select: 'Séléction',
           title: 'Formation', 
           content: [{ value: 'bac+3', label: 'BAC+3' }],
         },
         {
+          id: '4',
+          select: 'Séléction',
           title: 'Expérience',  
           content: [{ value: 'dev-4y', label: 'Développement: 4ans' }],
         }, 
         {
+
+          id: '5',
+          select: 'Séléction',
           title: 'Salaire (en euros)', 
           content:
           [

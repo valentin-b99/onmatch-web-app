@@ -13,14 +13,14 @@ import css from './offers.module.scss';
  *
  * @param {string} name - Define the name of the company of the job application.
  * @param {string} localisation - Define the localisation of the job application.
+ * @param {string} distance - Define the distance of the job application.
  * @param {string} avatar - Define the link of the image of the company avatar.
  * @param {string} avatarBorder - Define the blue border on avatar.
+ * @param {string} skillsText - Define the text above the skills.
  * @param {string} offerTitle - Define the name of the offer for which the user is applying.
  * @param {string} offerDesc - Define the description of the offer for which the user is applying.
- * @param {string} skillsText - Define the text above the skills.
  * @param {Array} skills - Define the skills image of the user.
  * @param {Array} offers - Define the informations of the job offer.
- * @param {Array} offersItems - Define the informations of the job offer.
  * 
 */
 
@@ -34,14 +34,9 @@ const OffersPage = ({
   skills = [],
   offerTitle,
   offerDesc,
+  offers = [],
 }) => {
-  const [selected, setSelected] = useState({
-    contract: 'type de contrat',
-    appointment: 'prises de poste',
-    education: 'formation',
-    experience: 'expérience',
-    salary: 'salaire',
-  });
+  const [selected, setSelected] = useState('Select');
 
   const handleSelect = key => value => {
     setSelected({ ...selected, [key]:value });
@@ -52,7 +47,7 @@ const OffersPage = ({
       <div className={css.content}>
         <Card background="greyExtraLight" padding="28-28">
           <div className={css.profile}>
-            <div className={`${avatarBorder ? css.avatarBorder : ''}`}>
+            <div className={avatarBorder ? css.avatarBorder : ''}>
               <Avatar src={avatar} name={name} size="medium" />
             </div>
             <div className={css.text}>
@@ -82,70 +77,18 @@ const OffersPage = ({
               </div>
             )}
             <div className={css.offers}>
-              <div className={css.offer}>
-                Type de contract :
-                <div className={css.select}>
-                  <Select 
-                    selected={selected.contract}
-                    setSelected={handleSelect('contract')}
-                    items={[
-                      { value: 'CDD', label: 'CDD' },
-                      { value: 'CDI', label: 'CDI' },
-                      { value: 'Stage', label: 'Stage' },
-                    ]}
-                  />
+              {offers.map(offer => (
+                <div className={css.offer} key={offer.id}>
+                  {offer.title}
+                  <div className={css.select}>
+                    <Select 
+                      selected={selected}
+                      setSelected={handleSelect(offer.select)}
+                      items={offer.content}
+                    />
+                  </div>
                 </div>
-              </div>
-              <div className={css.offer}>
-                Prise de Poste :
-                <div className={css.select}>
-                  <Select 
-                    selected={selected.appointment}
-                    setSelected={handleSelect('appointment')}
-                    items={[
-                      { value: '2 mois', label: '2 mois' },
-                    ]}
-                  />
-                </div>
-              </div>
-              <div className={css.offer}>
-                Formation :
-                <div className={css.select}>
-                  <Select 
-                    selected={selected.education}
-                    setSelected={handleSelect('education')}
-                    items={[
-                      { value: 'BAC+3', label: 'BAC+3' },
-                    ]}
-                  />
-                </div>
-              </div>
-              <div className={css.offer}>
-                Expérience :
-                <div className={css.select}>
-                  <Select 
-                    selected={selected.experience}
-                    setSelected={handleSelect('experience')}
-                    items={[
-                      { value: 'Developpement: 4ans', label: 'Developpement: 4ans' },
-                    ]}
-                  />
-                </div>
-              </div>
-              <div className={css.offer}>
-                Salaire :
-                <div className={css.select}>
-                  <Select 
-                    selected={selected.salary}
-                    setSelected={handleSelect('salary')}
-                    items={[
-                      { value: '25K/35K annuel', label: '25K/35K annuel' },
-                      { value: '42K annuel', label: '42K annuel' },
-                      { value: '420K annuel', label: '420K annuel' },
-                    ]}
-                  />
-                </div>
-              </div>
+              ))}
             </div>
           </div>
           <div className={css.bottom}>
