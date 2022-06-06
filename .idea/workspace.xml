@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="74400097-fcfc-495c-bec4-b8979fb1038d" name="Changes" comment="hotfix: style linter">
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/Project.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/web-app.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/mainCard/mainCard.js" beforeDir="false" afterPath="$PROJECT_DIR$/components/mainCard/mainCard.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/mainCard/mainCard.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/components/mainCard/mainCard.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/doc/components/MainCard/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/pages/doc/components/MainCard/index.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="dev" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectId" id="28FCTr7zCDsz0N0gS4nK5J2P9UA" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Git.Branch.Popup.ShowAllRemotes&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/valentinb/Documents/Epitech/OnMatch/web-app/cypress/components&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.stylelint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.stylelint&quot;: &quot;/Users/valentinb/Documents/Epitech/OnMatch/web-app/node_modules/stylelint&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;yarn&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/cypress/components" />
+    </key>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="74400097-fcfc-495c-bec4-b8979fb1038d" name="Changes" comment="" />
+      <created>1650802957885</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1650802957885</updated>
+      <workItem from="1650802959068" duration="1724000" />
+      <workItem from="1650906628180" duration="279000" />
+      <workItem from="1651233927089" duration="2857000" />
+      <workItem from="1651572257228" duration="3243000" />
+      <workItem from="1651654054456" duration="1978000" />
+      <workItem from="1651660316118" duration="4550000" />
+      <workItem from="1651665555246" duration="383000" />
+      <workItem from="1651669652509" duration="599000" />
+      <workItem from="1654083038998" duration="37000" />
+      <workItem from="1654265971122" duration="1710000" />
+      <workItem from="1654543929246" duration="6899000" />
+    </task>
+    <task id="LOCAL-00001" summary="improvement(package + gitignore): update cypress dependency">
+      <created>1651660801200</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1651660801200</updated>
+    </task>
+    <task id="LOCAL-00002" summary="task(DEV-157): messageBubble.test.js">
+      <created>1651664336945</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1651664336945</updated>
+    </task>
+    <task id="LOCAL-00003" summary="hotfix: card bg">
+      <created>1651664714166</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1651664714166</updated>
+    </task>
+    <task id="LOCAL-00004" summary="hotfix: style linter">
+      <created>1654268845881</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1654268845881</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="improvement(package + gitignore): update cypress dependency" />
+    <MESSAGE value="task(DEV-157): messageBubble.test.js" />
+    <MESSAGE value="hotfix: card bg" />
+    <MESSAGE value="hotfix: style linter" />
+    <option name="LAST_COMMIT_MESSAGE" value="hotfix: style linter" />
+  </component>
+</project>
