@@ -1,6 +1,8 @@
 import React from 'react';
 import { mount } from '@cypress/react';
+
 import OnMatchSubcriptionCard from 'components/onMatchSubcriptionCard/onMatchSubcriptionCard';
+
 import Style from 'styles/_variables.module.scss';
 import { hexToRgb } from 'utils/formatTools';
 
@@ -67,7 +69,6 @@ describe('Test the props of diamant OnMatchSubcriptionCard', () => {
     mount(<OnMatchSubcriptionCard formule="diamant"/>); 
     cy.get('div[class*="_body_"]')
       .contains(FORMULE_DESCRIPTION_MAPPING.diamant);
-    // .should('have.css', 'font-size', '14px');
   });
 
   it('Should have blue light borders', () => {
