@@ -1,15 +1,17 @@
 import React from 'react';
 import { mount } from '@cypress/react';
+
 import OfferCard from 'components/offerCard/offerCard';
+
 import Style from 'styles/_variables.module.scss';
 import { hexToRgb } from 'utils/formatTools';
 
 const DEFAULT_PROPS = {
-  logo:'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
-  status:'new',
-  time:'il y a 48 minutes',
-  title:'Développeur web fullstack',
-  route:'/doc/components/Avatar',
+  logo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
+  status: 'new',
+  time: 'il y a 48 minutes',
+  title: 'Développeur web fullstack',
+  route: '/doc/components/Avatar',
 };
 
 describe('Test the image on the OfferCard component', () => {
