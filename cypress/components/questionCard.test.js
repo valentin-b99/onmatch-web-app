@@ -11,23 +11,30 @@ const unbSpace = '\xa0';
 const child = 'Présentez vous brièvement.';
 
 describe('Test the default props of QuestionCard component', () => {
-  it('Should have text as children', () => {
-    mount(
-      <QuestionCard {...DEFAULT_PROPS}>
-        {child}
-      </QuestionCard>
-    );
-    cy.get('div[class*="_question_"]').should('have.text', child);
-  });
-  
-  it('Should have the id as question number', () => {
-    mount(
-      <QuestionCard {...DEFAULT_PROPS}/>
-    );
-    cy.get('div[class*="_title_"]').should('have.text', `Question${unbSpace}${DEFAULT_PROPS.id}:`);
+  describe('Should have a title', () => {
+    it('Should have the id as question number', () => {
+      mount(
+        <QuestionCard {...DEFAULT_PROPS}/>
+      );
+      cy.get('div[class*="_title_"]').should('have.text', `Question${unbSpace}${DEFAULT_PROPS.id}:`);
+    });
+
+    it('Should have a size of 25px', () => {
+      mount(
+        <QuestionCard {...DEFAULT_PROPS}/>
+      );
+      cy.get('div[class*="_title_"]').should('have.css', 'font-size', '25px');
+    });
+
+    it('Should be bold', () => {
+      mount(
+        <QuestionCard {...DEFAULT_PROPS}/>
+      );
+      cy.get('div[class*="_title_"]').should('have.css', 'font-weight', '700');
+    });
   });
 
-  it('Should have a "play" omi-icon', () => {
+  it('Should have the omi-play icon', () => {
     mount(
       <QuestionCard {...DEFAULT_PROPS}/>
     );

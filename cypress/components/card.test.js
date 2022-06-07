@@ -7,17 +7,24 @@ import Card from 'components/card/card';
 import Style from 'styles/_variables.module.scss';
 
 describe('Test the default props of Card component', () => {
-  it('Should have a white background, lightly-rounded borders a light shadow', () => {
+  it('Should have a white background', () => {
     mount(<Card />);
-    // cy.get('div[class*="_card_"]').should('have.class','bgWhite');
     cy.get('div[class*="_card_"]').should('have.css', 'background-color', hexToRgb(Style.colorWhite));
-    cy.get('div[class*="_card_"]').should('have.css', 'box-shadow', `${Style['colorBlack-05']} 0px 2px 5px 0px`);
-    cy.get('div[class*="_card_"]').should('have.css', 'border-radius', '5px');
-    cy.get('div[class*="_card_"]').should('have.css', 'padding', '9px 12px');
   });
 
-  it('Should have lightly-rounded borders', () => {
+  it('Should have a light shadow', () => {
     mount(<Card />);
+    cy.get('div[class*="_card_"]').should('have.css', 'box-shadow', `${Style['colorBlack-05']} 0px 2px 5px 0px`);
+  });
+
+  it('Should have lightly-rounded borders ', () => {
+    mount(<Card />);
+    cy.get('div[class*="_card_"]').should('have.css', 'border-radius', '5px');
+  });
+
+  it('Should have a 9-12 padding', () => {
+    mount(<Card />);
+    cy.get('div[class*="_card_"]').should('have.css', 'padding', '9px 12px');
   });
 });
 
