@@ -10,6 +10,7 @@ import css from './register.module.scss';
 import Card from 'components/card/card';
 import Input from 'components/input/input';
 import Checkbox from 'components/checkbox/checkbox';
+import Button from 'components/button/button';
 
 const Register = () => {
   const router = useRouter();
@@ -110,7 +111,9 @@ const Register = () => {
                   className={css.terms}
                 />
                 <div className={css.btnConnextion}>
-                  <input className={css.btnLogin} type="submit" value="Continuer Todo use btn component" />
+                  <Button size="large" primary onClick={submitForm}>
+                    Continuer
+                  </Button>
                 </div>
               </form>
             </div>

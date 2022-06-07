@@ -1,5 +1,5 @@
 import Card from 'components/card/card';
-import css from './onMatchSubcriptionCard.module.scss';
+import css from './onMatchSubscriptionCard.module.scss';
 
 const FORMULE_BORDER_MAPPING = {
   standard: 'black',
@@ -20,11 +20,11 @@ const FORMULE_DESCRIPTION_MAPPING = {
 };
 
 /**
- * OnMatchSubcriptionCard component. This component is the card leading to subscription process.
+ * OnMatchSubscriptionCard component. This component is the card leading to subscription process.
  *
  * @param {string} formule - Define the formule of the subscription (standard/blue/diamant)
 */
-const OnMatchSubcriptionCard = ({ formule }) => (
+const OnMatchSubscriptionCard = ({ formule }) => (
   <Card
     border={FORMULE_BORDER_MAPPING[formule]}
     shadow="lighter"
@@ -44,4 +44,4 @@ const OnMatchSubcriptionCard = ({ formule }) => (
   </Card>
 );
 
-export default OnMatchSubcriptionCard;
+export default OnMatchSubscriptionCard;
