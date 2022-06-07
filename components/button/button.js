@@ -27,6 +27,8 @@ const ButtonWrapper = ({ route, children, className }) => (
  * @param {bool} primary - Define the component on the primary settings (style)
  * @param {bool} secondary - Define the component  on the secondary settings (style)
  * @param {bool} tertiary - Define the component  on the tertiary settings (style)
+ *
+ * TODO update doc
 */
 const Button = ({
   route,
@@ -34,13 +36,14 @@ const Button = ({
   border,
   icon,
   shadow = 'light',
-  background = 'blueLight',
+  background,
   size = 'medium',
   color = 'white',
   children,
-  primary,
+  primary = true,
   secondary,
   tertiary,
+  disabled,
 }) => (
   <ButtonWrapper
     route={route}
@@ -48,10 +51,15 @@ const Button = ({
       className,
       css.button,
       border ? `${css.border} ${css[border]}` : '',
-      !primary && !secondary && !tertiary ? css[`bg${stringCapitalize(background)}`] : '',
-      primary ? css.bgBlueLight : '',
-      secondary ? css.bgBlue : '',
-      tertiary ? css.bgDarkGrey : '',
+      background ? css[`bg${stringCapitalize(background)}`] : '',
+      background && !disabled ? css[`bg${stringCapitalize(background)}HoverDarken`] : '',
+      !background && !secondary && !tertiary && primary ? css.bgBlueLight : '',
+      !background && !secondary && !tertiary && primary && !disabled ? css.bgBlueLightHoverDarken : '',
+      !background && secondary ? css.bgBlue : '',
+      !background && secondary && !disabled ? css.bgBlueHoverDarken : '',
+      !background && tertiary ? css.bgDarkGrey : '',
+      !background && tertiary && !disabled ? css.bgDarkGreyHoverDarken : '',
+      disabled ? css.disabled : '',
       children ? '' : css.iconShape,
       icon && !children ? css.noPadding : '',
       css[`size${stringCapitalize(size)}`],
@@ -61,7 +69,7 @@ const Button = ({
   >
     <div className={css.content}>
       {icon && (
-        <div className={!children ? css[`icon${stringCapitalize(size)}`] : ''}>
+        <div className={!children ? css[`icon${stringCapitalize(size)}`] : css.icon}>
           <i className={`omi-${icon}`} />
         </div>
       )}
