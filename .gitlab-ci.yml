@@ -12,6 +12,7 @@ variables:
 
 install:
   stage: install
+  image: npm:latest
   cache:
     key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
     paths:
@@ -22,6 +23,7 @@ install:
 
 build:
   stage: build
+  image: npm:latest
   cache:
     key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
     paths:
@@ -37,6 +39,7 @@ build:
 
 lint:code:
   stage: lints
+  image: npm:latest
   cache:
     key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
     paths:
@@ -53,6 +56,7 @@ lint:code:
 
 lint:style:
   stage: lints
+  image: npm:latest
   cache:
     key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
     paths:
