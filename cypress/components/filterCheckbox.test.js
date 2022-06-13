@@ -42,7 +42,7 @@ const checkBoxList = [
 
 const DEFAULT_PROPS = {
   list: checkBoxList,
-  label:"Année d'expérience professionelle",
+  label: 'Année d\'expérience professionelle',
 };
 
 describe('Test the default props of FilterCheckbox component', () => {
