@@ -7,14 +7,13 @@ const DEFAULT_PROPS = {
   id: '1',
 };
 
-const unbSpace = '\xa0';
 const child = 'Présentez vous brièvement.';
 
 describe('Test the default props of QuestionCard component', () => {
   describe('Should have a title', () => {
     it('Should have the id as question number', () => {
       mount(<QuestionCard {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_title_"]').should('have.text', `Question${unbSpace}${DEFAULT_PROPS.id}:`);
+      cy.get('div[class*="_title_"]').should('have.text', `Question ${DEFAULT_PROPS.id}:`);
     });
 
     it('Should have a size of 25px', () => {
