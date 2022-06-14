@@ -1,4 +1,4 @@
-import OnMatchSubcriptionCard from 'components/onMatchSubcriptionCard/onMatchSubcriptionCard';
+import OnMatchSubcriptionCard from 'components/onMatchSubscriptionCard/onMatchSubscriptionCard';
 import Card from 'components/card/card';
 import css from './Sideprofile.module.scss';
 

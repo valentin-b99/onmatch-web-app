@@ -10,30 +10,25 @@ import { stringCapitalize } from 'utils/formatTools';
 /**
  * Candidature page's component.
  *
- * @param {string} name - Define the name of the company of the job application.
- * @param {string} localisation - Define the localisation of the job application.
+ * @param {string} companyName - Define the name of the company of the job application.
+ * @param {string} city - Define the localisation of the job application.
  * @param {string} avatar - Define the link of the image of the company avatar.
- * @param {string} status - Define the status of the job application
- * @param {string} offerTitle - Define the offer title the user postulate for.
- * @param {string} offerDesc - Define the description of the offer for which the user is applying for.
- * @param {string} skillsText - Define the text above the skills.
- * @param {string[][]} skills - Define skills information ([img],[title],[subtitle]).
- * @param {string[]} offers - Define the informations of the job offer.
- * @param {boolean} avatarBorder - Define the blue border on avatar (no-border/border).
- * @param {int} distance - Define the distance from the user/company (in km)
+ * @param {string} status - Define the status of the job application ('New' / 'Current' / 'Expired')
+ * @param {string} title - Define the offer title the user postulate for.
+ * @param {string} description - Define the description of the offer for which the user is applying for.
+ * @param {string[Object]} skills - Define skills information (id, icon, title).
+ * @param {string[Object]} details - Define the informations of the job offer (id, text, label).
+ * @param {string[Object]} questions - Define the informations of the job offer (id, text).
  * 
 */
 const Applications = ({
-  name,
-  localisation,
-  distance,
+  companyName,
+  city,
   avatar,
-  avatarBorder = true,
-  skillsText,
+  title,
+  description,
+  details = [],
   skills = [],
-  offerTitle,
-  offerDesc,
-  offers = [],
   questions = [],
   status = 'new',
 }) => (
@@ -48,41 +43,35 @@ const Applications = ({
           </div>
         </div>
         <div className={css.profile}>
-          <div className={`${avatarBorder ? css.avatarBorder : ''}`}>
-            <Avatar src={avatar} name={name} size="medium" />
+          <div className={css.avatarBorder}>
+            <Avatar src={avatar} name={companyName} size="medium" />
           </div>
           <div className={css.text}>
             <div className={css.name}>
-              {name}
+              {companyName}
             </div>
             <div className={css.localisation}>
-              {localisation}
+              {city}
               <br />
               <i className="omi-map-point" />
-              &nbsp;
-              ~
-              {distance}
-              &nbsp;
-              km
+              {' ~35 km'} 
             </div>
           </div>
         </div>
         <div className={css.center}> 
-          {offerTitle && (
-            <div className={css.title}>
-              {offerTitle}
-              <div className={css.description}>
-                {offerDesc}
-              </div>
+          <div className={css.title}>
+            {title}
+            <div className={css.description}>
+              {description}
             </div>
-          )}
-          {offers && (
+          </div>
+          {details && (
             <div className={css.offers}>
-              {offers.map(offer =>
+              {details.map(offer =>
                 <table key={offer.id}>
                   <tr>
                     <th>
-                      {offer.title}
+                      {offer.text}
                       :&nbsp;
                     </th>
                     <th><Label label={offer.label} small /></th>
@@ -94,19 +83,20 @@ const Applications = ({
         </div>
         <div className={css.bottom}>
           <div className={css.skillText}>
-            {skillsText}
+            Compétence requises
           </div>
           <div className={css.skills}>
-            {skills.slice(0, 4).map(skill => (
-              <SkillCard 
-                key={skill.id} 
-                img={skill.img} 
-                size="large" 
-                className={css.skill} 
-                title={skill.title} 
-                subtitle={skill.subtitle} />
+            {skills.slice(0, 6).map(skill => (
+              <SkillCard
+                key={skill.id}
+                img={skill.icon}
+                size="large"
+                className={css.skill}
+                title={skill.title}
+                subtitle={skill.subtitle}
+              />
             ))}
-            {skills.length > 4 && <SkillCard content={`+${skills.length - 4}`} size="large" className={css.skill} />}
+            {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
           </div>
         </div>
@@ -115,18 +105,13 @@ const Applications = ({
             Pré-entretien:
           </div>
           <div className={css.questionCards}>
-            {questions.slice(0, 3).map(question => (
+            {questions.map(question => (
               <div className={css.questionCard} key={question.id}>
                 <QuestionCard id={question.id}>
                   {question.text}
                 </QuestionCard>
               </div>
             ))}
-            {questions.length > 3 && ( 
-              <div className={css.questionLabel}>
-                <Label label={`+${questions.length - 4}`}/>
-              </div>
-            )}
             {questions.length === 0 && <span className={css.empty}>Aucune question</span>}
           </div>
         </div>
