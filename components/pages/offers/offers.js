@@ -25,16 +25,13 @@ import css from './offers.module.scss';
 */
 
 const OffersPage = ({
-  name,
-  localisation,
-  distance,
+  companyName,
+  city,
   avatar,
-  avatarBorder = true,
-  skillsText,
   skills = [],
-  offerTitle,
-  offerDesc,
-  offers = [],
+  title,
+  description,
+  details = [],
 }) => {
   const [selected, setSelected] = useState('Select');
 
@@ -47,39 +44,34 @@ const OffersPage = ({
       <div className={css.content}>
         <Card background="greyExtraLight" padding="28-28">
           <div className={css.profile}>
-            <div className={avatarBorder ? css.avatarBorder : ''}>
-              <Avatar src={avatar} name={name} size="medium" />
+            <div className={css.avatarBorder}>
+              <Avatar src={avatar} name={companyName} size="medium" />
             </div>
             <div className={css.text}>
               <div className={css.name}>
-                {name}
+                {companyName}
               </div>
               <div className={css.localisation}>
-                {localisation}
+                {city}
                 <br />
                 <i className="omi-map-point" />
-                &nbsp;
-                ~
-                {distance}
-                km
+                {' ~35km'}
               </div>
             </div>
           </div>
           <div className={css.center}> 
-            {offerTitle && (
-              <div className={css.title}>
-                <div className={css.name}>
-                  {offerTitle}
-                </div>
-                <div className={css.description}>
-                  {offerDesc}
-                </div>
+            <div className={css.title}>
+              <div className={css.name}>
+                {title}
               </div>
-            )}
+              <div className={css.description}>
+                {description}
+              </div>
+            </div>
             <div className={css.offers}>
-              {offers.map(offer => (
+              {details.map(offer => (
                 <div className={css.offer} key={offer.id}>
-                  {offer.title}
+                  {`${offer.text}: `}
                   <div className={css.select}>
                     <Select 
                       selected={selected}
@@ -93,7 +85,7 @@ const OffersPage = ({
           </div>
           <div className={css.bottom}>
             <div className={css.skillText}>
-              {skillsText}
+              Compétence requises
               <Button 
                 icon="add-rounded-full" 
                 size="small" 
@@ -105,7 +97,7 @@ const OffersPage = ({
               {skills.slice(0, 6).map(skill => (
                 <SkillCard 
                   key={skill.id} 
-                  img={skill.img} 
+                  img={skill.icon} 
                   size="large" 
                   className={css.skill} 
                   title={skill.title} 
