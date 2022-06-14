@@ -2,20 +2,21 @@ import Link from 'next/link';
 import css from './button.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
 
-const ButtonWrapper = ({ route, children, className }) => (
+const ButtonWrapper = ({ route, children, className, onClick }) => (
   route ? (
     <Link href={route}>
       <a className={className}>
         {children}
       </a>
     </Link>
-  ) : <button type="button" className={className}>{children}</button>
+  ) : <button type="button" onClick={onClick} className={className}>{children}</button>
 );
 
 /**
  * Button component. This component is custom button.
  *
  * @param {string} route - Define the link linked to button's component.
+ * @param {string} onClick - Define the function linked to button's component.
  * @param {string} className - Define the className of button's component (one can be pass to component).
  * @param {string} border - Define the color of border (black or blue or blueLight).
  * @param {string} icon - Define the omi icon.
@@ -27,31 +28,41 @@ const ButtonWrapper = ({ route, children, className }) => (
  * @param {bool} primary - Define the component on the primary settings (style)
  * @param {bool} secondary - Define the component  on the secondary settings (style)
  * @param {bool} tertiary - Define the component  on the tertiary settings (style)
+ *
+ * TODO update doc
 */
 const Button = ({
   route,
+  onClick,
   className = '',
   border,
   icon,
   shadow = 'light',
-  background = 'blueLight',
+  background,
   size = 'medium',
   color = 'white',
   children,
-  primary,
+  primary = true,
   secondary,
   tertiary,
+  disabled,
 }) => (
   <ButtonWrapper
     route={route}
+    onClick={onClick}
     className={[
       className,
       css.button,
       border ? `${css.border} ${css[border]}` : '',
-      !primary && !secondary && !tertiary ? css[`bg${stringCapitalize(background)}`] : '',
-      primary ? css.bgBlueLight : '',
-      secondary ? css.bgBlue : '',
-      tertiary ? css.bgDarkGrey : '',
+      background ? css[`bg${stringCapitalize(background)}`] : '',
+      background && !disabled ? css[`bg${stringCapitalize(background)}HoverDarken`] : '',
+      !background && !secondary && !tertiary && primary ? css.bgBlueLight : '',
+      !background && !secondary && !tertiary && primary && !disabled ? css.bgBlueLightHoverDarken : '',
+      !background && secondary ? css.bgBlue : '',
+      !background && secondary && !disabled ? css.bgBlueHoverDarken : '',
+      !background && tertiary ? css.bgDarkGrey : '',
+      !background && tertiary && !disabled ? css.bgDarkGreyHoverDarken : '',
+      disabled ? css.disabled : '',
       children ? '' : css.iconShape,
       icon && !children ? css.noPadding : '',
       css[`size${stringCapitalize(size)}`],
@@ -61,7 +72,7 @@ const Button = ({
   >
     <div className={css.content}>
       {icon && (
-        <div className={!children ? css[`icon${stringCapitalize(size)}`] : ''}>
+        <div className={!children ? css[`icon${stringCapitalize(size)}`] : css.icon}>
           <i className={`omi-${icon}`} />
         </div>
       )}
