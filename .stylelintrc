@@ -3,7 +3,7 @@
   "rules": {
     "string-quotes": "single",
     "selector-id-pattern": "^([a-z][a-zA-Z0-9]+|__next)$",
-    "selector-class-pattern": "^((([a-z][a-zA-Z0-9]+)(\\-[0-9]*)?)|(omi-[a-zA-Z0-9\\-]+))$",
+    "selector-class-pattern": "^((([a-z][a-zA-Z0-9]+)(\\-[0-9a-zA-Z]*)?)|(omi-[a-zA-Z0-9\\-]+))$",
     "shorthand-property-no-redundant-values": null,
     "declaration-empty-line-before": ["always", { "ignore": ["after-comment", "after-declaration", "first-nested", "inside-single-line-block"] }],
     "selector-list-comma-newline-after": null,
@@ -22,6 +22,7 @@
     "property-case": ["lower", { "ignoreSelectors": [":export"] }],
     "property-no-unknown": [true, { "ignoreSelectors": [":export"] }],
     "declaration-colon-newline-after": null,
-    "value-list-comma-newline-after": null
+    "value-list-comma-newline-after": null,
+    "scss/no-global-function-names": null
   }
 }

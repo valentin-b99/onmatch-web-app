@@ -39,6 +39,14 @@ const DocButton = () => (
         </Button>
       </div>
     </div>
+
+    <div style={{ maxWidth: 325, margin: '50px auto' }}>
+      <div style={{ margin: '50px 0' }}>
+        <Button size="large" icon="check" disabled>
+          Se Connecter
+        </Button>
+      </div>
+    </div>
   </>
 );
 

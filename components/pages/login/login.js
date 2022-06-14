@@ -10,6 +10,7 @@ import css from './login.module.scss';
 import Card from 'components/card/card';
 import Input from 'components/input/input';
 import Checkbox from 'components/checkbox/checkbox';
+import Button from 'components/button/button';
 
 const Login = () => {
   const router = useRouter();
@@ -81,7 +82,9 @@ const Login = () => {
                   </Link>
                 </div>
                 <div className={css.btnConnextion}>
-                  <input className={css.btnLogin} type="submit" value="Se connecter Todo use btn component" />
+                  <Button size="large" primary onClick={submitForm}>
+                    Se connecter
+                  </Button>
                 </div>
               </form>
             </div>

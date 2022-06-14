@@ -12,9 +12,7 @@ const QuestionCard = ({ id, children }) => (
     <div className={css.questionCard}>
       <div className={css.text}>
         <div className={css.title}>
-          Question&nbsp;
-          {id}
-          :
+          {`Question ${id}:`}
         </div>
         <div className={css.question}>
           {children}
