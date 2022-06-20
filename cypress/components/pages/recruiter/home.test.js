@@ -196,5 +196,47 @@ describe('Tests the default props of Home page', () => {
         cy.get('div[class*="_button_"] > a').should('have.css', 'padding', '5px 30px');
       });
     });
+
+    describe('Test the dislike button', () => {
+      it('Should be red', () => {
+        mount(<Home {...DEFAULT_PROPS}/>);
+        cy.get('button[class*="_thumbDown_"]').should('have.css', 'background-color', hexToRgb(Style.colorRed));
+      });
+
+      it('Should be medium', () => {
+        mount(<Home {...DEFAULT_PROPS}/>);
+        cy.get('button[class*="_thumbDown_"]')
+          .should('have.css', 'width', '84px')
+          .should('have.css', 'height', '84px');
+      });
+    });
+
+    describe('Test the super-like button', () => {
+      it('Should be red', () => {
+        mount(<Home {...DEFAULT_PROPS}/>);
+        cy.get('button[class*="_bgWhite_"]').should('have.css', 'background-color', hexToRgb(Style.colorWhite));
+      });
+
+      it('Should be small', () => {
+        mount(<Home {...DEFAULT_PROPS}/>);
+        cy.get('button[class*="_bgWhite_"]')
+          .should('have.css', 'width', '56px')
+          .should('have.css', 'height', '56px');
+      });
+    });
+
+    describe('Test the like button', () => {
+      it('Should be green', () => {
+        mount(<Home {...DEFAULT_PROPS}/>);
+        cy.get('button[class*="_bgGreen_"]').should('have.css', 'background-color', hexToRgb(Style.colorGreen));
+      });
+
+      it('Should be medium', () => {
+        mount(<Home {...DEFAULT_PROPS}/>);
+        cy.get('button[class*="_bgGreen_"]')
+          .should('have.css', 'width', '84px')
+          .should('have.css', 'height', '84px');
+      });
+    });
   });
 });
