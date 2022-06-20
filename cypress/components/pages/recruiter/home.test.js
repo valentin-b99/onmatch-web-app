@@ -57,6 +57,13 @@ const DEFAULT_PROPS = {
 };
 
 describe('Tests the default props of Home page', () => {
+  it('Each can have a title', () => {
+    mount(<Home {...DEFAULT_PROPS}/>);
+    DEFAULT_PROPS.skills.forEach(skill => {
+      cy.get('div[class*="title"]').contains(skill.title);
+    });
+  });
+  
   describe('Tests of avatar', () => {
     it('Should have an rounded image', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
@@ -172,10 +179,22 @@ describe('Tests the default props of Home page', () => {
     });
   });
 
-  it('Each can have a title', () => {
-    mount(<Home {...DEFAULT_PROPS}/>);
-    DEFAULT_PROPS.skills.forEach(skill => {
-      cy.get('div[class*="title"]').contains(skill.title);
+  describe('Tests of buttons', () => {
+    describe('Test the resume button', () => {
+      it('Should be blue', () => {
+        mount(<Home {...DEFAULT_PROPS}/>);
+        cy.get('div[class*="_button_"] > a').should('have.css', 'background-color', hexToRgb(Style.colorBlue));
+      });
+
+      it('Should have text "Voir le CV"', () => {
+        mount(<Home {...DEFAULT_PROPS}/>);
+        cy.get('div[class*="_button_"]').should('have.text', 'Voir le CV');
+      });
+
+      it('Should be small', () => {
+        mount(<Home {...DEFAULT_PROPS}/>);
+        cy.get('div[class*="_button_"] > a').should('have.css', 'padding', '5px 30px');
+      });
     });
   });
 });
