@@ -3,16 +3,13 @@ import MainCard from 'components/mainCard/mainCard';
 import Button from 'components/button/button';
 
 const Home = ({
-  username,
-  name,
-  localisation,
+  firstName,
+  lastName,
+  city,
   avatar,
-  profession,
-  job,
-  jobLink,
-  resume,
-  skillsText,
-  buttonText,
+  title,
+  description,
+  details,
   buttonRoute,
   skills,
 }) => (
@@ -20,18 +17,15 @@ const Home = ({
     <div className={css.card}>
       <div className={css.center}>
         <MainCard
-          username={username}
-          name={name}
-          localisation={localisation}
+          firstName={firstName}
+          lastName={lastName}
+          city={city}
           avatar={avatar}
-          profession={profession}
-          job={job}
-          jobLink={jobLink}
-          resume={resume}
-          skillsText={skillsText}
-          skills={skills}
-          buttonText={buttonText}
+          title={title}
+          description={description}
+          details={details}
           buttonRoute={buttonRoute}
+          skills={skills}
         />
       </div>
     </div>
