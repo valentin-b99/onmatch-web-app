@@ -1,11 +1,11 @@
 import css from './applications.module.scss';
+import { stringCapitalize } from 'utils/formatTools';
 
 import QuestionCard from 'components/questionCard/questionCard';
 import SkillCard from 'components/skillCard/skillCard';
 import Avatar from 'components/avatar/avatar';
 import Label from 'components/label/label';
 import Card from 'components/card/card';
-import { stringCapitalize } from 'utils/formatTools';
 
 /**
  * Candidature page's component.
@@ -16,9 +16,9 @@ import { stringCapitalize } from 'utils/formatTools';
  * @param {string} status - Define the status of the job application ('New' / 'Current' / 'Expired')
  * @param {string} title - Define the offer title the user postulate for.
  * @param {string} description - Define the description of the offer for which the user is applying for.
- * @param {string[Object]} skills - Define skills information (id, icon, title).
- * @param {string[Object]} details - Define the informations of the job offer (id, text, label).
- * @param {string[Object]} questions - Define the informations of the job offer (id, text).
+ * @param {Object[]} skills - Define skills information (id, icon, title).
+ * @param {Object[]} details - Define the informations of the job offer (id, text, label).
+ * @param {Object[]} questions - Define the informations of the job offer (id, text).
  * 
 */
 const Applications = ({
@@ -54,7 +54,7 @@ const Applications = ({
               {city}
               <br />
               <i className="omi-map-point" />
-              {' ~35 km'} 
+              &nbsp;~35 km 
             </div>
           </div>
         </div>
@@ -86,7 +86,7 @@ const Applications = ({
             Compétence requises
           </div>
           <div className={css.skills}>
-            {skills.slice(0, 6).map(skill => (
+            {skills.slice(0, 4).map(skill => (
               <SkillCard
                 key={skill.id}
                 img={skill.icon}
@@ -96,7 +96,7 @@ const Applications = ({
                 subtitle={skill.subtitle}
               />
             ))}
-            {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
+            {skills.length > 4 && <SkillCard content={`+${skills.length - 4}`} size="small" className={css.skill} />}
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
           </div>
         </div>

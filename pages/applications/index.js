@@ -166,6 +166,10 @@ const Messages = () => (
         },
         ['additionnal skills for example'],
         [''],
+        [''],
+        [''],
+        [''],
+        [''],
       ]}
       questions={[
         {
