@@ -55,7 +55,7 @@ const OffersPage = ({
                 {city}
                 <br />
                 <i className="omi-map-point" />
-                {' ~35km'}
+                &nbsp;~35km
               </div>
             </div>
           </div>
@@ -71,7 +71,9 @@ const OffersPage = ({
             <div className={css.offers}>
               {details.map(offer => (
                 <div className={css.offer} key={offer.id}>
-                  {`${offer.text}: `}
+                  {offer.text}
+                  :
+                  &nbsp;
                   <div className={css.select}>
                     <Select 
                       selected={selected}
