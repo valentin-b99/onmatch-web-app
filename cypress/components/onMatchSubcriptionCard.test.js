@@ -20,27 +20,27 @@ const FORMULE_DESCRIPTION_MAPPING = {
 
 describe('Test the props of standard onMatchSubscriptionCard', () => {
   it('Should have "OnMatch" + bold formula as title.', () => {
-    mount(<onMatchSubscriptionCard formule="standard"/>);
+    mount(<OnMatchSubscriptionCard formule="standard"/>);
     cy.get('span[class*="_title_"]').contains(`OnMatch ${FORMULE_NAME_MAPPING.standard}`);
     cy.get('span[class*="_formule_"]').should('have.css', 'font-weight', '700');
   });
 
   it('Should have a text body', () => {
-    mount(<onMatchSubscriptionCard formule="standard"/>);
+    mount(<OnMatchSubscriptionCard formule="standard"/>);
     cy.get('div[class*="_body_"]')
       .contains(FORMULE_DESCRIPTION_MAPPING.standard)
       .should('have.css', 'font-size', '14px');
   });
 
   it('Should have black borders', () => {
-    mount(<onMatchSubscriptionCard formule="standard"/>);
+    mount(<OnMatchSubscriptionCard formule="standard"/>);
     cy.get('div[class*="_border_"]').should('have.css', 'border-color', hexToRgb(Style.colorBlack));
   });
 });
 
-describe('Test the props of blue onMatchSubscriptionCard', () => {
+describe('Test the props of blue OnMatchSubscriptionCard', () => {
   it('Should have "OnMatch" + bold formula as title.', () => {
-    mount(<onMatchSubscriptionCard formule="blue"/>);
+    mount(<OnMatchSubscriptionCard formule="blue"/>);
     cy.get('span[class*="_title_"]').contains(`OnMatch ${FORMULE_NAME_MAPPING.blue}`);
     cy.get('span[class*="_formule_"]').should('have.css', 'font-weight', '700');
   });
