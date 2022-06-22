@@ -16,19 +16,17 @@ const HomeRecruiter = ({
 }) => (
   <>
     <div className={css.card}>
-      <div className={css.center}>
-        <MainCard
-          firstName={firstName}
-          lastName={lastName}
-          city={city}
-          avatar={avatar}
-          title={title}
-          description={description}
-          details={details}
-          buttonRoute={buttonRoute}
-          skills={skills}
-        />
-      </div>
+      <MainCard
+        firstName={firstName}
+        lastName={lastName}
+        city={city}
+        avatar={avatar}
+        title={title}
+        description={description}
+        details={details}
+        buttonRoute={buttonRoute}
+        skills={skills}
+      />
     </div>
     <div className={css.buttons}>
       <Button background="red" icon="thumb-up" className={css.thumbDown} />
