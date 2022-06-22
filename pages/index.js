@@ -2,7 +2,7 @@ import JobSeekerHome from 'components/pages/job-seeker/home/home';
 import RecruiterHome from 'components/pages/recruiter/home/home';
 import Base from 'components/layouts/Base/Base';
 
-const HomePage = ({ isRecruiter }) => (
+const HomePage = ({ isRecruiter=false }) => (
   <Base
     sidebarContent="3 personnes ont postulées pour vos offres. Découvrez-les !"
     topbarContent={<h3>Home</h3>}
