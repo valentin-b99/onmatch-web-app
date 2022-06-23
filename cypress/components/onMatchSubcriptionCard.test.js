@@ -1,7 +1,7 @@
 import React from 'react';
 import { mount } from '@cypress/react';
 
-import OnMatchSubcriptionCard from 'components/onMatchSubcriptionCard/onMatchSubcriptionCard';
+import OnMatchSubcriptionCard from 'components/onMatchSubscriptionCard/onMatchSubscriptionCard';
 
 import Style from 'styles/_variables.module.scss';
 import { hexToRgb } from 'utils/formatTools';
