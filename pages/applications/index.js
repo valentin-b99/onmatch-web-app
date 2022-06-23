@@ -258,7 +258,7 @@ const Messages = ({ offers = OFFERS }) => (
             time={offer.time}
             title={offer.title}
             route={offer.route}
-            className=""
+            className="spacing"
             backgroundHover="GreyExtraLightHoverDarken"
           />
         ))}
