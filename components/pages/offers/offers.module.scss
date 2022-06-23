@@ -79,14 +79,17 @@
 
         .offer {
           display: flex;
+
           align-items: center;
-          justify-content: space-evenly;
+          justify-content: flex-start;
 
           white-space: nowrap;
           margin: 10px auto;
 
-          &Text {
+          .text {
+            font-size: 18px;
             font-weight: bolder;
+            width: 250px;
           }
 
           .select {

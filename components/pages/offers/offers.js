@@ -71,7 +71,7 @@ const OffersPage = ({
             <div className={css.offers}>
               {details.map(offer => (
                 <div className={css.offer} key={offer.id}>
-                  <div className={css.offerText}>
+                  <div className={css.text}>
                     {offer.text}
                     :
                     &nbsp;
