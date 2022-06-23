@@ -71,9 +71,11 @@ const OffersPage = ({
             <div className={css.offers}>
               {details.map(offer => (
                 <div className={css.offer} key={offer.id}>
-                  {offer.text}
-                  :
-                  &nbsp;
+                  <div className={css.offerText}>
+                    {offer.text}
+                    :
+                    &nbsp;
+                  </div>
                   <div className={css.select}>
                     <Select 
                       selected={selected}
@@ -93,7 +95,8 @@ const OffersPage = ({
                 size="small" 
                 color="blueLight" 
                 background="transparent" 
-                shadow="none"/>
+                shadow="none"
+              />
             </div>
             <div className={css.skills}>
               {skills.slice(0, 6).map(skill => (
