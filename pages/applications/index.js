@@ -1,6 +1,7 @@
 import Base from 'components/layouts/Base/Base';
 import ApplicationsPage from 'components/pages/applications/applications';
-import OfferCard from 'components/offerCard/offerCard';
+import SidebarContent from 'components/pages/applications/sidebarContent';
+import TopbarContent from 'components/pages/applications/topbarContent';
 
 const OFFERS = [ 
   {
@@ -248,24 +249,9 @@ const OFFERS = [
 
 const Messages = ({ offers = OFFERS }) => (
   <Base
-    sidebarContent={
-      <>
-        {offers.map(offer => (
-          <OfferCard
-            key={offer.id}
-            logo={offer.logo}
-            status={offer.status}
-            time={offer.time}
-            title={offer.title}
-            route={offer.route}
-            className="spacing"
-            backgroundHover="GreyExtraLightHoverDarken"
-          />
-        ))}
-      </>
-    }
-    topbarContent={<h3>Applications</h3>}
-    title="Applications"
+    sidebarContent={<SidebarContent offers={offers}/>}
+    topbarContent={<TopbarContent title={offers[0].title} logo={offers[0].logo}/>} 
+    title="Applications" 
   >
     <ApplicationsPage
       companyName={offers[0].companyName}
