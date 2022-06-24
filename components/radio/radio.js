@@ -1,6 +1,16 @@
 import PropTypes from 'prop-types';
 import css from './radio.module.scss';
 
+/**
+ * Radio component. This component is custom Radio.
+ *
+ * @param {string} label - Define the label after the Radio.
+ * @param {string} name - Define the name of the Radio
+ * @param {string} value - Define the value of the Radio
+ * @param {bool} checked - Define if the Radio is checked or not
+ * @param {bool} disabled - Define if the Radio is disabled or not
+*/
+
 const Radio = ({ checked, disabled, label, name, onChange, value }) => (
   <div className={css.radioButton}>
     <input

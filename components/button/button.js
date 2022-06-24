@@ -26,10 +26,10 @@ const ButtonWrapper = ({ route, children, className, onClick }) => (
  * @param {string} color - Define the text color of the button.
  * @param {object} children - Define the component put inside the button (text / icon+text)
  * @param {bool} primary - Define the component on the primary settings (style)
- * @param {bool} secondary - Define the component  on the secondary settings (style)
- * @param {bool} tertiary - Define the component  on the tertiary settings (style)
+ * @param {bool} secondary - Define the component on the secondary settings (style)
+ * @param {bool} tertiary - Define the component on the tertiary settings (style)
+ * @param {bool} disabled - Define if the component is disabled or not 
  *
- * TODO update doc
 */
 const Button = ({
   route,

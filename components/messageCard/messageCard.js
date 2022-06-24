@@ -16,6 +16,17 @@ const LinkWrapper = ({ link, children }) => (
   </>
 );
 
+/**
+ * MessageCard component. This component is custom messageCard.
+ *
+ * @param {string} avatar - Define the avatar next the messageCard.
+ * @param {string} status - Define the status of the user under the avatar on messageCard.
+ * @param {string} message - Define the text of messageCard.
+ * @param {string} name - Define the name of user on messageCard.
+ * @param {string} time - Define the time stamp of the message.
+ * @param {string} link - Define the link of the messageCard
+*/
+
 const MessageCard = ({
   avatar,
   name,

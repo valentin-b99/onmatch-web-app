@@ -3,6 +3,13 @@ import { useState } from 'react';
 import Checkbox from 'components/checkbox/checkbox';
 import style from './FilterCheckbox.module.scss';
 
+/**
+ * FilterCheckBox component. This component is custom filtercheckBox.
+ *
+ * @param {string} list - Define the list of checkbox to display
+ * @param {string} label - Define the label on top of the list of checkbox.
+*/
+
 const FilterCheckbox = ({ list, label, onChange }) => {
 
   const [check, setCheck] = useState(list.map(item => ({

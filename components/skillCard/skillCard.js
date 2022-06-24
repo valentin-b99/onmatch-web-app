@@ -10,6 +10,7 @@ import css from './skillCard.module.scss';
  * @param {string} size - Define the size of the card.
  * @param {string} className - Define the className of the card.
 */
+
 const SkillCard = ({
   img,
   content,

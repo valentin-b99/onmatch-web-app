@@ -11,6 +11,7 @@ import { stringCapitalize } from 'utils/formatTools';
  * @param {string} padding - Define the padding of the card (0 or 9-12 or 12-14 or 15-20 or 28-20 or 28-28)
  * @param {object} children - Define the component to render in the card
  * @param {string} className - Define the additional classNames on the card
+ * @param {string} cursor - Define the cursor style on the card
 */
 const Card = ({
   border,

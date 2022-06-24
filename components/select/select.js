@@ -4,7 +4,11 @@ import { useClickAway } from 'react-use';
 import { Transition } from 'react-transition-group';
 import css from './select.module.scss';
 
-// item is like { value: 'key-of-choose-one', label: 'Choose One' }
+/**
+ * Select component. This component is custom Select.
+ *
+ * @param {string[]} items - Define the value and the label of the Select component.
+ */
 
 const Select = ({ selected, setSelected, items }) => {
   const [isActive, setIsActive] = useState(false);
