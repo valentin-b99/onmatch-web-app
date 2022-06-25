@@ -1,8 +1,9 @@
 import css from './home.module.scss';
+
 import MainCard from 'components/mainCard/mainCard';
 import Button from 'components/button/button';
 
-const Home = ({
+const HomeRecruiter = ({
   firstName,
   lastName,
   city,
@@ -15,19 +16,17 @@ const Home = ({
 }) => (
   <>
     <div className={css.card}>
-      <div className={css.center}>
-        <MainCard
-          firstName={firstName}
-          lastName={lastName}
-          city={city}
-          avatar={avatar}
-          title={title}
-          description={description}
-          details={details}
-          buttonRoute={buttonRoute}
-          skills={skills}
-        />
-      </div>
+      <MainCard
+        firstName={firstName}
+        lastName={lastName}
+        city={city}
+        avatar={avatar}
+        title={title}
+        description={description}
+        details={details}
+        buttonRoute={buttonRoute}
+        skills={skills}
+      />
     </div>
     <div className={css.buttons}>
       <Button background="red" icon="thumb-up" className={css.thumbDown} />
@@ -37,4 +36,4 @@ const Home = ({
   </>
 );
 
-export default Home;
+export default HomeRecruiter;
