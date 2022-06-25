@@ -18,7 +18,7 @@ const FORMULE_DESCRIPTION_MAPPING = {
   diamant: '6 mois de CVThèque + annonces boostées !',
 };
 
-describe('Test the props of standard OnMatchSubcriptionCard', () => {
+describe('Test the props of standard OnMatchSubscriptionCard', () => {
   it('Should have "OnMatch" + bold formula as title.', () => {
     mount(<OnMatchSubscriptionCard formule="standard"/>);
     cy.get('span[class*="_title_"]').contains(`OnMatch ${FORMULE_NAME_MAPPING.standard}`);
@@ -38,7 +38,7 @@ describe('Test the props of standard OnMatchSubcriptionCard', () => {
   });
 });
 
-describe('Test the props of blue OnMatchSubcriptionCard', () => {
+describe('Test the props of blue OnMatchSubscriptionCard', () => {
   it('Should have "OnMatch" + bold formula as title.', () => {
     mount(<OnMatchSubscriptionCard formule="blue"/>);
     cy.get('span[class*="_title_"]').contains(`OnMatch ${FORMULE_NAME_MAPPING.blue}`);
@@ -58,7 +58,7 @@ describe('Test the props of blue OnMatchSubcriptionCard', () => {
   });
 });
 
-describe('Test the props of diamant OnMatchSubcriptionCard', () => {
+describe('Test the props of diamant OnMatchSubscriptionCard', () => {
   it('Should have "OnMatch" + bold formula as title.', () => {
     mount(<OnMatchSubscriptionCard formule="diamant"/>);
     cy.get('span[class*="_title_"]').contains(`OnMatch ${FORMULE_NAME_MAPPING.diamant}`);

@@ -1,8 +1,8 @@
-import RecruiterHome from 'components/pages/recruiter/home/home';
 import JobSeekerHome from 'components/pages/job-seeker/home/home';
+import RecruiterHome from 'components/pages/recruiter/home/home';
 import Base from 'components/layouts/Base/Base';
 
-const HomePage = ({ isRecruiter=true }) => (
+const HomePage = ({ isRecruiter=false }) => (
   <Base
     sidebarContent="3 personnes ont postulées pour vos offres. Découvrez-les !"
     topbarContent={<h3>Home</h3>}
@@ -17,12 +17,12 @@ const HomePage = ({ isRecruiter=true }) => (
           avatar="https://i.imgur.com/fttbGKi.png"
           title="Développeur Web"
           description="
-          Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
-          espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.
             Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
-          espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.
-            Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
-          espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature."      
+            espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.
+              Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
+            espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.
+              Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
+            espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature."      
           details={[
             {
               id: 1,
@@ -60,7 +60,7 @@ const HomePage = ({ isRecruiter=true }) => (
           ]}
           buttonRoute="#"
         />
-      ) : ( 
+      ) : (
         <JobSeekerHome 
           isRecruiter
           companyName="AVISTO"
@@ -68,12 +68,12 @@ const HomePage = ({ isRecruiter=true }) => (
           avatar="https://www.avisto.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg"
           title="Développeur web full Stack"
           description="
-            Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
-          espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.
-            Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
-          espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.
-            Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
-          espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature."
+              Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
+            espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.
+              Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
+            espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.
+              Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
+            espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature."
           details={[
             {
               id: 1,
@@ -104,7 +104,7 @@ const HomePage = ({ isRecruiter=true }) => (
           skills={[
             {
               id: 1,
-              icon: 'https://imgur.com/a/L6v5Mry',
+              icon: 'https://imgur.com/a/sqdkUV7',
               title: 'React',
             },
             {

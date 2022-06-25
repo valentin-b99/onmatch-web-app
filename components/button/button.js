@@ -2,20 +2,21 @@ import Link from 'next/link';
 import css from './button.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
 
-const ButtonWrapper = ({ route, children, className }) => (
+const ButtonWrapper = ({ route, children, className, onClick }) => (
   route ? (
     <Link href={route}>
       <a className={className}>
         {children}
       </a>
     </Link>
-  ) : <button type="button" className={className}>{children}</button>
+  ) : <button type="button" onClick={onClick} className={className}>{children}</button>
 );
 
 /**
  * Button component. This component is custom button.
  *
  * @param {string} route - Define the link linked to button's component.
+ * @param {string} onClick - Define the function linked to button's component.
  * @param {string} className - Define the className of button's component (one can be pass to component).
  * @param {string} border - Define the color of border (black or blue or blueLight).
  * @param {string} icon - Define the omi icon.
@@ -32,6 +33,7 @@ const ButtonWrapper = ({ route, children, className }) => (
 */
 const Button = ({
   route,
+  onClick,
   className = '',
   border,
   icon,
@@ -47,6 +49,7 @@ const Button = ({
 }) => (
   <ButtonWrapper
     route={route}
+    onClick={onClick}
     className={[
       className,
       css.button,
