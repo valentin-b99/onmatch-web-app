@@ -18,7 +18,7 @@ const FORMULE_DESCRIPTION_MAPPING = {
   diamant: '6 mois de CVThèque + annonces boostées !',
 };
 
-describe('Test the props of standard onMatchSubscriptionCard', () => {
+describe('Test the props of standard OnMatchSubscriptionCard', () => {
   it('Should have "OnMatch" + bold formula as title.', () => {
     mount(<OnMatchSubscriptionCard formule="standard"/>);
     cy.get('span[class*="_title_"]').contains(`OnMatch ${FORMULE_NAME_MAPPING.standard}`);

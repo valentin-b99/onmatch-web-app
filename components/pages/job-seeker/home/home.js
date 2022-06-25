@@ -1,9 +1,9 @@
-import MainCard from 'components/mainCard/mainCard';
 import css from './home.module.scss';
 
+import MainCard from 'components/mainCard/mainCard';
 import Button from 'components/button/button';
 
-const Home = ({
+const HomeJobSeeker = ({
   isRecruiter,
   companyName,
   city,
@@ -40,4 +40,4 @@ const Home = ({
   </>
 );
 
-export default Home;
+export default HomeJobSeeker;
