@@ -96,7 +96,7 @@ const Applications = ({
                 subtitle={skill.subtitle}
               />
             ))}
-            {skills.length > 4 && <SkillCard content={`+${skills.length - 4}`} size="small" className={css.skill} />}
+            {skills.length > 4 && <SkillCard content={`+${skills.length - 4}`} className={css.skill} />}
             {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
           </div>
         </div>
