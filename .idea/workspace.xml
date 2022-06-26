@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="74400097-fcfc-495c-bec4-b8979fb1038d" name="Changes" comment="hotfix: card bg">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/offerCard/offerCard.js" beforeDir="false" afterPath="$PROJECT_DIR$/components/offerCard/offerCard.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/pages/applications/sidebarContent.js" beforeDir="false" afterPath="$PROJECT_DIR$/components/pages/applications/sidebarContent.js" afterDir="false" />
+    <list default="true" id="74400097-fcfc-495c-bec4-b8979fb1038d" name="Changes" comment="fix(DEV-187): feedback not fixed by nico">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,7 +70,7 @@
       <workItem from="1651669652509" duration="599000" />
       <workItem from="1654083038998" duration="37000" />
       <workItem from="1654265971122" duration="1710000" />
-      <workItem from="1656230186731" duration="347000" />
+      <workItem from="1656230186731" duration="535000" />
     </task>
     <task id="LOCAL-00001" summary="improvement(package + gitignore): update cypress dependency">
       <created>1651660801200</created>
@@ -95,7 +93,14 @@
       <option name="project" value="LOCAL" />
       <updated>1651664714166</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="fix(DEV-187): feedback not fixed by nico">
+      <created>1656230566438</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1656230566438</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -116,6 +121,7 @@
     <MESSAGE value="improvement(package + gitignore): update cypress dependency" />
     <MESSAGE value="task(DEV-157): messageBubble.test.js" />
     <MESSAGE value="hotfix: card bg" />
-    <option name="LAST_COMMIT_MESSAGE" value="hotfix: card bg" />
+    <MESSAGE value="fix(DEV-187): feedback not fixed by nico" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix(DEV-187): feedback not fixed by nico" />
   </component>
 </project>
