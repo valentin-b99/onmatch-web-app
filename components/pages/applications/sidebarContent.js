@@ -3,26 +3,23 @@ import OfferCard from 'components/offerCard/offerCard';
 /**
  * Candidature page's component.
  *
- * @param {Object[]} offers - Define the list of offersCard avaible in the sidebar content
+ * @param {Object[]} offers - Define the list of offersCard available in the sidebar content
 */
 
 const SidebarContent = ({
   offers = [],
 }) => (
-  <>
-    {offers.map(offer => (
-      <OfferCard
-        key={offer.id}
-        logo={offer.logo}
-        status={offer.status}
-        time={offer.time}
-        title={offer.title}
-        route={offer.route}
-        className="spacing"
-        backgroundHover="GreyExtraLightHoverDarken"
-      />
-    ))}
-  </>
+  offers.map(offer => (
+    <OfferCard
+      key={offer.id}
+      logo={offer.logo}
+      status={offer.status}
+      time={offer.time}
+      title={offer.title}
+      route={offer.route}
+      className="spacing"
+    />
+  ))
 );
 
 export default SidebarContent;

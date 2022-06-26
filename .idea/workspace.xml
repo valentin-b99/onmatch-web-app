@@ -5,10 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="74400097-fcfc-495c-bec4-b8979fb1038d" name="Changes" comment="hotfix: card bg">
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/onMatchSubcriptionCard/onMatchSubcriptionCard.js" beforeDir="false" afterPath="$PROJECT_DIR$/components/onMatchSubscriptionCard/onMatchSubscriptionCard.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/onMatchSubcriptionCard/onMatchSubcriptionCard.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/components/onMatchSubscriptionCard/onMatchSubscriptionCard.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/doc/components/OnMatchSubcriptionCard/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/pages/doc/components/OnMatchSubcriptionCard/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/offerCard/offerCard.js" beforeDir="false" afterPath="$PROJECT_DIR$/components/offerCard/offerCard.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/pages/applications/sidebarContent.js" beforeDir="false" afterPath="$PROJECT_DIR$/components/pages/applications/sidebarContent.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,6 +27,7 @@
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectId" id="28FCTr7zCDsz0N0gS4nK5J2P9UA" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -72,6 +72,7 @@
       <workItem from="1651669652509" duration="599000" />
       <workItem from="1654083038998" duration="37000" />
       <workItem from="1654265971122" duration="1710000" />
+      <workItem from="1656230186731" duration="347000" />
     </task>
     <task id="LOCAL-00001" summary="improvement(package + gitignore): update cypress dependency">
       <created>1651660801200</created>
