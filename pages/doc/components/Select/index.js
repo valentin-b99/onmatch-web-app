@@ -37,7 +37,9 @@ const SelectDoc = () => {
       <div style={{ width: 400, marginRight: '20px' }}>
         <Select selected={selected} setSelected={setSelected} items={items} />
       </div>
-      <div style={{ width: 400, marginRight: '20px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', width: 400, marginRight: '20px' }}>
+        <Select selected={selected2} setSelected={setSelected2} items={items2} />
+        <Select selected={selected2} setSelected={setSelected2} items={items2} />
         <Select selected={selected2} setSelected={setSelected2} items={items2} />
       </div>
     </div>
