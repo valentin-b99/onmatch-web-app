@@ -46,4 +46,4 @@ cypress/downloads
 cypress/screenshots
 cypress/videos
 
-.idea
+.idea/

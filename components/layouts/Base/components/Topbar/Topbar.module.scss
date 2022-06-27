@@ -4,7 +4,7 @@
   position: fixed;
   top: 0;
   left: $sideBarWidth;
-  width: 100%;
+  width: calc(100% - $sideBarWidth);
   height: $topBarHeight;
   background-color: $colorWhite;
   padding: 20px 35px;
