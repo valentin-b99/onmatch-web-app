@@ -31,30 +31,35 @@ const OfferCard = ({
   time,
   title,
   route,
+  className,
+  backgroundHover,
 }) => {
   // Todo: use translation system
   const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre expirée';
 
   return (
     <LinkWrapper route={route}>
-      <div className={css.offerCard}>
-        <Card padding="12-14" shadow="lighter">
-          <div className={css.offerCardHeader}>
-            <div className={css.offerCardTitle}>
-              {title}
-            </div>
-            <div className={css[`status${stringCapitalize(status)}`]}>
-              {statusText}
-            </div>
+      <Card 
+        padding="12-14" 
+        shadow="lighter" 
+        className={`${css.offerCard} ${css[`${className}`]}`} 
+        backgroundHover={backgroundHover}
+      >
+        <div className={css.offerCardHeader}>
+          <div className={css.offerCardTitle}>
+            {title}
           </div>
-          <div className={css.offerCardLogo}>
-            <img src={logo} alt="logo" />
+          <div className={css[`status${stringCapitalize(status)}`]}>
+            {statusText}
           </div>
-          <div className={css.offerCardTime}>
-            {time}
-          </div>
-        </Card>
-      </div>
+        </div>
+        <div className={css.offerCardLogo}>
+          <img src={logo} alt="logo" />
+        </div>
+        <div className={css.offerCardTime}>
+          {time}
+        </div>
+      </Card>
     </LinkWrapper>
   );
 };
