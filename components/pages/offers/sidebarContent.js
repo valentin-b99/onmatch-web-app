@@ -9,20 +9,18 @@ import OfferCard from 'components/offerCard/offerCard';
 const SidebarContent = ({
   offers = [],
 }) => (
-  <>
-    {offers.map(offer => (
-      <OfferCard
-        key={offer.id}
-        logo={offer.logo}
-        status={offer.status}
-        time={offer.time}
-        title={offer.title}
-        route={offer.route}
-        className="spacing"
-        backgroundHover="GreyExtraLightHoverDarken"
-      />
-    ))}
-  </>
+  offers.map(offer => (
+    <OfferCard
+      key={offer.id}
+      logo={offer.logo}
+      status={offer.status}
+      time={offer.time}
+      title={offer.title}
+      route={offer.route}
+      className="spacing"
+      backgroundHover="GreyExtraLightHoverDarken"
+    />
+  ))
 );
 
 export default SidebarContent;
