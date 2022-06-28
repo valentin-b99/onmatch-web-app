@@ -8,7 +8,7 @@ import { hexToRgb } from 'utils/formatTools';
 
 const DEFAULT_PROPS = {
   id: 1,
-  logo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
+  avatar: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
   status: 'new',
   time: 'il y a 48 minutes',
   title: 'Développeur web fullstack',
@@ -92,8 +92,8 @@ describe('Tests the default props of Offers page', () => {
   describe('Tests of avatar', () => {
     it('Should have an rounded image', () => {
       mount(<OffersPage {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_profile_"] > img')
-        .should('have.attr', 'src', DEFAULT_PROPS.logo)
+      cy.get('div[class*="_avatar_"] > img')
+        .should('have.attr', 'src', DEFAULT_PROPS.avatar)
         .should('have.css', 'border-radius', '50%');
     });
   });
@@ -151,6 +151,53 @@ describe('Tests the default props of Offers page', () => {
       cy.get('div[class*="_description_"]')
         .should('have.css', 'font-size', '18px')
         .should('have.css', 'color', hexToRgb(Style.colorGreyMiddle));
+    });
+  });
+
+  describe('Tests of offers', () => {
+    describe('Tests of text', () => {
+      it('Should have text', () => {
+        mount(<OffersPage {...DEFAULT_PROPS}/>);
+        cy.get('div[class*="_offer_"] > div[class*="_text_"]')
+          .contains(DEFAULT_PROPS.details[0].text);
+      });
+
+      it('Should be bolder and of size 18px', () => {
+        mount(<OffersPage {...DEFAULT_PROPS}/>);
+        cy.get('div[class*="_offer_"] > div[class*="_text_"]')
+          .should('have.css', 'font-size', '18px')
+          .should('have.css', 'font-weight', '700');
+      });
+    });
+
+    describe('Tests of select', () => {
+      it('Should have text', () => {
+        mount(<OffersPage {...DEFAULT_PROPS}/>);
+        cy.get('div[class*="_dropdown_"] > div[class*="_dropdownBtn_"]')
+          .contains('Select');
+      });
+
+      it('Should have a padding of 15px 20px', () => {
+        mount(<OffersPage {...DEFAULT_PROPS}/>);
+        cy.get('div[class*="_dropdown_"] > div[class*="_dropdownBtn_"]')
+          .should('have.css', 'padding', '15px 20px');
+      });
+
+      it('Should have a white background', () => {
+        mount(<OffersPage {...DEFAULT_PROPS}/>);
+        cy.get('div[class*="_dropdown_"] > div[class*="_dropdownBtn_"]')
+          .should('have.css', 'background-color', hexToRgb(Style.colorWhite));
+      });
+
+      describe('Tests of select list', () => {
+        it('Should have a list of labels to select', () => {
+          mount(<OffersPage {...DEFAULT_PROPS}/>);
+          DEFAULT_PROPS.details[0].content.forEach(content => {
+            cy.get('div[class*="_dropdownContent_"] > div[class*="_dropdownItem_"]')
+              .contains(content.label);
+          });
+        });
+      });
     });
   });
 
