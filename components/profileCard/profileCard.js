@@ -34,7 +34,7 @@ const ProfileCard = ({
   skills = [],
 }) => (
   <LinkWrapper username={username}>
-    <Card padding="15-20" shadow="lighter">
+    <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
       <div className={css.profileCard}>
         <Avatar src={avatar} name={name} size="small" />
         <div className={css.contentWrapper}>
