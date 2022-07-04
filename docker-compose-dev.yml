@@ -23,10 +23,10 @@ services:
       - "traefik.http.routers.panel-dev.middlewares=dev-auth"
     env_file:
       - .env
-    volumes:
-      - .:/src
-      - /src/node_modules
-      - /src/.next
+#    volumes:
+#      - .:/src
+#      - /src/node_modules
+#      - /src/.next
 
 networks:
   traefik:
