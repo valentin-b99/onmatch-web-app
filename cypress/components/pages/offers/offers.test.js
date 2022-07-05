@@ -2,13 +2,14 @@ import React from 'react';
 import { mount } from '@cypress/react';
 
 import OffersPage from 'components/pages/offers/offers';
+import TopbarContent from 'components/pages/offers/topbarContent';
 
 import Style from 'styles/_variables.module.scss';
 import { hexToRgb } from 'utils/formatTools';
 
 const DEFAULT_PROPS = {
   id: 1,
-  avatar: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
+  logo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
   status: 'new',
   time: 'il y a 48 minutes',
   title: 'Développeur web fullstack',
@@ -88,12 +89,36 @@ const DEFAULT_PROPS = {
   ],
 };
 
+
+describe('Test the topbar of Offers page', () => {
+  it('Should have the logo of the company', () => {
+    mount(<TopbarContent {...DEFAULT_PROPS}/>);
+    cy.get('div[class*="_content_"] > img')
+      .should('have.attr', 'alt', 'logo')
+      .should('have.attr', 'src', DEFAULT_PROPS.logo);
+  });
+
+  it('Should have the name of the company', () => {
+    mount(<TopbarContent {...DEFAULT_PROPS}/>);
+    cy.get('div[class*="_content_"] > div[class*="_title_"]')
+      .contains(DEFAULT_PROPS.title);
+  });
+
+  it('Should have a blue button', () => {
+    mount(<TopbarContent {...DEFAULT_PROPS}/>);
+    cy.get('div[class*="_wrapper_"] > button[class*="_button_"]')
+      .should('have.css', 'background-color', hexToRgb(Style.colorBlue))
+      .contains('Créer une nouvelle offre');
+  });
+});
+
 describe('Tests the default props of Offers page', () => {
   describe('Tests of avatar', () => {
     it('Should have an rounded image', () => {
-      mount(<OffersPage {...DEFAULT_PROPS}/>);
+      mount(<OffersPage {...DEFAULT_PROPS} avatar={DEFAULT_PROPS.logo}/>);
       cy.get('div[class*="_avatar_"] > img')
-        .should('have.attr', 'src', DEFAULT_PROPS.avatar)
+        .should('have.attr', 'alt', DEFAULT_PROPS.companyName)
+        .should('have.attr', 'src', DEFAULT_PROPS.logo)
         .should('have.css', 'border-radius', '50%');
     });
   });
