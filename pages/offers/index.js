@@ -264,7 +264,7 @@ const Offers = ({ offers = OFFERS }) => (
   <Base
     sidebarContent={<SidebarContent offers={offers}/>}
     topbarContent={<TopbarContent title={offers[0].title} logo={offers[0].logo}/>} 
-    title="Applications" 
+    title="Offers" 
   >
     <OffersPage 
       companyName={offers[0].companyName}
