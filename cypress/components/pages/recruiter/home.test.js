@@ -206,8 +206,8 @@ describe('Tests the default props of Home page', () => {
       it('Should be medium', () => {
         mount(<Home {...DEFAULT_PROPS}/>);
         cy.get('button[class*="_thumbDown_"]')
-          .should('have.css', 'width', '84px')
-          .should('have.css', 'height', '84px');
+          .should('have.css', 'width', '64px')
+          .should('have.css', 'height', '64px');
       });
     });
 
@@ -220,8 +220,8 @@ describe('Tests the default props of Home page', () => {
       it('Should be small', () => {
         mount(<Home {...DEFAULT_PROPS}/>);
         cy.get('button[class*="_bgWhite_"]')
-          .should('have.css', 'width', '56px')
-          .should('have.css', 'height', '56px');
+          .should('have.css', 'width', '42px')
+          .should('have.css', 'height', '42px');
       });
     });
 
@@ -234,8 +234,8 @@ describe('Tests the default props of Home page', () => {
       it('Should be medium', () => {
         mount(<Home {...DEFAULT_PROPS}/>);
         cy.get('button[class*="_bgGreen_"]')
-          .should('have.css', 'width', '84px')
-          .should('have.css', 'height', '84px');
+          .should('have.css', 'width', '64px')
+          .should('have.css', 'height', '64px');
       });
     });
   });
