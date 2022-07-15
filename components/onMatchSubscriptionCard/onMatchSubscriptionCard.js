@@ -28,7 +28,7 @@ const OnMatchSubscriptionCard = ({ formule }) => (
   <Card
     border={FORMULE_BORDER_MAPPING[formule]}
     shadow="lighter"
-    padding="15-20"
+    padding="15-20" backgroundHover="GreyExtraLightHoverDarken"
   >
     <div className={css.title}>
       <span className={css.title}>
