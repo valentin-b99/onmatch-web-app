@@ -16,8 +16,6 @@
     align-items: center;
     cursor: pointer;
     justify-content: space-between;
-    text-overflow: ellipsis;
-    overflow: hidden;
   }
 
   .dropdownContentWrapper {
@@ -32,10 +30,6 @@
     transition: opacity 0.25s ease-out, transform 0.25s ease-out;
     z-index: -1;
     overflow: hidden;
-
-    &.spacing {
-      position: relative;
-    }
 
     &.entering {
       opacity: 0;

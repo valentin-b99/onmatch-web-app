@@ -24,7 +24,6 @@ const LinkWrapper = ({ route, children }) => (
  * @param {string} time - Define the time of the offer.
  * @param {string} title - Define the title of the offer.
  * @param {string} route - Define the route of the offer.
- * @param {string} className - Define more class on the component
 */
 const OfferCard = ({
   logo,
@@ -33,17 +32,18 @@ const OfferCard = ({
   title,
   route,
   className,
+  backgroundHover,
 }) => {
   // Todo: use translation system
   const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre expirée';
 
   return (
     <LinkWrapper route={route}>
-      <Card
-        padding="12-14"
-        shadow="lighter"
-        className={`${css.offerCard} ${className}`}
-        backgroundHover="GreyExtraLightHoverDarken"
+      <Card 
+        padding="12-14" 
+        shadow="lighter" 
+        className={`${css.offerCard} ${css[`${className}`]}`} 
+        backgroundHover={backgroundHover}
       >
         <div className={css.offerCardHeader}>
           <div className={css.offerCardTitle}>
