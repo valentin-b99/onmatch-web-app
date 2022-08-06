@@ -23,15 +23,13 @@ const FORMULE_DESCRIPTION_MAPPING = {
  * OnMatchSubscriptionCard component. This component is the card leading to subscription process.
  *
  * @param {string} border - Define the formule of the subscription (standard/blue/diamant)
- * @param {string} padding - Define the padding of the card (0 or 9-12 or 12-14 or 15-20 or 28-20 or 28-28)
- * @param {string} shadow - Define the shadow of the card (lighter or light or strong)
  * 
 */
 const OnMatchSubscriptionCard = ({ formule }) => (
   <Card
     border={FORMULE_BORDER_MAPPING[formule]}
     shadow="lighter"
-    padding="15-20"
+    padding="15-20" backgroundHover="GreyExtraLightHoverDarken"
   >
     <div className={css.title}>
       <span className={css.title}>

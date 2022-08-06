@@ -9,6 +9,7 @@ import css from './checkbox.module.scss';
  * @param {string} name - Define the name of the checkbox
  * @param {bool} checked - Define if the checkBox is checked or not
  * @param {bool} disabled - Define if the checkBox is disabled or not
+ * @param {event} onChange - Define event management on Change
  * @param {string} className - Define the additional classNames on the checkBox
 */
 

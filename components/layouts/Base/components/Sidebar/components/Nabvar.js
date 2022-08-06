@@ -18,6 +18,12 @@ const TYPE_MAPPING = {
   },
 };
 
+/**
+ * Navbar component. This component is custom label.
+ *
+ * @param {string} type - Define the map of pages. (jobSeeker / recruiter)
+ * @param {int} messagesCount - Define the number of messages in waiting.
+*/
 const Navbar = ({ type, messagesCount }) => {
   const router = useRouter();
 

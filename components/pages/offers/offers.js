@@ -11,14 +11,11 @@ import css from './offers.module.scss';
 /**
  * Candidature page's component.
  *
- * @param {string} name - Define the name of the company of the job application.
- * @param {string} localisation - Define the localisation of the job application.
- * @param {string} distance - Define the distance of the job application.
+ * @param {string} companyName - Define the name of the company of the job application.
+ * @param {string} city - Define the localisation of the job application.
  * @param {string} avatar - Define the link of the image of the company avatar.
- * @param {string} avatarBorder - Define the blue border on avatar.
- * @param {string} skillsText - Define the text above the skills.
- * @param {string} offerTitle - Define the name of the offer for which the user is applying.
- * @param {string} offerDesc - Define the description of the offer for which the user is applying.
+ * @param {string} title - Define the name of the offer for which the user is applying.
+ * @param {string} description - Define the description of the offer for which the user is applying.
  * @param {Array} skills - Define the skills image of the user.
  * @param {Array} offers - Define the informations of the job offer.
  * 
@@ -28,9 +25,9 @@ const OffersPage = ({
   companyName,
   city,
   avatar,
-  skills = [],
   title,
   description,
+  skills = [],
   details = [],
 }) => {
   const [selected, setSelected] = useState('Select');

@@ -31,7 +31,7 @@ const Card = ({
     } ${
       css[`bg${stringCapitalize(background)}`]
     } ${
-      backgroundHover ? css[`bgHover${stringCapitalize(backgroundHover)}`] : ''
+      backgroundHover ? css[`bg${stringCapitalize(backgroundHover)}`] : ''
     } ${
       css[`padding-${padding}`]
     } ${

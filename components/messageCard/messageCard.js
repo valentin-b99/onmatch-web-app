@@ -37,7 +37,7 @@ const MessageCard = ({
 }) => (
   <LinkWrapper link={link}>
     <div className={css.messageCard}>
-      <Card padding="15-20" shadow="lighter">
+      <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
         <div className={css.avatarMessage}>
           <div className={css.avatar}>
             <Avatar src={avatar} name={name} status={status} size="small" />

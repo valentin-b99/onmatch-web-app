@@ -22,10 +22,10 @@ services:
       - "traefik.http.routers.panel-prod.tls=true"
     env_file:
       - .env
-    volumes:
-      - .:/src
-      - /src/node_modules
-      - /src/.next
+#    volumes:
+#      - .:/src
+#      - /src/node_modules
+#      - /src/.next
 
 networks:
   traefik:
