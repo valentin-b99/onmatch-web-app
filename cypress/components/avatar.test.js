@@ -97,23 +97,27 @@ describe('Test the status prop of Avatar component', () => {
 describe('Test the handleEdit prop of Avatar component', () => {
   it('Should have an edit button with pen icon', () => {
     mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit={() => {}} />);
-    cy.get('div[class*="_avatar_"] > button[type="button"][class*="_edit_"]').invoke('outerWidth').should('eq', 30);
-    cy.get('div[class*="_avatar_"] > button[type="button"][class*="_edit_"]').invoke('outerHeight').should('eq', 30);
-    cy.get('div[class*="_avatar_"] > button[type="button"][class*="_edit_"]')
+    cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]')
+      .invoke('outerWidth')
+      .should('eq', 30);
+    cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]')
+      .invoke('outerHeight')
+      .should('eq', 30);
+    cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]')
       .should('have.css', 'background-color', hexToRgb(Style.colorWhite))
       .should('have.css', 'top', '10px')
       .should('have.css', 'right', '0px')
       .should('have.css', 'border-radius', '50%');
-    cy.get('div[class*="_avatar_"] > button[type="button"][class*="_edit_"]').children('i')
+    cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]').children('i')
       .should('have.class', 'omi-pen');
   });
 
   it('Should have different background on hover', () => {
     mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit={() => {}} />);
 
-    cy.get('div[class*="_avatar_"] > button[type="button"][class*="_edit_"]').realHover();
+    cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]').realHover();
     cy.wait(500);
-    cy.get('div[class*="_avatar_"] > button[type="button"][class*="_edit_"]')
+    cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]')
       .should('have.css', 'background-color', hexToRgb(Style.colorGreyLight));
   });
 
@@ -122,7 +126,7 @@ describe('Test the handleEdit prop of Avatar component', () => {
 
     mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit={handleClick} />);
 
-    cy.get('div[class*="_avatar_"] > button[type="button"][class*="_edit_"]').click()
+    cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]').click()
       .then(() => expect(handleClick).to.be.called);
   });
 });

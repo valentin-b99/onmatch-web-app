@@ -1,5 +1,19 @@
 import css from './avatar.module.scss';
 
+const changeAvatar = () => {
+  const input = document.querySelector('input[type=file]');
+  const avatar = document.querySelector('img');
+  const reader = new FileReader;
+  const file = input.files[0];
+  
+  if (file) {
+    reader.readAsDataURL(file);
+  }
+  reader.onloadend = () => {
+    avatar.src = reader.result;
+  };
+};
+
 /**
  * Avatar component.
  *
@@ -18,17 +32,32 @@ const Avatar = ({
   status,
   handleEdit,
 }) => (
-  <div>
-    {size && (
-      <div className={`${css.avatar} ${css[size]}`}>
-        <img src={src} name={name} alt={name}/>
-        {status && <span className={`${css.status} ${css[status]}`} />}
-        {handleEdit && (
-          <button type="button" className={css.edit} onClick={handleEdit}>
-            <i className="omi-pen" />
-          </button>
-        )}
-      </div>
+  <div className={`${css.avatar} ${css[size]}`}>
+    <img 
+      src={src} 
+      name={name} 
+      alt={name}
+    />
+    {handleEdit && (
+      <div className={css.edit}>
+        <button
+          type="button"
+          className={css.button}
+          onClick={handleEdit}
+        >
+          <i className="omi-pen" />
+        </button>
+        <input
+          id="selectedFile"
+          type="file"
+          className={css.input}
+          accept=".jpg, .png, .jpeg, .webm, .svn" 
+          onChange={changeAvatar}
+        />
+      </div>  
+    )}
+    {status && (
+      <span className={`${css.status} ${css[status]}`} />
     )}
   </div>
 );

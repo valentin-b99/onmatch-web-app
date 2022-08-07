@@ -1,5 +1,10 @@
 import Avatar from 'components/avatar/avatar';
 
+const handleEdit = () => {
+  var input = document.getElementById('selectedFile');
+  input.click();
+};
+
 const DocAvatar = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
@@ -66,7 +71,7 @@ const DocAvatar = () => (
         src="https://i.imgur.com/fttbGKi.png"
         name="Julien Leclerc"
         size="large"
-        handleEdit={() => console.log('TODO')}
+        handleEdit={handleEdit}
       />
     </div>
   </div>

@@ -50,21 +50,27 @@
   }
 
   .edit {
-    position: absolute;
-    top: 10px;
-    right: 0;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: none;
-    background-color: $colorWhite;
-    color: $colorBlue;
-    cursor: pointer;
+    .button {
+      position: absolute;
+      top: 10px;
+      right: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background-color: $colorWhite;
+      color: $colorBlue;
+      cursor: pointer;
 
-    transition: background-color 0.25s ease-out;
+      transition: background-color 0.25s ease-out;
 
-    &:hover {
-      background-color: $colorGreyLight;
+      &:hover {
+        background-color: $colorGreyLight;
+      }
+    }
+
+    .input {
+      display: none;
     }
   }
 }
