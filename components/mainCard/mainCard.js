@@ -18,8 +18,15 @@ import css from './mainCard.module.scss';
  * @param {string} description - Define the description to show on card.
  * @param {string} buttonRoute - Define link which button redirect on click.
  * @param {string} className - Define the additional classNames on the card
- * @param {Object[]} details - Define informations on job displayed as label.
- * @param {Object[]} skills - Define the skills image of the user.
+ * @param {Object[]} details - Define informations details on job displayed as label. 
+ * @param {number} detail.id - Define detail's id for map display's key.
+ * @param {string} detail.text - Define information's context.
+ * @param {string} detail.label - Define information displayed as label.
+ * @param {Object[]} skills - Define the skills' image.
+ * @param {number} skill.id - Define skill's id for map display's key.
+ * @param {string} skill.icon - Define the skill's icon.
+ * @param {string} skill.title - Define the skill's title.
+ * @param {string} skill.subtitle - Define details related to skill's mastery degree. (acquired or needed)
  * @param {boolean} isRecruiter - Define the mainCard content (offer's informations) else it is job Seeker.
  *
 */

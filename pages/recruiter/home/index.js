@@ -8,15 +8,34 @@ const HomePage = () => (
     title="Home"
   >
     <Home 
-      username="andrew-jacobi"
-      name="Andrew Jacobi"
-      localisation="Marseille"
+      firstName="Andrew"
+      lastName="Jacobi"
+      city="Marseille"
       avatar="https://i.imgur.com/fttbGKi.png"
-      profession="Développeur Web"
-      job="Développeur web full Stack"
-      jobLink="https://fr.wikipedia.org/wiki/D%C3%A9veloppeur_full_stack"
-      resume="https://imgur.com/a/pSOSfGl"
-      skillsText="Les compétences de Andrew"
+      title="Développeur Web"
+      description="Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
+      espaces collaboratifs vous attendent, dans une ambiance apaisée et proche de la nature.
+      Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
+      espaces collaboratifs vous attendent, dans une ambiance apaisée et proche de la nature.
+      Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, 
+      espaces collaboratifs vous attendent, dans une ambiance apaisée et proche de la nature."
+      details={[
+        {
+          id: 1,
+          text: 'École actuelle',
+          label: 'Epitech',
+        },
+        {
+          id: 2,
+          text: 'Société actuelle',
+          label: 'Epitech',
+        },
+        {
+          id: 3,
+          text: "À postulé à l'offre",
+          label: 'Développeur Web Full Stack H/F',
+        },
+      ]}
       skills={[
         {
           id: '1',

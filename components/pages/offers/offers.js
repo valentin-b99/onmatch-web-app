@@ -16,8 +16,18 @@ import css from './offers.module.scss';
  * @param {string} avatar - Define the link of the image of the company avatar.
  * @param {string} title - Define the name of the offer for which the user is applying.
  * @param {string} description - Define the description of the offer for which the user is applying.
- * @param {Array} skills - Define the skills image of the user.
- * @param {Array} offers - Define the informations of the job offer.
+ * @param {Object[]} skills - Define the skills image of the user.
+ * @param {number} skill.id - Define skill's id for map display's key.
+ * @param {string} skill.icon - Define the skill's icon.
+ * @param {string} skill.title - Define the skill's title.
+ * @param {string} skill.subtitle - Define details related to skill's mastery degree. (acquired or needed)
+ * @param {Object[]} offers - Define the informations of the job offer.
+ * @param {number} offer.id - Define a key id for each offer of the list.
+ * @param {string} offer.logo - Define each offers' logo.
+ * @param {string} offer.status - Define each offers' status (new, current, expired).
+ * @param {string} offer.time - Define each offers' time since publication.
+ * @param {string} offer.title - Define each offer' title.
+ * @param {string} offer.route - Define each offers' link leading to more detailed display of it.
  * 
 */
 

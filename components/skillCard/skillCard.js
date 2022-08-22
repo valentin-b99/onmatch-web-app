@@ -7,7 +7,7 @@ import css from './skillCard.module.scss';
  * @param {string} content - Define the text inside (replace img)
  * @param {string} title - Define the title of the technologie.
  * @param {string} subtitle - Define the subtitle of the technologie.
- * @param {string} size - Define the size of the card.
+ * @param {string} size - Define the size of the card. (small [28x28]px / large [52x52])
  * @param {string} className - Define the className of the card.
 */
 

@@ -9,6 +9,8 @@ import css from './radio.module.scss';
  * @param {string} value - Define the value of the Radio
  * @param {bool} checked - Define if the Radio is checked or not
  * @param {bool} disabled - Define if the Radio is disabled or not
+ * @param {Function} onChange - Define component behaviour on change event. 
+ * Change value and style of component (turn uncheck to checked)
 */
 
 const Radio = ({ checked, disabled, label, name, onChange, value }) => (

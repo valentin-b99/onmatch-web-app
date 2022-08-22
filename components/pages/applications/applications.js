@@ -16,9 +16,17 @@ import Card from 'components/card/card';
  * @param {string} status - Define the status of the job application ('New' / 'Current' / 'Expired')
  * @param {string} title - Define the offer title the user postulate for.
  * @param {string} description - Define the description of the offer for which the user is applying for.
- * @param {Object[]} skills - Define skills information (id, icon, title).
  * @param {Object[]} details - Define the informations of the job offer (id, text, label).
+ * @param {number} detail.id - Define information id for mapping on display.
+ * @param {string} detail.text - Define information's context.
+ * @param {string} detail.label - Define informations displayed as label.
+ * @param {Object[]} skills - Define skills information (id, icon, title).
+ * @param {string} skill.icon - Define the skill icon.
+ * @param {string} skill.title - Define the skill title.
+ * @param {string} skill.subtitle - Define details related to job-seeker's skill mastery degree.
  * @param {Object[]} questions - Define the informations of the job offer (id, text).
+ * @param {number} question.id - Define question id for indexing, map on display and define question title content.
+ * @param {string} question.text - Define question preview text's content.
  * 
 */
 const Applications = ({

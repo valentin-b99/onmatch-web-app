@@ -6,6 +6,8 @@ import css from './messageInput.module.scss';
  *
  * @param {int} id - Define the id of the messageInput.
  * @param {string} value - Define the text gather from the messageInput.
+ * @param {Function} onChange - Define component behaviour on change event. 
+ * Resize component's display.
 */
 
 const MessageInput = ({
