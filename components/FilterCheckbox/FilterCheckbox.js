@@ -7,7 +7,7 @@ import style from './FilterCheckbox.module.scss';
  * FilterCheckBox component. This component is custom filtercheckBox.
  *
  * @param {string} label - Define the label on top of the list of checkbox.
- * @param {Object} list - Define the list of checkbox to display
+ * @param {Object[]} list - Define the list of checkbox to display
  * @param {number} list.value - Define each checkbox's id
  * @param {string} list.label - Define each checkbox label's content
  * @param {bool} list.isChecked - Define checked state of checkbox, then it's display.
