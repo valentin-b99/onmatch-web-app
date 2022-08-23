@@ -35,7 +35,7 @@ const OfferCard = ({
   backgroundHover,
 }) => {
   // Todo: use translation system
-  const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre Cloturée';
+  const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre cloturée';
 
   return (
     <LinkWrapper route={route}>
