@@ -2,7 +2,7 @@ import React from 'react';
 
 import { mount } from '@cypress/react';
 
-import Home from 'components/pages/recruiter/home/home';
+import Home from 'components/pages/home/homePage';
 
 const DEFAULT_HOME_PROPS = {
   username: 'andrew-jacobi',

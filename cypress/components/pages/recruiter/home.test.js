@@ -1,7 +1,7 @@
 import React from 'react';
 import { mount } from '@cypress/react';
 
-import Home from 'components/pages/recruiter/home/home';
+import Home from 'components/pages/home/homePage';
 
 import Style from 'styles/_variables.module.scss';
 import { hexToRgb } from 'utils/formatTools';
@@ -63,7 +63,7 @@ describe('Tests the default props of Home page', () => {
       cy.get('div[class*="title"]').contains(skill.title);
     });
   });
-  
+
   describe('Tests of avatar', () => {
     it('Should have an rounded image', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
@@ -72,7 +72,7 @@ describe('Tests the default props of Home page', () => {
         .should('have.css', 'border-radius', '50%');
     });
   });
-  
+
   describe('Tests of first and last name', () => {
     it('Should contain the first and last name ', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
