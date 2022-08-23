@@ -23,7 +23,7 @@ const ProfilePageRecruiter = () => {
           src="https://i.imgur.com/fttbGKi.png"
           name="Emilie Rose"
           size="large"
-          handleEdit={() => console.log('TODO')}
+          handleEdit={() => {}}
         />
         <div className={css.userTitle}>
           <h1>Emilie Rose</h1>
