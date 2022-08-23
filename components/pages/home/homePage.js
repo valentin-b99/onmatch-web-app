@@ -1,11 +1,11 @@
 import { useSprings, animated, to as interpolate } from '@react-spring/web';
 import { useDrag } from '@use-gesture/react';
 
+import { useState } from 'react';
 import MainCard from 'components/mainCard/mainCard';
 import Button from 'components/button/button';
 
 import css from './homePage.module.scss';
-import { useState } from 'react';
 
 // TODO
 const OFFERS = [
@@ -174,70 +174,60 @@ const HomePage = () => {
 
     if (!down) {
       if (isActionActiveY === true && my < 0) {
-        api.start(() => {
-          return {
-            x: mx,
-            y: my * 2,
-            rotate: 0,
-            opacity: 0,
-            config: { friction: 50, tension: 500 },
-          };
-        });
+        api.start(() => ({
+          x: mx,
+          y: my * 2,
+          rotate: 0,
+          opacity: 0,
+          config: { friction: 50, tension: 500 },
+        }));
 
         handleSubmitSuperlike();
         return;
       }
       if (isActionActiveY !== true && isActionActiveX !== false) {
-        api.start((i, controller) => {
-          return {
-            x: mx * 3,
-            y: my,
-            rotate: controller.springs?.rotate?.animation?.fromValues?.[0] * 1.75 ?? 0,
-            opacity: 0,
-            config: { friction: 50, tension: 500 },
-          };
-        });
+        api.start((i, controller) => ({
+          x: mx * 3,
+          y: my,
+          rotate: (controller?.springs?.rotate?.animation?.fromValues?.[0] ?? 0) * 1.75 ,
+          opacity: 0,
+          config: { friction: 50, tension: 500 },
+        }));
 
         handleSubmitLike(mx);
         return;
       }
     }
 
-    api.start(() => {
-      return {
-        x: down ? mx : 0,
-        y: down ? my : 0,
-        rotate: down ? mx / 20 : 0,
-        opacity: 1,
-        config: { friction: 50, tension: down ? 800 : 500 },
-      };
-    });
+    api.start(() => ({
+      x: down ? mx : 0,
+      y: down ? my : 0,
+      rotate: down ? mx / 20 : 0,
+      opacity: 1,
+      config: { friction: 50, tension: down ? 800 : 500 },
+    }));
   });
 
   const handleLike = direction => () => {
-    api.start(() => {
-      return {
-        x: 150 * 3 * direction,
-        y: 0,
-        rotate: 15 * direction,
-        opacity: 0,
-        config: { friction: 50, tension: 500 },
-      };
-    });
+    api.start(() => ({
+      x: 150 * 3 * direction,
+      y: 0,
+      rotate: 15 * direction,
+      opacity: 0,
+      config: { friction: 50, tension: 500 },
+    }));
 
     handleSubmitLike(direction);
   };
 
   const handleSuperlike = () => {
-    api.start(() => {
-      return {
-        x: 0,
-        y: -300 * 2,
-        rotate: 0,
-        opacity: 0,
-        config: { friction: 50, tension: 500 },
-      };
-    });
+    api.start(() => ({
+      x: 0,
+      y: -300 * 2,
+      rotate: 0,
+      opacity: 0,
+      config: { friction: 50, tension: 500 },
+    }));
 
     handleSubmitSuperlike();
   };

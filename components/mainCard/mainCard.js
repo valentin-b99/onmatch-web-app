@@ -1,4 +1,4 @@
-import { useSprings, animated, to as interpolate } from '@react-spring/web';
+import { animated } from '@react-spring/web';
 
 import Label from 'components/label/label';
 import Button from 'components/button/button';
