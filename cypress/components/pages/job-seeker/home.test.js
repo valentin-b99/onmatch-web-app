@@ -1,7 +1,7 @@
 import React from 'react';
 import { mount } from '@cypress/react';
 
-import Home from 'components/pages/job-seeker/home/home';
+import Home from 'components/pages/home/homePage';
 
 import Style from 'styles/_variables.module.scss';
 import { hexToRgb } from 'utils/formatTools';
@@ -80,7 +80,7 @@ describe('Tests the default props of Home page', () => {
         .should('have.css', 'border-radius', '50%');
     });
   });
-  
+
   describe('Tests of name of the company', () => {
     it('Should contain a name ', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
