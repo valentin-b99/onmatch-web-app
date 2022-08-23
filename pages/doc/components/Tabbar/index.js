@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import Tabbar from 'components/tabbar/tabbar';
-import Style from './tabbar.module.scss';
+import css from './tabbar.module.scss';
 
 const TabbarDoc = () => {
   const [activeKey, setActiveKey] = useState('title-1');
 
   return (
-    <div className={Style.tabbar}>
+    <div className={css.tabbar}>
       <Tabbar
         tabs={[
           { key: 'title-1', title: (
@@ -27,7 +27,7 @@ const TabbarDoc = () => {
         ]}
         onClick={newKey => setActiveKey(newKey)}
       />
-      <div className={Style.tabbarContent}>
+      <div className={css.tabbarContent}>
         {activeKey === 'title-1' && <div>Mes candidatures</div>}
         {activeKey === 'title-2' && <div>Mes messages</div>}
         {activeKey === 'title-3' && <div>Mon CV</div>}
