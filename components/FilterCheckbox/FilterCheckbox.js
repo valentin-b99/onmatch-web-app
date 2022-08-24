@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Checkbox from 'components/checkbox/checkbox';
 import style from './FilterCheckbox.module.scss';
 
-const FilterCheckbox = ({ list, label, onChange }) => {
+const FilterCheckbox = ({ list = [], label, onChange }) => {
 
   const [check, setCheck] = useState(list.map(item => ({
     value: item.value,

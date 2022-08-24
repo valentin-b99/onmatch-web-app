@@ -72,6 +72,14 @@
   }
 
   .sidebarContent {
+    height: calc(100vh - (
+      $topBarHeight
+      + $sideBarNavBarMarginBottom
+      + $sideBarNavBarWrapperTopPadding
+      + ($sideBarNavBarLinkPadding * 2)
+      + $sideBarNavBarIconHeight
+      + $sideBarNavBarHighlightBorderHeight
+    ));
     padding: 10px;
 
     overflow: hidden visible;

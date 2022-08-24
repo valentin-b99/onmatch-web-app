@@ -6,7 +6,7 @@ import css from './select.module.scss';
 
 // item is like { value: 'key-of-choose-one', label: 'Choose One' }
 
-const Select = ({ selected, setSelected, items }) => {
+const Select = ({ selected, setSelected, items, index = 10 }) => {
   const [isActive, setIsActive] = useState(false);
   const ref = useRef(null);
 
@@ -15,14 +15,14 @@ const Select = ({ selected, setSelected, items }) => {
   });
 
   return (
-    <div className={css.dropdown} ref={ref}>
+    <div className={css.dropdown} style={{ zIndex: index }} ref={ref}>
       <div className={css.dropdownBtn} onClick={() => setIsActive(!isActive)} aria-hidden="true">
-        {selected}
+        {items.find(i => i.value === selected)?.label ?? selected}
         <i className="omi-chevron-down" />
       </div>
       <Transition in={isActive} timeout={{ appear: 0, enter: 0, exit: 250 }}>
         {state => (
-          <div className={`${css.dropdownContentWrapper} ${css[state]} ${isActive ? css.spacing : ''}`}>
+          <div className={`${css.dropdownContentWrapper} ${css[state]}`}>
             <div className={css.dropdownContent}>
               {items.map(item => (
                 <div

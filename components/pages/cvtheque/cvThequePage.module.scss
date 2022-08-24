@@ -1,0 +1,13 @@
+@import '~/styles/_variables.module.scss';
+
+.profileContainer {
+  display: flex;
+  align-content: flex-start;
+  flex-wrap: wrap;
+
+  .profileCard {
+    flex: 1 1 400px;
+    margin: 10px;
+    max-width: 400px;
+  }
+}
