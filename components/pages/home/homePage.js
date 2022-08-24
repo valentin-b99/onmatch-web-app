@@ -130,14 +130,7 @@ const HomePage = ({ isRecruiter, cards }) => {
             >
               <MainCard
                 isRecruiter={isRecruiter}
-                companyName={currentCards[i].companyName}
-                city={currentCards[i].city}
-                avatar={currentCards[i].avatar}
-                title={currentCards[i].title}
-                description={currentCards[i].description}
-                details={currentCards[i].details}
-                buttonRoute={currentCards[i].buttonRoute}
-                skills={currentCards[i].skills}
+                {...currentCards[i]}
                 {...(i === currentCards.length - 1 && {
                   likeOpacity: x.to({
                     range: [80, 350],
