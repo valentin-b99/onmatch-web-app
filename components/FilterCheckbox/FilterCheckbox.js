@@ -16,7 +16,7 @@ import style from './FilterCheckbox.module.scss';
  * Set component's checkbox on opposite state (checked/unchecked).
 */
 
-const FilterCheckbox = ({ list, label, onChange }) => {
+const FilterCheckbox = ({ list = [], label, onChange }) => {
 
   const [check, setCheck] = useState(list.map(item => ({
     value: item.value,
