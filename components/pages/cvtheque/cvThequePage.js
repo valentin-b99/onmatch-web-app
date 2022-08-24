@@ -1,5 +1,5 @@
 import css from './cvThequePage.module.scss';
-import ProfileCard from '../../profileCard/profileCard';
+import ProfileCard from 'components/profileCard/profileCard';
 
 const CvThequePage = ({ profiles = [] }) => (
   <div className={css.profileContainer}>
