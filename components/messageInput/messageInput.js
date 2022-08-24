@@ -1,6 +1,15 @@
 import Textarea from 'components/textarea/textarea';
 import css from './messageInput.module.scss';
 
+/**
+ * MessageInput component. This component is custom messageInput.
+ *
+ * @param {int} id - Define the id of the messageInput.
+ * @param {string} value - Define the text gather from the messageInput.
+ * @param {Function} onChange - Define component behaviour on change event. 
+ * Resize component's display.
+*/
+
 const MessageInput = ({
   id,
   value,

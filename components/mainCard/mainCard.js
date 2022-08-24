@@ -8,7 +8,6 @@ import SkillCard from 'components/skillCard/skillCard';
 
 import css from './mainCard.module.scss';
 
-
 /**
  * MainCard component.
  *
@@ -17,15 +16,23 @@ import css from './mainCard.module.scss';
  * @param {string} companyName - Define the name of the company if isRecruiter is true.
  * @param {string} avatar - Define the link of the image of the user avatar / company logo.
  * @param {string} city - Define the location of the user / company.
- * @param {string} profession - Define the current occupation of the job seeker.
- * @param {string} profession - Define the user's profession.
+ * @param {string} title - Define the title to show on card.
+ * @param {string} description - Define the description to show on card.
  * @param {string} buttonRoute - Define link which button redirect on click.
  * @param {string} className - Define the additional classNames on the card
- * @param {Object[]} skills - Define the skills image of the user.
+ * @param {Object[]} details - Define informations details on job displayed as label. 
+ * @param {number} detail.id - Define detail's id for map display's key.
+ * @param {string} detail.text - Define information's context.
+ * @param {string} detail.label - Define information displayed as label.
+ * @param {Object[]} skills - Define the skills' image.
+ * @param {number} skill.id - Define skill's id for map display's key.
+ * @param {string} skill.icon - Define the skill's icon.
+ * @param {string} skill.title - Define the skill's title.
+ * @param {string} skill.subtitle - Define details related to skill's mastery degree. (acquired or needed)
  * @param {boolean} isRecruiter - Define the mainCard content (offer's informations) else it is job Seeker.
  *
- * TODO update doc
 */
+
 const MainCard = ({
   firstName,
   lastName,

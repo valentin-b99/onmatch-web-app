@@ -15,8 +15,8 @@ const ButtonWrapper = ({ route, children, className, onClick }) => (
 /**
  * Button component. This component is custom button.
  *
+ * @param {Function} onClick - Define the function linked to button's component.
  * @param {string} route - Define the link linked to button's component.
- * @param {string} onClick - Define the function linked to button's component.
  * @param {string} className - Define the className of button's component (one can be pass to component).
  * @param {string} border - Define the color of border (black or blue or blueLight).
  * @param {string} icon - Define the omi icon.
@@ -26,14 +26,14 @@ const ButtonWrapper = ({ route, children, className, onClick }) => (
  * @param {string} color - Define the text color of the button.
  * @param {object} children - Define the component put inside the button (text / icon+text)
  * @param {bool} primary - Define the component on the primary settings (style)
- * @param {bool} secondary - Define the component  on the secondary settings (style)
- * @param {bool} tertiary - Define the component  on the tertiary settings (style)
+ * @param {bool} secondary - Define the component on the secondary settings (style)
+ * @param {bool} tertiary - Define the component on the tertiary settings (style)
+ * @param {bool} disabled - Define if the component is disabled or not 
  *
- * TODO update doc
 */
 const Button = ({
-  route,
   onClick,
+  route,
   className = '',
   border,
   icon,
