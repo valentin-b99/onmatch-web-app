@@ -1,6 +1,15 @@
 import Avatar from 'components/avatar/avatar';
 import css from './messageBubble.module.scss';
 
+/**
+ * MessageBubble component. This component is custom messageBubble.
+ *
+ * @param {string} avatar - Define the avatar next the messageBubble.
+ * @param {string} status - Define the status of the user under the avatar next the messageBubble.
+ * @param {string} message - Define the text of messageBubble.
+ * @param {bool} me - Define the the user (true) of other (false)
+*/
+
 const MessageBubble = ({
   avatar,
   status,
