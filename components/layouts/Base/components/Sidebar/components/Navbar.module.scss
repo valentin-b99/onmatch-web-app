@@ -2,10 +2,10 @@
 
 .navbarContainer {
   position: relative;
-  margin-bottom: 10px;
+  margin-bottom: $sideBarNavBarMarginBottom;
 
   .wrapper {
-    padding: 10px 10px 0 10px;
+    padding: $sideBarNavBarWrapperTopPadding $sideBarNavBarWrapperLateralPadding 0 $sideBarNavBarWrapperLateralPadding;
     font-size: 30px;
     color: $colorDarkGrey;
     display: flex;
@@ -13,7 +13,7 @@
 
     a {
       position: relative;
-      padding: 10px 10px;
+      padding: $sideBarNavBarLinkPadding;
 
       transition: color 0.25s ease-out;
 
@@ -22,12 +22,12 @@
       }
 
       &.active {
-        border-bottom: 3px solid $colorBlue;
+        border-bottom: $sideBarNavBarHighlightBorderHeight solid $colorBlue;
       }
 
       i {
-        width: 35px;
-        height: 35px;
+        width: $sideBarNavBarIconWidth;
+        height: $sideBarNavBarIconHeight;
         display: flex;
         align-items: center;
         justify-content: center;

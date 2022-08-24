@@ -1,0 +1,14 @@
+import css from './cvThequePage.module.scss';
+import ProfileCard from 'components/profileCard/profileCard';
+
+const CvThequePage = ({ profiles = [] }) => (
+  <div className={css.profileContainer}>
+    {profiles.map(profile => (
+      <div key={profile.id} className={css.profileCard}>
+        <ProfileCard {...profile} />
+      </div>
+    ))}
+  </div>
+);
+
+export default CvThequePage;

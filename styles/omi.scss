@@ -1,10 +1,10 @@
 @font-face {
   font-family: OnMatchIcon;
-  src: url('/fonts/OnMatchIcon/OnMatchIcon.eot?wuqjuj');
-  src: url('/fonts/OnMatchIcon/OnMatchIcon.eot?wuqjuj#iefix') format('embedded-opentype'),
-    url('/fonts/OnMatchIcon/OnMatchIcon.ttf?wuqjuj') format('truetype'),
-    url('/fonts/OnMatchIcon/OnMatchIcon.woff?wuqjuj') format('woff'),
-    url('/fonts/OnMatchIcon/OnMatchIcon.svg?wuqjuj#OnMatchIcon') format('svg');
+  src: url('/fonts/OnMatchIcon/OnMatchIcon.eot?xz0omu');
+  src: url('/fonts/OnMatchIcon/OnMatchIcon.eot?xz0omu#iefix') format('embedded-opentype'),
+    url('/fonts/OnMatchIcon/OnMatchIcon.ttf?xz0omu') format('truetype'),
+    url('/fonts/OnMatchIcon/OnMatchIcon.woff?xz0omu') format('woff'),
+    url('/fonts/OnMatchIcon/OnMatchIcon.svg?xz0omu#OnMatchIcon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -79,27 +79,27 @@
 }
 
 .omi-file:before {
-  content: '\e900';
-}
-
-.omi-home:before {
   content: '\e901';
 }
 
-.omi-settings:before {
+.omi-home:before {
   content: '\e902';
 }
 
-.omi-bubble:before {
+.omi-settings:before {
   content: '\e903';
 }
 
-.omi-books:before {
+.omi-bubble:before {
   content: '\e904';
 }
 
-.omi-times:before {
+.omi-books:before {
   content: '\e911';
+}
+
+.omi-times:before {
+  content: '\e91b';
 }
 
 .omi-eye:before {
@@ -132,4 +132,8 @@
 
 .omi-check:before {
   content: '\e91a';
+}
+
+.omi-search:before {
+  content: '\e900';
 }
