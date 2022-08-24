@@ -1,14 +1,16 @@
-import ProfilePage from 'components/pages/profile/profilePage';
 import LayoutBase from 'components/layouts/Base/Base';
-import SidebarProfile from 'components/pages/profile/sideBarprofile';
+import ProfilePageRecruiter from 'components/pages/profile/recruiter/profilePageRecruiter';
+import SidebarProfileRecruiter from 'components/pages/profile/recruiter/sidebarProfileRecruiter';
+import TopbarProfileRecruiter from 'components/pages/profile/recruiter/topbarProfileRecruiter';
 
 const Profile = () => (
   <LayoutBase
-    sidebarContent={<SidebarProfile />}
-    topbarContent={<h3>Profile</h3>}
-    title="Profile"
+    sidebarContent={<SidebarProfileRecruiter />}
+    topbarContent={<TopbarProfileRecruiter />}
+    title="Profil"
+    backToPrevious="/"
   >
-    <ProfilePage />
+    <ProfilePageRecruiter />
   </LayoutBase>
 );
 

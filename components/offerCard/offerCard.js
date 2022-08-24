@@ -35,14 +35,14 @@ const OfferCard = ({
   backgroundHover,
 }) => {
   // Todo: use translation system
-  const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre expirée';
+  const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre cloturée';
 
   return (
     <LinkWrapper route={route}>
-      <Card 
-        padding="12-14" 
-        shadow="lighter" 
-        className={`${css.offerCard} ${css[`${className}`]}`} 
+      <Card
+        padding="12-14"
+        shadow="lighter"
+        className={`${css.offerCard} ${className}`}
         backgroundHover={backgroundHover}
       >
         <div className={css.offerCardHeader}>

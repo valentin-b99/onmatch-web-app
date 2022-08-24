@@ -33,10 +33,10 @@ const DEFAULT_PROPS = [
       + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.',
 
     details: [
-      { 
+      {
         id: 1,
         select: 'Séléction ',
-        text: 'Type de Contrat', 
+        text: 'Type de Contrat',
         content: [
           { value: 'cdd', label: 'CDD' },
           { value: 'cdi', label: 'CDI' },
@@ -46,25 +46,25 @@ const DEFAULT_PROPS = [
       {
         id: 2,
         select: 'Séléction',
-        text: 'Prise de poste', 
+        text: 'Prise de poste',
         content: [{ value: 'immédiate', label: 'Immédiate' }],
       },
       {
         id: 3,
         select: 'Séléction',
-        text: 'Formation', 
+        text: 'Formation',
         content: [{ value: 'bac+3', label: 'BAC+3' }],
       },
       {
         id: 4,
         select: 'Séléction',
-        text: 'Expérience',  
+        text: 'Expérience',
         content: [{ value: 'dev-4y', label: 'Développement: 4ans' }],
-      }, 
+      },
       {
         id: 5,
         select: 'Séléction',
-        text: 'Salaire (en euros)', 
+        text: 'Salaire (en euros)',
         content:
           [
             { value: '25K/30K-annuel', label: '25K/30K-annuel' },
@@ -74,25 +74,25 @@ const DEFAULT_PROPS = [
       },
     ],
     skills: [
-      { 
+      {
         id: '1',
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png',
         title: 'React',
       },
-      { 
+      {
         id: '2',
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
         title: 'PHP' },
-      { 
+      {
         id: '3',
-        icon: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 
+        icon: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg',
         title: 'MySQL',
       },
-      { 
+      {
         id: '4',
-        icon: 'https://imgur.com/a/Nlid85z', 
-        title: 'Git', 
-        subtitle: '(bitbucket)', 
+        icon: 'https://imgur.com/a/Nlid85z',
+        title: 'Git',
+        subtitle: '(bitbucket)',
       },
     ],
   },
@@ -105,11 +105,11 @@ const DEFAULT_PROPS = [
     route: '#/2',
     companyName: 'ORGANILOG',
     city: 'Saint Nazaire',
-    description: 
+    description:
       'La solution de gestion d\'interventions Organilog est une application professionnelle'
-      + 'disponible sur web et mobile.' 
+      + 'disponible sur web et mobile.'
       + 'Organilog révolutionne l\'approche métier des travailleurs itinérants.'
-      + 'Fort d\'un concept moderne, avec une approche d\'évolution constante,' 
+      + 'Fort d\'un concept moderne, avec une approche d\'évolution constante,'
       + 'nous recherchons un·e Développeur·euse PHP, pour favoriser l\'évolution de notre plateforme.'
       + 'Poste à pourvoir soit en télétravail, soit dans nos bureaux près de Saint Nazaire.',
     details: [
@@ -147,23 +147,23 @@ const DEFAULT_PROPS = [
     skills: [
       {
         id: 1,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 
-        title: 'React', 
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png',
+        title: 'React',
       },
       {
         id: 2,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 
-        title: 'PHP', 
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
+        title: 'PHP',
       },
       {
         id: 3,
-        icon: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 
-        title: 'MySQL', 
+        icon: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg',
+        title: 'MySQL',
       },
       {
         id: 4,
-        icon: 'https://cdn.shopify.com/assets/images/logos/shopify-bag.png', 
-        title: 'Shopify', 
+        icon: 'https://cdn.shopify.com/assets/images/logos/shopify-bag.png',
+        title: 'Shopify',
       },
       ['additionnal skills for example'],
       [''],
@@ -210,7 +210,7 @@ const DEFAULT_PROPS = [
     city: 'Lanester',
     avatar: 'https://imgur.com/a/Q7W3IjQ',
     description:
-      'Sous la responsabilité du responsable web' 
+      'Sous la responsabilité du responsable web'
       + 'vous êtes en charge de développer des sites internet,'
       + 'sites vitrine, sites e-commerce ou click and collect.'
       + 'Nous développons des sites notamment sous Wordpress, Woo commerce, Prestashop, Shopify.',
@@ -249,35 +249,35 @@ const DEFAULT_PROPS = [
     skills: [
       {
         id: 1,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 
-        title: 'React', 
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png',
+        title: 'React',
       },
       {
         id: 2,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 
-        title: 'PHP', 
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
+        title: 'PHP',
       },
       {
         id: 3,
-        icon: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 
-        title: 'MySQL', 
+        icon: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg',
+        title: 'MySQL',
       },
       {
         id: 4,
-        icon: 'https://cdn.shopify.com/assets/images/logos/shopify-bag.png', 
-        title: 'Shopify', 
+        icon: 'https://cdn.shopify.com/assets/images/logos/shopify-bag.png',
+        title: 'Shopify',
       },
     ],
   },
 ];
 
 describe('Test the sidebar of Offers page', () => {
-  
+
 });
 
-describe('Test sidebar content', () => { 
-  
-  describe('Test sidebar profile', () => { 
+describe('Test sidebar content', () => {
+
+  describe('Test sidebar profile', () => {
     it('Should have an avatar', () => {
       mount(<Sidebar user={MOCKED_USER} backToPrevious={null}/>);
       cy.get('a[href*="/profile"] > img')
@@ -330,11 +330,11 @@ describe('Test sidebar content', () => {
       });
     });
 
-    it('Should have a last status displaying a red "Offre expirée"', () => {
+    it('Should have a last status displaying a red "Offre cloturée"', () => {
       mount(<SidebarContent offers={DEFAULT_PROPS}/>);
       DEFAULT_PROPS.forEach(() => {
         cy.get('div[class*="_statusExpired_"').should('have.css', 'color', hexToRgb(Style.colorRed));
-        cy.get('div[class*="_statusExpired_"').contains('Offre expirée');
+        cy.get('div[class*="_statusExpired_"').contains('Offre cloturée');
       });
     });
 

@@ -20,7 +20,7 @@ const Card = ({
   padding = '9-12',
   cursor,
   children,
-  className,
+  className = '',
 }) => (
   <div
     className={`${

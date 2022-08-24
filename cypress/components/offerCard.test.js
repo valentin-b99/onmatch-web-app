@@ -38,10 +38,10 @@ describe('Test the status of the OfferCard', () => {
     cy.get('div[class*="_statusCurrent_"').contains('Offre en cours');
   });
 
-  it('Should have a last status displaying a red "Offre expirée"', () => {
+  it('Should have a last status displaying a red "Offre cloturée"', () => {
     mount(<OfferCard {...DEFAULT_PROPS} status="expired"/>);
     cy.get('div[class*="_statusExpired_"').should('have.css', 'color', hexToRgb(Style.colorRed));
-    cy.get('div[class*="_statusExpired_"').contains('Offre expirée');
+    cy.get('div[class*="_statusExpired_"').contains('Offre cloturée');
   });
 });
 
