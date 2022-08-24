@@ -7,130 +7,6 @@ import Button from 'components/button/button';
 
 import css from './homePage.module.scss';
 
-// TODO
-const OFFERS = [
-  {
-    id: 1,
-    companyName: 'AVISTO',
-    city: 'Aix-en-Provence',
-    avatar: 'https://www.avisto.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg',
-    title: 'Développeur web full Stack',
-    // eslint-disable-next-line max-len
-    description: 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.',
-    details: [
-      {
-        id: 1,
-        text: 'Type de Contrat',
-        label: 'CDD',
-      },
-      {
-        id: 2,
-        text: 'Prise de poste',
-        label: 'Immédiate',
-      },
-      {
-        id: 3,
-        text: 'Formation',
-        label: 'BAC+4',
-      },
-      {
-        id: 4,
-        text: 'Expérience',
-        label: 'Développement Web: 1 an',
-      },
-      {
-        id: 5,
-        text: 'Salaire (en euros)',
-        label: '25K/30K annuel',
-      },
-    ],
-    skills: [
-      {
-        id: 1,
-        icon: 'https://imgur.com/a/sqdkUV7',
-        title: 'React',
-      },
-      {
-        id: 2,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
-        title: 'PHP',
-      },
-      {
-        id: 3,
-        icon: 'https://valentin-bonnet.net/assets/images/skills/development/node-js.png',
-        title: 'Node',
-      },
-      {
-        id: 4,
-        icon: 'https://i.imgur.com/6hLcxfc.png',
-        title: 'Anglais',
-        subtitle: 'Courant',
-      },
-    ],
-    buttonRoute: '#',
-  },
-  {
-    id: 2,
-    companyName: 'THALES',
-    city: 'Marignane',
-    avatar: 'https://www.avisto.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg',
-    title: 'Développeur Java',
-    // eslint-disable-next-line max-len
-    description: 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.',
-    details: [
-      {
-        id: 1,
-        text: 'Type de Contrat',
-        label: 'CDD',
-      },
-      {
-        id: 2,
-        text: 'Prise de poste',
-        label: 'Immédiate',
-      },
-      {
-        id: 3,
-        text: 'Formation',
-        label: 'BAC+4',
-      },
-      {
-        id: 4,
-        text: 'Expérience',
-        label: 'Développement Web: 1 an',
-      },
-      {
-        id: 5,
-        text: 'Salaire (en euros)',
-        label: '25K/30K annuel',
-      },
-    ],
-    skills: [
-      {
-        id: 1,
-        icon: 'https://imgur.com/a/sqdkUV7',
-        title: 'React',
-      },
-      {
-        id: 2,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
-        title: 'PHP',
-      },
-      {
-        id: 3,
-        icon: 'https://valentin-bonnet.net/assets/images/skills/development/node-js.png',
-        title: 'Node',
-      },
-      {
-        id: 4,
-        icon: 'https://i.imgur.com/6hLcxfc.png',
-        title: 'Anglais',
-        subtitle: 'Courant',
-      },
-    ],
-    buttonRoute: '#',
-  },
-];
-
 const DEFAULT_VALUES = {
   x: 0,
   y: 0,
@@ -138,8 +14,8 @@ const DEFAULT_VALUES = {
   opacity: 1,
 };
 
-const HomePage = () => {
-  const [currentCards, setCurrentCards] = useState([...OFFERS.reverse()]);
+const HomePage = ({ isRecruiter, cards }) => {
+  const [currentCards, setCurrentCards] = useState([...cards.reverse()]);
   const [props, api] = useSprings(currentCards.length, () => DEFAULT_VALUES);
 
   const removeTopCard = () => {
@@ -253,6 +129,7 @@ const HomePage = () => {
               }
             >
               <MainCard
+                isRecruiter={isRecruiter}
                 companyName={currentCards[i].companyName}
                 city={currentCards[i].city}
                 avatar={currentCards[i].avatar}

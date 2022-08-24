@@ -7,68 +7,69 @@ import Style from 'styles/_variables.module.scss';
 import { hexToRgb } from 'utils/formatTools';
 
 const DEFAULT_PROPS = {
-  isRecruiter: true,
-  companyName: 'AVISTO',
-  city: 'Aix-en-Provence',
-  avatar: 'https://www.avisto.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg',
-  title: 'Développeur web full Stack',
-  description: 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
-        + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
-          + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, '
-        + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
-          + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
-        + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.',
-  details: [
-    {
-      id: 1,
-      text: 'Type de Contrat',
-      label: 'CDD',
-    },
-    {
-      id: 2,
-      text: 'Prise de poste',
-      label: 'Immédiate',
-    },
-    {
-      id: 3,
-      text: 'Formation',
-      label: 'BAC+4',
-    },
-    {
-      id: 4,
-      text: 'Expérience',
-      label: 'Développement Web: 1 an',
-    },
-    {
-      id: 5,
-      text: 'Salaire (en euros)',
-      label: '25K/30K annuel',
-    },
-  ],
-  skills: [
-    {
-      id: 1,
-      icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png',
-      title: 'React',
-    },
-    {
-      id: 2,
-      icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
-      title: 'PHP',
-    },
-    {
-      id: 3,
-      icon: 'https://valentin-bonnet.net/assets/images/skills/development/node-js.png',
-      title: 'Node',
-    },
-    {
-      id: 4,
-      icon: 'https://i.imgur.com/6hLcxfc.png',
-      title: 'Anglais',
-      subtitle: 'Courant',
-    },
-  ],
-  buttonRoute: '#',
+  cards: [{
+    companyName: 'AVISTO',
+    city: 'Aix-en-Provence',
+    avatar: 'https://www.avisto.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg',
+    title: 'Développeur web full Stack',
+    description: 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
+          + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
+            + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, '
+          + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
+            + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
+          + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.',
+    details: [
+      {
+        id: 1,
+        text: 'Type de Contrat',
+        label: 'CDD',
+      },
+      {
+        id: 2,
+        text: 'Prise de poste',
+        label: 'Immédiate',
+      },
+      {
+        id: 3,
+        text: 'Formation',
+        label: 'BAC+4',
+      },
+      {
+        id: 4,
+        text: 'Expérience',
+        label: 'Développement Web: 1 an',
+      },
+      {
+        id: 5,
+        text: 'Salaire (en euros)',
+        label: '25K/30K annuel',
+      },
+    ],
+    skills: [
+      {
+        id: 1,
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png',
+        title: 'React',
+      },
+      {
+        id: 2,
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
+        title: 'PHP',
+      },
+      {
+        id: 3,
+        icon: 'https://valentin-bonnet.net/assets/images/skills/development/node-js.png',
+        title: 'Node',
+      },
+      {
+        id: 4,
+        icon: 'https://i.imgur.com/6hLcxfc.png',
+        title: 'Anglais',
+        subtitle: 'Courant',
+      },
+    ],
+    buttonRoute: '#',
+  }],
 };
 
 describe('Tests the default props of Home page', () => {
@@ -76,7 +77,7 @@ describe('Tests the default props of Home page', () => {
     it('Should have an rounded image', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
       cy.get('img')
-        .should('have.attr', 'src', DEFAULT_PROPS.avatar)
+        .should('have.attr', 'src', DEFAULT_PROPS.cards[0].avatar)
         .should('have.css', 'border-radius', '50%');
     });
   });
@@ -84,7 +85,7 @@ describe('Tests the default props of Home page', () => {
   describe('Tests of name of the company', () => {
     it('Should contain a name ', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_name_"]').contains(DEFAULT_PROPS.companyName);
+      cy.get('div[class*="_name_"]').contains(DEFAULT_PROPS.cards[0].companyName);
     });
 
     it('Should be bolder with a size of 18px ', () => {
@@ -98,7 +99,7 @@ describe('Tests the default props of Home page', () => {
   describe('Tests of city', () => {
     it('Should contain the name of the city', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_localisation_"]').contains(DEFAULT_PROPS.city);
+      cy.get('div[class*="_localisation_"]').contains(DEFAULT_PROPS.cards[0].city);
     });
 
     it('Should be grey with a size of 14px ', () => {
@@ -112,7 +113,7 @@ describe('Tests the default props of Home page', () => {
   describe('Tests of title', () => {
     it('Should contain the title', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_title_"]').contains(DEFAULT_PROPS.title);
+      cy.get('div[class*="_title_"]').contains(DEFAULT_PROPS.cards[0].title);
     });
 
     it('Should be bolder with a size of 18px ', () => {
@@ -126,7 +127,7 @@ describe('Tests the default props of Home page', () => {
   describe('Tests of description', () => {
     it('Should contain the description', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_description_"]').contains(DEFAULT_PROPS.description);
+      cy.get('div[class*="_description_"]').contains(DEFAULT_PROPS.cards[0].description);
     });
 
     it('Should be grey with a size of 13px ', () => {
@@ -145,28 +146,28 @@ describe('Tests the default props of Home page', () => {
 
     it('Each should have the right text', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      DEFAULT_PROPS.details.forEach(info => {
+      DEFAULT_PROPS.cards[0].details.forEach(info => {
         cy.get('div[class*="text"]').contains(info.text);
       });
     });
 
     it('Each should have the right label', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      DEFAULT_PROPS.details.forEach(info => {
+      DEFAULT_PROPS.cards[0].details.forEach(info => {
         cy.get('div[class*="label"]').contains(info.label);
       });
     });
 
     it('Each should have the right text', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      DEFAULT_PROPS.details.forEach(info => {
+      DEFAULT_PROPS.cards[0].details.forEach(info => {
         cy.get('div[class*="text"]').contains(info.text);
       });
     });
 
     it('Each should have the right label', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      DEFAULT_PROPS.details.forEach(info => {
+      DEFAULT_PROPS.cards[0].details.forEach(info => {
         cy.get('div[class*="label"]').contains(info.label);
       });
     });
@@ -188,7 +189,7 @@ describe('Tests the default props of Home page', () => {
 
     it('Each can have a title', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      DEFAULT_PROPS.skills.forEach(skill => {
+      DEFAULT_PROPS.cards[0].skills.forEach(skill => {
         cy.get('div[class*="title"]').contains(skill.title);
       });
     });

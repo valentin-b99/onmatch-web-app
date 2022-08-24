@@ -7,59 +7,62 @@ import Style from 'styles/_variables.module.scss';
 import { hexToRgb } from 'utils/formatTools';
 
 const DEFAULT_PROPS = {
-  firstName: 'Andrianina',
-  lastName: 'Rakoto-Andriambalo',
-  city: 'Marseille',
-  avatar: 'https://i.imgur.com/fttbGKi.png',
-  title: 'Développeur Web',
-  description: 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
-        + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
-          + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, '
-        + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
-          + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
-        + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.',
-  details: [
-    {
-      id: 1,
-      text: 'École actuelle',
-      label: 'Epitech',
-    },
-    {
-      id: 2,
-      text: 'Société actuelle',
-      label: 'Epitech',
-    },
-    {
-      id: 3,
-      text: "À postulé à l'offre",
-      label: 'Développeur Web Full Stack H/F',
-    },
-  ],
-  skills: [
-    {
-      id: 1,
-      icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
-      title: 'PHP',
-    },
-    {
-      id: 2,
-      icon: 'https://valentin-bonnet.net/assets/images/skills/development/node-js.png',
-      title: 'Node',
-    },
-    {
-      id: 3,
-      icon: 'https://i.imgur.com/6hLcxfc.png',
-      title: 'Anglais',
-      subtitle: 'Courant',
-    },
-  ],
-  buttonRoute: '#',
+  isRecruiter: true,
+  cards: [{
+    firstName: 'Andrianina',
+    lastName: 'Rakoto-Andriambalo',
+    city: 'Marseille',
+    avatar: 'https://i.imgur.com/fttbGKi.png',
+    title: 'Développeur Web',
+    description: 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
+          + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
+            + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires, '
+          + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
+            + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
+          + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.',
+    details: [
+      {
+        id: 1,
+        text: 'École actuelle',
+        label: 'Epitech',
+      },
+      {
+        id: 2,
+        text: 'Société actuelle',
+        label: 'Epitech',
+      },
+      {
+        id: 3,
+        text: "À postulé à l'offre",
+        label: 'Développeur Web Full Stack H/F',
+      },
+    ],
+    skills: [
+      {
+        id: 1,
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png',
+        title: 'PHP',
+      },
+      {
+        id: 2,
+        icon: 'https://valentin-bonnet.net/assets/images/skills/development/node-js.png',
+        title: 'Node',
+      },
+      {
+        id: 3,
+        icon: 'https://i.imgur.com/6hLcxfc.png',
+        title: 'Anglais',
+        subtitle: 'Courant',
+      },
+    ],
+    buttonRoute: '#',
+  }],
 };
 
 describe('Tests the default props of Home page', () => {
   it('Each can have a title', () => {
     mount(<Home {...DEFAULT_PROPS}/>);
-    DEFAULT_PROPS.skills.forEach(skill => {
+    DEFAULT_PROPS.cards[0].skills.forEach(skill => {
       cy.get('div[class*="title"]').contains(skill.title);
     });
   });
@@ -68,7 +71,7 @@ describe('Tests the default props of Home page', () => {
     it('Should have an rounded image', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
       cy.get('img')
-        .should('have.attr', 'src', DEFAULT_PROPS.avatar)
+        .should('have.attr', 'src', DEFAULT_PROPS.cards[0].avatar)
         .should('have.css', 'border-radius', '50%');
     });
   });
@@ -76,7 +79,7 @@ describe('Tests the default props of Home page', () => {
   describe('Tests of first and last name', () => {
     it('Should contain the first and last name ', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_name_"]').contains(`${DEFAULT_PROPS.firstName} ${DEFAULT_PROPS.lastName}`);
+      cy.get('div[class*="_name_"]').contains(`${DEFAULT_PROPS.cards[0].firstName} ${DEFAULT_PROPS.cards[0].lastName}`);
     });
 
     it('Should be bolder with a size of 18px ', () => {
@@ -90,7 +93,7 @@ describe('Tests the default props of Home page', () => {
   describe('Tests of city', () => {
     it('Should contain the name of the city', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_localisation_"]').contains(DEFAULT_PROPS.city);
+      cy.get('div[class*="_localisation_"]').contains(DEFAULT_PROPS.cards[0].city);
     });
 
     it('Should be grey with a size of 14px ', () => {
@@ -104,7 +107,7 @@ describe('Tests the default props of Home page', () => {
   describe('Tests of title', () => {
     it('Should contain the title', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_title_"]').contains(DEFAULT_PROPS.title);
+      cy.get('div[class*="_title_"]').contains(DEFAULT_PROPS.cards[0].title);
     });
 
     it('Should be bolder with a size of 18px ', () => {
@@ -118,7 +121,7 @@ describe('Tests the default props of Home page', () => {
   describe('Tests of description', () => {
     it('Should contain the description', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      cy.get('div[class*="_description_"]').contains(DEFAULT_PROPS.description);
+      cy.get('div[class*="_description_"]').contains(DEFAULT_PROPS.cards[0].description);
     });
 
     it('Should be grey with a size of 13px ', () => {
@@ -137,28 +140,28 @@ describe('Tests the default props of Home page', () => {
 
     it('Each should have the right text', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      DEFAULT_PROPS.details.forEach(info => {
+      DEFAULT_PROPS.cards[0].details.forEach(info => {
         cy.get('div[class*="text"]').contains(info.text);
       });
     });
 
     it('Each should have the right label', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      DEFAULT_PROPS.details.forEach(info => {
+      DEFAULT_PROPS.cards[0].details.forEach(info => {
         cy.get('div[class*="label"]').contains(info.label);
       });
     });
 
     it('Each should have the right text', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      DEFAULT_PROPS.details.forEach(info => {
+      DEFAULT_PROPS.cards[0].details.forEach(info => {
         cy.get('div[class*="text"]').contains(info.text);
       });
     });
 
     it('Each should have the right label', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
-      DEFAULT_PROPS.details.forEach(info => {
+      DEFAULT_PROPS.cards[0].details.forEach(info => {
         cy.get('div[class*="label"]').contains(info.label);
       });
     });
@@ -168,7 +171,7 @@ describe('Tests the default props of Home page', () => {
     it('Text should have a skillText with a size of 14px', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
       cy.get('div[class*="_skillText_"]')
-        .contains(`Les compétences de ${DEFAULT_PROPS.firstName} ${DEFAULT_PROPS.lastName}`)
+        .contains(`Les compétences de ${DEFAULT_PROPS.cards[0].firstName} ${DEFAULT_PROPS.cards[0].lastName}`)
         .should('have.css', 'font-size', '14px');
     });
 
