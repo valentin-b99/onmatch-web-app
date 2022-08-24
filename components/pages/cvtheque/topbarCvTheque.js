@@ -1,5 +1,6 @@
-import css from './topbarCvTheque.module.scss';
 import Link from 'next/link';
+
+import css from './topbarCvTheque.module.scss';
 
 const TopbarCvTheque = ({ profile }) => (
   <div className={css.topbarCvTheque}>

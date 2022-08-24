@@ -10,11 +10,11 @@
     height: 34px !important;
   }
 
-  &[class*="inputError"] {
+  &[class*='inputError'] {
     border: 1px solid $colorRed;
   }
 
-  &[class*="inputDisabled"] {
+  &[class*='inputDisabled'] {
     input::placeholder {
       color: $colorGreyMiddle;
     }

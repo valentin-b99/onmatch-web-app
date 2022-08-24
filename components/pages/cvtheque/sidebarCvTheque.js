@@ -29,14 +29,14 @@ const SidebarCvTheque = () => {
   const [, setTitleSelected] = useState([]);
   const [, setContractSelected] = useState([]);
 
-  const [titleChoices,] = useState([
+  const [titleChoices] = useState([
     { value: 'Monteur vidéo', label: 'Monteur vidéo' },
     { value: 'Développeur', label: 'Développeur' },
     { value: 'Chargé de communication', label: 'Chargé de communication' },
     { value: 'Architecte', label: 'Architecte' },
     { value: 'Architecte réseau', label: 'Architecte réseau' },
   ]);
-  const [contractChoices,] = useState([
+  const [contractChoices] = useState([
     { value: 'Thales', label: 'Thales' },
     { value: 'Wiko', label: 'Wiko' },
     { value: 'IBM', label: 'IBM' },
