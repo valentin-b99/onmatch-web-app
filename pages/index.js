@@ -239,4 +239,4 @@ const Home = () => (
   </LayoutBase>
 );
 
-export default HomePage;
+export default Home;
