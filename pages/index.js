@@ -127,6 +127,7 @@ const CARDS_JOB_SEEKER = [
   },
 ];
 
+// eslint-disable-next-line no-unused-vars
 const CARDS_RECRUITER = [
   {
     firstName: 'Andrianina',
