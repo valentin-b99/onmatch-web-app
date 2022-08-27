@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 
 import Card from 'components/card/card';
@@ -7,6 +8,8 @@ import Button from 'components/button/button';
 import SkillCard from 'components/skillCard/skillCard';
 
 import css from './offers.module.scss';
+// eslint-disable-next-line no-unused-vars
+import i18n from 'translation/i18n';
 
 /**
  * Candidature page's component.
@@ -38,6 +41,8 @@ const OffersPage = ({
   const handleSelect = key => value => {
     setSelected({ ...selected, [key]:value });
   };
+
+  const { t } = useTranslation('offers');
 
   return (
     <div className={css.card}>
@@ -89,7 +94,7 @@ const OffersPage = ({
           </div>
           <div className={css.bottom}>
             <div className={css.skillText}>
-              Compétence requises
+              {t('skillText')}
               <Button 
                 icon="add-rounded-full" 
                 size="small" 
@@ -109,7 +114,7 @@ const OffersPage = ({
                   subtitle={skill.subtitle} />
               ))}
               {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
-              {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
+              {skills.length === 0 && <span className={css.empty}>{t('noSkill')}</span>}
             </div>
           </div>
         </Card>
