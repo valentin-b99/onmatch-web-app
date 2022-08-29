@@ -1,4 +1,5 @@
-import { useTranslation } from 'react-i18next';
+import useTranslation from 'next-translate/useTranslation';
+
 import { useState } from 'react';
 
 import Card from 'components/card/card';
@@ -8,8 +9,6 @@ import Button from 'components/button/button';
 import SkillCard from 'components/skillCard/skillCard';
 
 import css from './offers.module.scss';
-// eslint-disable-next-line no-unused-vars
-import i18n from 'translation/i18n';
 
 /**
  * Candidature page's component.

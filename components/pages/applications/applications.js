@@ -1,14 +1,12 @@
-import { useTranslation } from 'react-i18next';
+import useTranslation from 'next-translate/useTranslation';
 import { stringCapitalize } from 'utils/formatTools';
 import css from './applications.module.scss';
 
-import QuestionCard from 'components/questionCard/questionCard';
+import QuestionCard from 'components/questionCard/questionCard';  
 import SkillCard from 'components/skillCard/skillCard';
 import Avatar from 'components/avatar/avatar';
 import Label from 'components/label/label';
 import Card from 'components/card/card';
-// eslint-disable-next-line no-unused-vars
-import i18n from 'translation/i18n';
 
 /**
  * Candidature page's component.

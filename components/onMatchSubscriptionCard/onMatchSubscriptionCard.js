@@ -1,9 +1,7 @@
-import { useTranslation } from 'react-i18next';
+import useTranslation from 'next-translate/useTranslation';
 
 import Card from 'components/card/card';
 import css from './onMatchSubscriptionCard.module.scss';
-// eslint-disable-next-line no-unused-vars
-import i18n from 'translation/i18n';
 
 const FORMULE_BORDER_MAPPING = {
   standard: 'black',

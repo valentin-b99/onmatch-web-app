@@ -1,9 +1,7 @@
-import { useTranslation } from 'react-i18next';
+import useTranslation from 'next-translate/useTranslation';
 import css from './topbarContent.module.scss';
 
 import Button from 'components/button/button';
-// eslint-disable-next-line no-unused-vars
-import i18n from 'translation/i18n';
 
 /**
  * Candidature page's component.

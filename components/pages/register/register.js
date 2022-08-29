@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
-import { useTranslation } from 'react-i18next';
+import useTranslation from 'next-translate/useTranslation';
+
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import Link from 'next/link';
@@ -12,8 +13,6 @@ import Card from 'components/card/card';
 import Input from 'components/input/input';
 import Checkbox from 'components/checkbox/checkbox';
 import Button from 'components/button/button';
-// eslint-disable-next-line no-unused-vars
-import i18n from 'translation/i18n';
 
 const Register = () => {
   const { t } = useTranslation('register');
@@ -69,7 +68,7 @@ const Register = () => {
                 <Input
                   id="lastName"
                   type="text"
-                  label={t('lastName', { ns: 'common' })}
+                  label={t('common:lastName')}
                   value={lastName}
                   onChange={e => setLastName(e.target.value)}
                   className={css.input}
@@ -77,7 +76,7 @@ const Register = () => {
                 <Input
                   id="firstName"
                   type="text"
-                  label={t('firstName', { ns: 'common' })}
+                  label={t('common:firstName')}
                   value={firstName}
                   onChange={e => setFirstName(e.target.value)}
                   className={css.input}
@@ -85,7 +84,7 @@ const Register = () => {
                 <Input
                   id="email"
                   type="email"
-                  label="Email"
+                  label={t('common:mail')}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className={css.input}
@@ -93,7 +92,7 @@ const Register = () => {
                 <Input
                   id="password"
                   type="password"
-                  label={t('password', { ns: 'common' })}
+                  label={t('common:password')}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   className={css.input}
@@ -101,7 +100,7 @@ const Register = () => {
                 <Input
                   id="passwordConfirm"
                   type="password"
-                  label={t('password', { ns: 'common' })}
+                  label={t('common:passwordConfirm')}
                   value={passwordConfirm}
                   onChange={e => setPasswordConfirm(e.target.value)}
                   className={css.input}
@@ -116,7 +115,7 @@ const Register = () => {
                 />
                 <div className={css.btnConnextion}>
                   <Button size="large" primary onClick={submitForm}>
-                    {t('continue', { ns: 'common' })}
+                    {t('common:continue')}
                   </Button>
                 </div>
               </form>
@@ -124,7 +123,7 @@ const Register = () => {
           </Card>
           <Link href="/login">
             <a className={css.modalFooter}>
-              J&apos;ai déjà un compte
+              {t('alreadyAccount')}
             </a>
           </Link>
         </div>

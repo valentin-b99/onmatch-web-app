@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
-import { useTranslation } from 'react-i18next';
+import useTranslation from 'next-translate/useTranslation';
+
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import Link from 'next/link';
@@ -12,8 +13,6 @@ import Card from 'components/card/card';
 import Input from 'components/input/input';
 import Checkbox from 'components/checkbox/checkbox';
 import Button from 'components/button/button';
-// eslint-disable-next-line no-unused-vars
-import i18n from 'translation/i18n';
 
 const Login = () => {
   const { t } = useTranslation('login');
@@ -52,14 +51,14 @@ const Login = () => {
           </div>
           <Card padding="28-28" background="greyLight" className={css.modalWrapper}>
             <h1 className={css.modalTitle}>
-              {t('connect', { ns: 'common' })}
+              {t('common:connect')}
             </h1>
             <div className={css.modalContent}>
               <form onSubmit={submitForm}>
                 <Input
                   id="email"
                   type="email"
-                  label="Email"
+                  label={t('common:mail')}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className={css.input}
@@ -67,7 +66,7 @@ const Login = () => {
                 <Input
                   id="password"
                   type="password"
-                  label={t('password', { ns: 'common' })}
+                  label={t('common:password')}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   className={css.input}
@@ -87,7 +86,7 @@ const Login = () => {
                 </div>
                 <div className={css.btnConnextion}>
                   <Button size="large" primary onClick={submitForm}>
-                    {t('connect')}
+                    {t('common:connect')}
                   </Button>
                 </div>
               </form>
