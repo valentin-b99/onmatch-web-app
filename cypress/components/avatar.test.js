@@ -116,7 +116,7 @@ describe('Test the handleEdit prop of Avatar component', () => {
     mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit={() => {}} />);
 
     cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]').realHover();
-    cy.wait(500);
+    cy.wait(200);
     cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]')
       .should('have.css', 'background-color', hexToRgb(Style.colorGreyLight));
   });
