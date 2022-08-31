@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import css from './avatar.module.scss';
 
 const callEdit = () => {  
@@ -40,35 +41,40 @@ const Avatar = ({
   size = 'small',
   status,
   canEdit,
-}) => (
-  <div className={`${css.avatar} ${css[size]}`}>
-    <img 
-      src={src} 
-      name={name} 
-      alt={name}
-    />
-    {canEdit && (
-      <div className={css.edit}>
-        <button
-          type="button"
-          className={css.button}
-          onClick={callEdit}
-        >
-          <i className="omi-pen" />
-        </button>
-        <input
-          id="selectedFile"
-          type="file"
-          className={css.input}
-          accept=".jpg, .png, .jpeg, .webm, .svn" 
-          onChange={handleEdit}
-        />
-      </div>  
-    )}
-    {status && (
-      <span className={`${css.status} ${css[status]}`} />
-    )}
-  </div>
-);
+}) => {
+  const inputRef = useRef(null);
+  
+  return (
+    <div className={`${css.avatar} ${css[size]}`}>
+      <img 
+        src={src} 
+        name={name} 
+        alt={name}
+      />
+      {canEdit && (
+        <div className={css.edit}>
+          <button
+            type="button"
+            className={css.button}
+            onClick={callEdit}
+          >
+            <i className="omi-pen" />
+          </button>
+          <input
+            ref={inputRef}
+            id="selectedFile"
+            type="file"
+            className={css.input}
+            accept=".jpg, .png, .jpeg, .webm, .svn" 
+            onChange={handleEdit}
+          />
+        </div>  
+      )}
+      {status && (
+        <span className={`${css.status} ${css[status]}`} />
+      )}
+    </div>
+  );
+};
 
 export default Avatar;
