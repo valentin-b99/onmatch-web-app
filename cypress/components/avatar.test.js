@@ -1,8 +1,9 @@
-import React from 'react';
 import { mount } from '@cypress/react';
+import React from 'react';
+import { hexToRgb } from 'utils/formatTools';
 import Avatar from 'components/avatar/avatar';
 import Style from 'styles/_variables.module.scss';
-import { hexToRgb } from 'utils/formatTools';
+import 'cypress-file-upload';
 
 const DEFAULT_PROPS = {
   name: 'Julien Leclerc',
@@ -96,7 +97,7 @@ describe('Test the status prop of Avatar component', () => {
 
 describe('Test the handleEdit prop of Avatar component', () => {
   it('Should have an edit button with pen icon', () => {
-    mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit={() => {}} />);
+    mount(<Avatar {...DEFAULT_PROPS} size="large" canEdit/>);
     cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]')
       .invoke('outerWidth')
       .should('eq', 30);
@@ -113,7 +114,7 @@ describe('Test the handleEdit prop of Avatar component', () => {
   });
 
   it('Should have different background on hover', () => {
-    mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit={() => {}} />);
+    mount(<Avatar {...DEFAULT_PROPS} size="large" canEdit/>);
 
     cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]').realHover();
     cy.wait(200);
@@ -121,12 +122,17 @@ describe('Test the handleEdit prop of Avatar component', () => {
       .should('have.css', 'background-color', hexToRgb(Style.colorGreyLight));
   });
 
-  it('Should execute the method on click', () => {
-    const handleClick = cy.stub();
+  // check if picture's data has been attached to the input.
+  // TODO : check API's link : https://www.npmjs.com/package/cypress-file-upload#api
+  it('Should edit picture on clic', () => {
+    mount(<Avatar {...DEFAULT_PROPS} size="large" canEdit/>);
 
-    mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit={handleClick} />);
-
-    cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]').click()
-      .then(() => expect(handleClick).to.be.called);
+    cy.fixture('altAvatar.png').then(fileContent => {
+      cy.get('input[type="file"]').attachFile({
+        fileContent: fileContent.toString(),
+        fileName: 'altAvatar.png',
+        mimeType: 'image/png',
+      });
+    }); 
   });
 });
