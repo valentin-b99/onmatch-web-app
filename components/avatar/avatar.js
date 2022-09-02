@@ -1,11 +1,6 @@
 import { useRef } from 'react';
 import css from './avatar.module.scss';
 
-const callEdit = () => {  
-  const input = document.getElementById('selectedFile');
-  input.click();
-};
-
 const handleEdit = () => {
   const input = document.querySelector('input[type=file]');
   const avatar = document.querySelector('img');
@@ -17,12 +12,9 @@ const handleEdit = () => {
   }
   reader.onloadend = () => {
     avatar.src = reader.result;
-
-    // TODO call API
-    // eslint-disable-next-line no-console
-    console.log(input.value);
   };
 };
+
 /**
  * Avatar component.
  *
@@ -31,7 +23,6 @@ const handleEdit = () => {
  * @param {string} size - Define avatar's size (small or medium or large).
  * @param {string} status - Define badge's status (connected or absent or busy or disconnected.
  * @param {Function} handleEdit - Set user's avatar value (edit data & display)
- * @param {bool} canEdit - Set an edit button and call it.
  *
  * @todo function handleEdit
 */
@@ -40,9 +31,8 @@ const Avatar = ({
   name,
   size = 'small',
   status,
-  canEdit,
 }) => {
-  const inputRef = useRef(null);
+  const inputRef = useRef();
   
   return (
     <div className={`${css.avatar} ${css[size]}`}>
@@ -51,23 +41,23 @@ const Avatar = ({
         name={name} 
         alt={name}
       />
-      {canEdit && (
+      {handleEdit && (
         <div className={css.edit}>
-          <button
-            type="button"
-            className={css.button}
-            onClick={callEdit}
-          >
-            <i className="omi-pen" />
-          </button>
           <input
             ref={inputRef}
             id="selectedFile"
             type="file"
             className={css.input}
-            accept=".jpg, .png, .jpeg, .webm, .svn" 
+            accept=".jpg, .png, .jpeg" 
             onChange={handleEdit}
           />
+          <button
+            type="button"
+            className={css.button}
+          >
+            <i className="omi-pen" />
+          </button>
+          
         </div>  
       )}
       {status && (
