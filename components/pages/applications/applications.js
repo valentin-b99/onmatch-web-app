@@ -41,7 +41,7 @@ const Applications = ({
         <Card background="greyExtraLight" padding="28-28">
           <div className={css.status}>
             <div className={css[`status${stringCapitalize(status)}`]}>
-              {t(stringCapitalize(status))}
+              {t(`status${stringCapitalize(status)}`)}
             </div>
           </div>
           <div className={css.profile}>
@@ -56,7 +56,8 @@ const Applications = ({
                 {city}
                 <br />
                 <i className="omi-map-point" />
-              &nbsp;~35 km 
+              &nbsp;~35
+                {t('common:distanceUnit')}
               </div>
             </div>
           </div>

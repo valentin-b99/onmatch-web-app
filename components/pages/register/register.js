@@ -84,7 +84,7 @@ const Register = () => {
                 <Input
                   id="email"
                   type="email"
-                  label={t('common:mail')}
+                  label={t('common:email')}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className={css.input}
@@ -107,8 +107,7 @@ const Register = () => {
                 />
                 <Checkbox
                   name="acceptTerms"
-                  // eslint-disable-next-line max-len
-                  label={t('agreedTerms')}
+                  label={t('TermsAndConditions')}
                   checked={acceptTerms}
                   onChange={() => setAcceptTerms(!acceptTerms)}
                   className={css.terms}
@@ -123,7 +122,7 @@ const Register = () => {
           </Card>
           <Link href="/login">
             <a className={css.modalFooter}>
-              {t('alreadyAccount')}
+              {t('alreadyHaveAnAccount')}
             </a>
           </Link>
         </div>

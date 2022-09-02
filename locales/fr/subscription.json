@@ -1,5 +1,8 @@
 {
-  "standard": "1 semaine d’accés à notre CVTchèque !",
-  "blue": "1 mois de CVThèque + annonces boostées !",
-  "diamant": "6 mois de CVThèque  + annonces boostées !"
+  "name-standard": "Standard",
+  "name-blue": "Blue",
+  "name-diamant": "Diamond",
+  "body-standard": "1 semaine d’accés à notre CVTchèque !",
+  "body-blue": "1 mois de CVThèque + annonces boostées !",
+  "body-diamant": "6 mois de CVThèque  + annonces boostées !"
 }

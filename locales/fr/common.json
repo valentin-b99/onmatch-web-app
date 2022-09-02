@@ -4,6 +4,8 @@
   "passwordConfirm": "Confimez le mot de passe",
   "firstName": "Prénom",
   "lastName": "Nom",
-  "mail": "Email",
-  "continue": "Continuer"
+  "email": "Email",
+  "continue": "Continuer",
+  "OnMatch": "OnMatch",
+  "distanceUnit": "km"
 }

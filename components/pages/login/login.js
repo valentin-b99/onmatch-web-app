@@ -47,7 +47,7 @@ const Login = () => {
       <div className={css.modalContainerWrapper}>
         <div className={css.modalContainer}>
           <div className={css.header}>
-            <img src="/imgs/logo/small-transparent.png" alt="onmatch-small-logo" />
+            <img src="/imgs/logo/small-transparent.png" alt="logo" />
           </div>
           <Card padding="28-28" background="greyLight" className={css.modalWrapper}>
             <h1 className={css.modalTitle}>
@@ -58,7 +58,7 @@ const Login = () => {
                 <Input
                   id="email"
                   type="email"
-                  label={t('common:mail')}
+                  label={t('common:email')}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className={css.input}
@@ -74,7 +74,7 @@ const Login = () => {
                 <div className={css.oneLineDisplayingOther}>
                   <Checkbox
                     name="rememberMe"
-                    label={t('keepConnected')}
+                    label={t('rememberMe')}
                     checked={rememberMe}
                     onChange={() => setRememberMe(!rememberMe)}
                   />

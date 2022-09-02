@@ -9,12 +9,6 @@ const FORMULE_BORDER_MAPPING = {
   diamant: 'blueLight',
 };
 
-const FORMULE_NAME_MAPPING = {
-  standard: 'Standard',
-  blue: 'Blue',
-  diamant: 'Diamond',
-};
-
 /**
  * OnMatchSubscriptionCard component. This component is the card leading to subscription process.
  *
@@ -31,13 +25,14 @@ const OnMatchSubscriptionCard = ({ formule }) => {
     >
       <div className={css.title}>
         <span className={css.title}>
-          OnMatch&nbsp;
+          {t('OnMatch')}
+          &nbsp;
           <span className={`${css.formule} text-${FORMULE_BORDER_MAPPING[formule]}`}>
-            {FORMULE_NAME_MAPPING[formule]}
+            {t(`name-${formule}`)}
           </span>
         </span>
         <div className={css.body}>
-          {t(formule)}
+          {t(`body-${formule}`)}
         </div>
       </div>
     </Card>
