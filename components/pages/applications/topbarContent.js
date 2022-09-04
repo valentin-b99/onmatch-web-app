@@ -13,7 +13,7 @@ const TopbarContent = ({
   title,
   logo,
 }) => {
-  const { t } = useTranslation('topbar');
+  const { t } = useTranslation('applications');
 
   return (
     <div className={css.wrapper}>
