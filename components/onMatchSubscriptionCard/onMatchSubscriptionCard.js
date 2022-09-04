@@ -1,4 +1,5 @@
 import useTranslation from 'next-translate/useTranslation';
+import { stringCapitalize } from 'utils/formatTools';
 
 import Card from 'components/card/card';
 import css from './onMatchSubscriptionCard.module.scss';
@@ -28,11 +29,11 @@ const OnMatchSubscriptionCard = ({ formule }) => {
           {t('OnMatch')}
           &nbsp;
           <span className={`${css.formule} text-${FORMULE_BORDER_MAPPING[formule]}`}>
-            {t(`name-${formule}`)}
+            {t(`name${stringCapitalize(formule)}`)}
           </span>
         </span>
         <div className={css.body}>
-          {t(`body-${formule}`)}
+          {t(`body${stringCapitalize(formule)}`)}
         </div>
       </div>
     </Card>
