@@ -10,6 +10,17 @@ const DEFAULT_PROPS = {
   src: 'https://i.imgur.com/fttbGKi.png',
 };
 
+const handleEdit = file => {
+  const avatar = document.querySelector('img');
+  const reader = new FileReader;
+
+  if (file) {
+    reader.readAsDataURL(file);
+  }
+  reader.onloadend = () => {
+    avatar.src = reader.result;
+  };
+};
 
 describe('Test the default props of Avatar component', () => {
   it('Should have an image, an alternative name and rounded corner', () => {
@@ -97,7 +108,7 @@ describe('Test the status prop of Avatar component', () => {
 
 describe('Test the handleEdit prop of Avatar component', () => {
   it('Should have an edit button with pen icon', () => {
-    mount(<Avatar {...DEFAULT_PROPS} size="large" canEdit/>);
+    mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit/>);
     cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]')
       .invoke('outerWidth')
       .should('eq', 30);
@@ -114,7 +125,7 @@ describe('Test the handleEdit prop of Avatar component', () => {
   });
 
   it('Should have different background on hover', () => {
-    mount(<Avatar {...DEFAULT_PROPS} size="large" canEdit/>);
+    mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit/>);
 
     cy.get('div[class*="_avatar_"] > div[class*="_edit_"] > button[type="button"]').realHover();
     cy.wait(200);
@@ -125,7 +136,7 @@ describe('Test the handleEdit prop of Avatar component', () => {
   // check if picture's data has been attached to the input.
   // TODO : check API's link : https://www.npmjs.com/package/cypress-file-upload#api
   it('Should edit picture on clic', () => {
-    mount(<Avatar {...DEFAULT_PROPS} size="large" canEdit/>);
+    mount(<Avatar {...DEFAULT_PROPS} size="large" handleEdit={handleEdit}/>);
 
     cy.fixture('altAvatar.png').then(fileContent => {
       cy.get('input[type="file"]').attachFile({

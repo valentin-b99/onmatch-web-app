@@ -1,5 +1,17 @@
 import Avatar from 'components/avatar/avatar';
 
+const handleEdit = file => {
+  const avatar = document.querySelector('img');
+  const reader = new FileReader;
+
+  if (file) {
+    reader.readAsDataURL(file);
+  }
+  reader.onloadend = () => {
+    avatar.src = reader.result;
+  };
+};
+
 const DocAvatar = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
@@ -66,7 +78,7 @@ const DocAvatar = () => (
         src="https://i.imgur.com/fttbGKi.png"
         name="Julien Leclerc"
         size="large"
-        canEdit
+        handleEdit={handleEdit}
       />
     </div>
   </div>

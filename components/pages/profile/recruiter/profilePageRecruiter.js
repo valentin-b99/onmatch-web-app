@@ -8,6 +8,18 @@ import MessageCard from 'components/messageCard/messageCard';
 
 import css from './profilePageRecruiter.module.scss';
 
+const handleEdit = file => {
+  const avatar = document.querySelector('img');
+  const reader = new FileReader;
+  
+  if (file) {
+    reader.readAsDataURL(file);
+  }
+  reader.onloadend = () => {
+    avatar.src = reader.result;
+  };
+};
+
 const ProfilePageRecruiter = () => {
   const [currentTab, setCurrentTab] = useState('announcements');
 
@@ -23,7 +35,7 @@ const ProfilePageRecruiter = () => {
           src="https://i.imgur.com/fttbGKi.png"
           name="Emilie Rose"
           size="large"
-          canEdit
+          handleEdit={handleEdit}
         />
         <div className={css.userTitle}>
           <h1>Emilie Rose</h1>
