@@ -2,7 +2,7 @@ import useTranslation from 'next-translate/useTranslation';
 import { stringCapitalize } from 'utils/formatTools';
 import css from './applications.module.scss';
 
-import QuestionCard from 'components/questionCard/questionCard';  
+import QuestionCard from 'components/questionCard/questionCard';
 import SkillCard from 'components/skillCard/skillCard';
 import Avatar from 'components/avatar/avatar';
 import Label from 'components/label/label';
@@ -56,7 +56,8 @@ const Applications = ({
                 {city}
                 <br />
                 <i className="omi-map-point" />
-              &nbsp;~35
+                {t('common:spacing')}
+                ~35
                 {t('common:distanceUnit')}
               </div>
             </div>
@@ -75,7 +76,7 @@ const Applications = ({
                     <tr>
                       <th>
                         {offer.text}
-                        :&nbsp;
+                        {t('common:colonSpacing')}
                       </th>
                       <th><Label label={offer.label} small /></th>
                     </tr>

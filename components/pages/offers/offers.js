@@ -59,7 +59,8 @@ const OffersPage = ({
                 {city}
                 <br />
                 <i className="omi-map-point" />
-                &nbsp;~35km
+                {t('common:spacing')}
+                ~35km
               </div>
             </div>
           </div>
@@ -77,8 +78,7 @@ const OffersPage = ({
                 <div className={css.offer} key={offer.id}>
                   <div className={css.text}>
                     {offer.text}
-                    :
-                    &nbsp;
+                    {t('common:colonSpacing')}
                   </div>
                   <div className={css.select}>
                     <Select 

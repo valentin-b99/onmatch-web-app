@@ -7,5 +7,7 @@
   "email": "Email",
   "continue": "Continuer",
   "OnMatch": "OnMatch",
-  "distanceUnit": "km"
+  "distanceUnit": "km",
+  "colonSpacing": ": ",
+  "spacing": " "
 }

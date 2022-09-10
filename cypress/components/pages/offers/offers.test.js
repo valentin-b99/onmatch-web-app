@@ -206,7 +206,6 @@ describe('Tests the default props of Offers page', () => {
     it('Text should have a skillText with a size of 16px', () => {
       mount(<OffersPage {...DEFAULT_PROPS}/>);
       cy.get('div[class*="_skillText_"]')
-        .contains('Compétence requises')
         .should('have.css', 'font-size', '16px');
     });
 

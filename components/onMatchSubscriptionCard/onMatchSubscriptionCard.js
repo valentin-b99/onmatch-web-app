@@ -26,7 +26,7 @@ const OnMatchSubscriptionCard = ({ formule }) => {
     >
       <div className={css.title}>
         <span className={css.title}>
-          {t('OnMatch')}
+          {t('common:OnMatch')}
           &nbsp;
           <span className={`${css.formule} text-${FORMULE_BORDER_MAPPING[formule]}`}>
             {t(`name${stringCapitalize(formule)}`)}
