@@ -1,16 +1,8 @@
 import Avatar from 'components/avatar/avatar';
 
 const handleEdit = file => {
-  const avatar = document.querySelector('img');
-  const reader = new FileReader;
-
-  if (file) {
-    reader.readAsDataURL(file);
-  }
-  reader.onloadend = () => {
-    avatar.src = reader.result;
-  };
-};
+  console.log(file)
+}
 
 const DocAvatar = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>

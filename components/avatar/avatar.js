@@ -10,44 +10,66 @@ import css from './avatar.module.scss';
  * @param {string} status - Define badge's status (connected or absent or busy or disconnected.
  * @param {Function} handleEdit - Set user's avatar value (edit data & display)
  *
- * @todo function handleEdit
 */
+
 const Avatar = ({
   src,
   name,
   size = 'small',
   status,
   handleEdit,
-}) => (
-  <div className={`${css.avatar} ${css[size]}`}>
-    <img 
-      src={src} 
-      name={name} 
-      alt={name}
-    />
-    {handleEdit && (
-      <div className={css.edit}>
-        <input
-          ref={useRef(handleEdit)}
-          id="selectedFile"
-          type="file"
-          className={css.input}
-          accept=".jpg, .png, .jpeg" 
-          onChange={handleEdit}
-        />
-        <button
-          type="button"
-          className={css.button}
-        >
-          <i className="omi-pen" />
-        </button>
+}) => {
+  const fileInputRef = useRef();
+  const avatarRef = useRef();
+
+  const handleOnChange = () => {
+    const reader = new FileReader();
+    const file = fileInputRef.current?.files[0];
+    
+    if (file) {
+      reader.readAsDataURL(file);
+    }
+    reader.onloadend = () => {
+      if(avatarRef.current) {
+        avatarRef.current.src = reader.result;
+      }
+    };
+
+    handleEdit(file);
+  };
+
+  return (
+    <div className={`${css.avatar} ${css[size]}`}>
+      <img 
+        ref={avatarRef}
+        src={src} 
+        name={name} 
+        alt={name}
+      />
+      {handleEdit && (
+        <div className={css.edit}>
+          <input
+            ref={fileInputRef}
+            id="selectedFile"
+            type="file"
+            className={css.input}
+            accept=".jpg, .png, .jpeg" 
+            onChange={handleOnChange}
+          />
+          <button
+            type="button"
+            className={css.button}
+          >
+            <i className="omi-pen" />
+          </button>
           
-      </div>  
-    )}
-    {status && (
-      <span className={`${css.status} ${css[status]}`} />
-    )}
-  </div>
-);
+        </div>  
+      )}
+      {status && (
+        <span className={`${css.status} ${css[status]}`} />
+      )}
+    </div>
+  );
+};
 
 export default Avatar;
