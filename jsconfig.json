@@ -1,6 +1,11 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
-    "types": ["cypress", "@testing-library/cypress", "cypress-real-events"]
+    "types": [
+      "cypress",
+      "@testing-library/cypress",
+      "cypress-real-events",
+      "cypress-file-upload"
+    ]
   }
 }
