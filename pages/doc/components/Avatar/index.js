@@ -1,5 +1,9 @@
 import Avatar from 'components/avatar/avatar';
 
+const handleEdit = file => {
+  console.log(file)
+}
+
 const DocAvatar = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
@@ -66,7 +70,7 @@ const DocAvatar = () => (
         src="https://i.imgur.com/fttbGKi.png"
         name="Julien Leclerc"
         size="large"
-        handleEdit={() => console.log('TODO')}
+        handleEdit={handleEdit}
       />
     </div>
   </div>

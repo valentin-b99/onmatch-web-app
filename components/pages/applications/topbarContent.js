@@ -4,9 +4,10 @@ import css from './topbarContent.module.scss';
 import Button from 'components/button/button';
 
 /**
- * Candidature page's component.
+ * TopbarContent page's component.
  *
- * @param {Object[]} offers - Define the list of offersCard avaible in the sidebar content
+ * @param {string} title - Define the title show of the currently open offersCard
+ * @param {string} logo - Define the icon show of the currently open offersCard
 */
 
 const TopbarContent = ({

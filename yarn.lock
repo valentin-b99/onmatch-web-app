@@ -2992,12 +2992,17 @@
   "resolved" "https://registry.npmjs.org/cyclist/-/cyclist-1.0.1.tgz"
   "version" "1.0.1"
 
+"cypress-file-upload@^5.0.8":
+  "integrity" "sha512-+8VzNabRk3zG6x8f8BWArF/xA/W0VK4IZNx3MV0jFWrJS/qKn8eHfa5nU73P9fOQAgwHFJx7zjg4lwOnljMO8g=="
+  "resolved" "https://registry.npmjs.org/cypress-file-upload/-/cypress-file-upload-5.0.8.tgz"
+  "version" "5.0.8"
+
 "cypress-real-events@^1.6.0":
   "integrity" "sha512-QxXm0JsQkCrb2uH+fMXNDQ5kNWTzX3OtndBafdsZmNV19j+6JuTK9n52B1YVxrDrr/qzPAojcHJc5PNoQvwp+w=="
   "resolved" "https://registry.npmjs.org/cypress-real-events/-/cypress-real-events-1.6.0.tgz"
   "version" "1.6.0"
 
-"cypress@*", "cypress@^4.x || ^5.x || ^6.x || ^7.x || ^8.x || ^9.x", "cypress@^9.6.0":
+"cypress@*", "cypress@^4.x || ^5.x || ^6.x || ^7.x || ^8.x || ^9.x", "cypress@^9.6.0", "cypress@>3.0.0":
   "integrity" "sha512-nNwt9eBQmSENamwa8LxvggXksfyzpyYaQ7lNBLgks3XZ6dPE/6BCQFBzeAyAPt/bNXfH3tKPkAyhiAZPYkWoEg=="
   "resolved" "https://registry.npmjs.org/cypress/-/cypress-9.6.0.tgz"
   "version" "9.6.0"

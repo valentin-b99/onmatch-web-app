@@ -76,11 +76,16 @@ http://localhost:3000/
 
 ## CI/CD
 
-- `npm install`
-- `npm run build`
-- `npm run lint`
-- `npm run test:components`
-- `npm run test:integrations`
+- Install
+  - `npm install`
+- Build
+  - `npm run build`
+- Lints
+  - `npm run lint`
+  - `npm run lint:style`
+- Tests
+  - `npm run test:components`
+  - `npm run test:integrations`
 
 <br/>
 

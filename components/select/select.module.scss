@@ -33,10 +33,6 @@
     z-index: -1;
     overflow: hidden;
 
-    &.spacing {
-      position: relative;
-    }
-
     &.entering {
       opacity: 0;
       transform: translateY(-10px);
@@ -55,6 +51,7 @@
     &.exited {
       opacity: 0;
       transform: translateY(-10px);
+      display: none;
     }
 
     .dropdownContent {

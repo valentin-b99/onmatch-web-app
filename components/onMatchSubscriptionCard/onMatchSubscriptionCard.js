@@ -13,7 +13,9 @@ const FORMULE_BORDER_MAPPING = {
 /**
  * OnMatchSubscriptionCard component. This component is the card leading to subscription process.
  *
- * @param {string} formule - Define the formule of the subscription (standard/blue/diamant)
+ * @param {string} formule - Define border name and description's content and display of the component 
+ * (standard/blue/diamant) 
+ * 
 */
 const OnMatchSubscriptionCard = ({ formule }) => {
   const { t } = useTranslation('subscription');

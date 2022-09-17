@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import css from './tabbar.module.scss';
 
+/**
+ * Tabbar component.
+ *
+ * @param {Object} tabs - Define each tabs of tabbar.
+ * @param {Object} tab.key - Define the tab's key for mapping on display.
+ * @param {Object} tab.tile - Define the tabs title
+ * @param {Function} onClick - Define component behaviour on click event. 
+ * Set component display on clicked tab.
+ */
+
 const Tabbar = ({ tabs, onClick }) => {
   const [activeKey, setActiveKey] = useState(tabs[0].key);
 

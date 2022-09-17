@@ -8,6 +8,7 @@ import MessageCard from 'components/messageCard/messageCard';
 
 import css from './profilePageRecruiter.module.scss';
 
+
 const ProfilePageRecruiter = () => {
   const [currentTab, setCurrentTab] = useState('announcements');
 
@@ -23,7 +24,7 @@ const ProfilePageRecruiter = () => {
           src="https://i.imgur.com/fttbGKi.png"
           name="Emilie Rose"
           size="large"
-          handleEdit={() => {}}
+          handleEdit
         />
         <div className={css.userTitle}>
           <h1>Emilie Rose</h1>
