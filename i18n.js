@@ -2,10 +2,10 @@ module.exports = {
   locales: ['fr'],
   defaultLocale: 'fr',
   pages : {
-    '*' : ['common', 'subscription'],
+    '*' : ['common', 'subscription', 'topbar'],
     '/login' : ['login'],
     '/register' : ['register'],
-    '/applications' : ['applications', 'topbar'],
-    '/offers' : ['offers', 'topbar'],
+    '/applications' : ['applications'],
+    '/offers' : ['offers'],
   },
 };
