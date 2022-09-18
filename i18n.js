@@ -6,6 +6,7 @@ module.exports = {
     '/login' : ['login'],
     '/register' : ['register'],
     '/applications' : ['applications'],
+    '/applications/[id]' : ['applications'],
     '/offers' : ['offers'],
   },
 };

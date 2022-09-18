@@ -28,7 +28,6 @@ const Login = () => {
     try {
       const { user } = await strapi.login({ identifier: email, password });
       if (user) {
-        strapi.setUser(user);
         router.push('/', '/');
       } else {
         toast.error('Oops ! Les identifiants ne correspondent pas...');

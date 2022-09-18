@@ -19,11 +19,11 @@ const SidebarContent = ({
   offers.map(offer => (
     <OfferCard
       key={offer.id}
-      logo={offer.logo}
+      logo={offer.jobOffer.company.logo.url}
       status={offer.status}
-      time={offer.time}
-      title={offer.title}
-      route={offer.route}
+      time={offer.createdAt}
+      title={offer.jobOffer.title}
+      route={`/applications/${offer.id}`}
       className="spacing"
       backgroundHover="GreyExtraLightHoverDarken"
     />

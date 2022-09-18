@@ -19,7 +19,7 @@ const TopbarContent = ({
   return (
     <div className={css.wrapper}>
       <div className={css.content}>
-        <img src={logo} alt="logo" />
+        {logo && <img src={logo} alt="logo"/>}
         <div className={css.title}>
           <h3>{title}</h3>
         </div>

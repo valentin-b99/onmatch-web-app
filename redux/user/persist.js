@@ -11,6 +11,7 @@ export const initialState = {
   id: undefined,
   firstName: undefined,
   lastName: undefined,
+  applications: undefined,
 };
 
 const localStorageKey = 'user';
