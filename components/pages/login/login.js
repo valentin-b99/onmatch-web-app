@@ -1,4 +1,6 @@
 /* eslint-disable no-console */
+import useTranslation from 'next-translate/useTranslation';
+
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import Link from 'next/link';
@@ -13,6 +15,7 @@ import Checkbox from 'components/checkbox/checkbox';
 import Button from 'components/button/button';
 
 const Login = () => {
+  const { t } = useTranslation('login');
   const router = useRouter();
 
   const [email, setEmail] = useState('');
@@ -44,18 +47,18 @@ const Login = () => {
       <div className={css.modalContainerWrapper}>
         <div className={css.modalContainer}>
           <div className={css.header}>
-            <img src="/imgs/logo/small-transparent.png" alt="Logo Erisium" />
+            <img src="/imgs/logo/small-transparent.png" alt="logo" />
           </div>
           <Card padding="28-28" background="greyLight" className={css.modalWrapper}>
             <h1 className={css.modalTitle}>
-              Se connecter
+              {t('common:connect')}
             </h1>
             <div className={css.modalContent}>
               <form onSubmit={submitForm}>
                 <Input
                   id="email"
                   type="email"
-                  label="Email"
+                  label={t('common:email')}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className={css.input}
@@ -63,7 +66,7 @@ const Login = () => {
                 <Input
                   id="password"
                   type="password"
-                  label="Mot de passe"
+                  label={t('common:password')}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   className={css.input}
@@ -71,19 +74,19 @@ const Login = () => {
                 <div className={css.oneLineDisplayingOther}>
                   <Checkbox
                     name="rememberMe"
-                    label="Rester connecté"
+                    label={t('rememberMe')}
                     checked={rememberMe}
                     onChange={() => setRememberMe(!rememberMe)}
                   />
                   <Link href="/forget-password">
                     <a>
-                      Mot de passe oublié ?
+                      {t('forgottenPassword')}
                     </a>
                   </Link>
                 </div>
                 <div className={css.btnConnextion}>
                   <Button size="large" primary onClick={submitForm}>
-                    Se connecter
+                    {t('common:connect')}
                   </Button>
                 </div>
               </form>
@@ -92,7 +95,7 @@ const Login = () => {
           <Link href="/register">
             <a className={css.modalFooterWrapper}>
               <Card padding="15-20" background="greyLight" className={css.modalFooter}>
-                Créer un compte OnMatch.
+                {t('createAccount')}
                 <div className={css.arrow}>
                   <i className="omi-arrow-right" />
                 </div>

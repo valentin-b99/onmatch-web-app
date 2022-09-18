@@ -1,4 +1,6 @@
 /* eslint-disable no-console */
+import useTranslation from 'next-translate/useTranslation';
+
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import Link from 'next/link';
@@ -13,6 +15,7 @@ import Checkbox from 'components/checkbox/checkbox';
 import Button from 'components/button/button';
 
 const Register = () => {
+  const { t } = useTranslation('register');
   const router = useRouter();
 
   const [firstName, setFirstName] = useState('');
@@ -58,14 +61,14 @@ const Register = () => {
           </div>
           <Card padding="28-28" background="greyLight" className={css.modalWrapper}>
             <h1 className={css.modalTitle}>
-              Créer un compte OnMatch.
+              {t('createAccount')}
             </h1>
             <div className={css.modalContent}>
               <form onSubmit={submitForm}>
                 <Input
                   id="lastName"
                   type="text"
-                  label="Nom"
+                  label={t('common:lastName')}
                   value={lastName}
                   onChange={e => setLastName(e.target.value)}
                   className={css.input}
@@ -73,7 +76,7 @@ const Register = () => {
                 <Input
                   id="firstName"
                   type="text"
-                  label="Prénom"
+                  label={t('common:firstName')}
                   value={firstName}
                   onChange={e => setFirstName(e.target.value)}
                   className={css.input}
@@ -81,7 +84,7 @@ const Register = () => {
                 <Input
                   id="email"
                   type="email"
-                  label="Email"
+                  label={t('common:email')}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className={css.input}
@@ -89,7 +92,7 @@ const Register = () => {
                 <Input
                   id="password"
                   type="password"
-                  label="Mot de passe"
+                  label={t('common:password')}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   className={css.input}
@@ -97,22 +100,21 @@ const Register = () => {
                 <Input
                   id="passwordConfirm"
                   type="password"
-                  label="Mot de passe"
+                  label={t('common:passwordConfirm')}
                   value={passwordConfirm}
                   onChange={e => setPasswordConfirm(e.target.value)}
                   className={css.input}
                 />
                 <Checkbox
                   name="acceptTerms"
-                  // eslint-disable-next-line max-len
-                  label={`J’accepte les <a href="#">conditions d’utilisation</a> ainsi que notre <a href="#">politique de confidentialité.</a>`}
+                  label={t('TermsAndConditions')}
                   checked={acceptTerms}
                   onChange={() => setAcceptTerms(!acceptTerms)}
                   className={css.terms}
                 />
                 <div className={css.btnConnextion}>
                   <Button size="large" primary onClick={submitForm}>
-                    Continuer
+                    {t('common:continue')}
                   </Button>
                 </div>
               </form>
@@ -120,7 +122,7 @@ const Register = () => {
           </Card>
           <Link href="/login">
             <a className={css.modalFooter}>
-              J&apos;ai déjà un compte
+              {t('alreadyHaveAnAccount')}
             </a>
           </Link>
         </div>

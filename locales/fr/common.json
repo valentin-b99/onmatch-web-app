@@ -1,0 +1,13 @@
+{
+  "connect": "Se connecter",
+  "password": "Mot de passe",
+  "passwordConfirm": "Confimez le mot de passe",
+  "firstName": "Prénom",
+  "lastName": "Nom",
+  "email": "Email",
+  "continue": "Continuer",
+  "OnMatch": "OnMatch",
+  "distanceUnit": "km",
+  "colonSpacing": ": ",
+  "spacing": " "
+}

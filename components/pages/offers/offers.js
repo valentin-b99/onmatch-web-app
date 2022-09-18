@@ -1,3 +1,5 @@
+import useTranslation from 'next-translate/useTranslation';
+
 import { useState } from 'react';
 
 import Card from 'components/card/card';
@@ -46,6 +48,8 @@ const OffersPage = ({
     setSelected({ ...selected, [key]:value });
   };
 
+  const { t } = useTranslation('offers');
+
   return (
     <div className={css.card}>
       <div className={css.content}>
@@ -62,7 +66,8 @@ const OffersPage = ({
                 {city}
                 <br />
                 <i className="omi-map-point" />
-                &nbsp;~35km
+                {t('common:spacing')}
+                ~35km
               </div>
             </div>
           </div>
@@ -80,8 +85,7 @@ const OffersPage = ({
                 <div className={css.offer} key={offer.id}>
                   <div className={css.text}>
                     {offer.text}
-                    :
-                    &nbsp;
+                    {t('common:colonSpacing')}
                   </div>
                   <div className={css.select}>
                     <Select 
@@ -96,7 +100,7 @@ const OffersPage = ({
           </div>
           <div className={css.bottom}>
             <div className={css.skillText}>
-              Compétence requises
+              {t('skillText')}
               <Button 
                 icon="add-rounded-full" 
                 size="small" 
@@ -116,7 +120,7 @@ const OffersPage = ({
                   subtitle={skill.subtitle} />
               ))}
               {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
-              {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
+              {skills.length === 0 && <span className={css.empty}>{t('noSkill')}</span>}
             </div>
           </div>
         </Card>

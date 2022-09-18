@@ -28,7 +28,6 @@ describe('Test the topbar of Offers page', () => {
   it('Should have a blue button', () => {
     mount(<TopbarContent {...DEFAULT_PROPS}/>);
     cy.get('div[class*="_wrapper_"] > button[class*="_button_"]')
-      .should('have.css', 'background-color', hexToRgb(Style.colorBlue))
-      .contains('Créer une nouvelle offre');
+      .should('have.css', 'background-color', hexToRgb(Style.colorBlue));
   });
 });

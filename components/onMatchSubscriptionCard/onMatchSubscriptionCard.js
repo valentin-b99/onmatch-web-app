@@ -1,3 +1,6 @@
+import useTranslation from 'next-translate/useTranslation';
+import { stringCapitalize } from 'utils/formatTools';
+
 import Card from 'components/card/card';
 import css from './onMatchSubscriptionCard.module.scss';
 
@@ -7,18 +10,6 @@ const FORMULE_BORDER_MAPPING = {
   diamant: 'blueLight',
 };
 
-const FORMULE_NAME_MAPPING = {
-  standard: 'Standard',
-  blue: 'Blue',
-  diamant: 'Diamond',
-};
-
-const FORMULE_DESCRIPTION_MAPPING = {
-  standard: '1 semaine d’accés à notre CVTchèque !',
-  blue: '1 mois de CVThèque + annonces boostées !',
-  diamant: '6 mois de CVThèque  + annonces boostées !',
-};
-
 /**
  * OnMatchSubscriptionCard component. This component is the card leading to subscription process.
  *
@@ -26,24 +17,29 @@ const FORMULE_DESCRIPTION_MAPPING = {
  * (standard/blue/diamant) 
  * 
 */
-const OnMatchSubscriptionCard = ({ formule }) => (
-  <Card
-    border={FORMULE_BORDER_MAPPING[formule]}
-    shadow="lighter"
-    padding="15-20"
-  >
-    <div className={css.title}>
-      <span className={css.title}>
-        OnMatch&nbsp;
-        <span className={`${css.formule} text-${FORMULE_BORDER_MAPPING[formule]}`}>
-          {FORMULE_NAME_MAPPING[formule]}
+const OnMatchSubscriptionCard = ({ formule }) => {
+  const { t } = useTranslation('subscription');
+
+  return (
+    <Card
+      border={FORMULE_BORDER_MAPPING[formule]}
+      shadow="lighter"
+      padding="15-20"
+    >
+      <div className={css.title}>
+        <span className={css.title}>
+          {t('common:OnMatch')}
+          &nbsp;
+          <span className={`${css.formule} text-${FORMULE_BORDER_MAPPING[formule]}`}>
+            {t(`name${stringCapitalize(formule)}`)}
+          </span>
         </span>
-      </span>
-      <div className={css.body}>
-        {FORMULE_DESCRIPTION_MAPPING[formule]}
+        <div className={css.body}>
+          {t(`body${stringCapitalize(formule)}`)}
+        </div>
       </div>
-    </div>
-  </Card>
-);
+    </Card>
+  );
+};
 
 export default OnMatchSubscriptionCard;
