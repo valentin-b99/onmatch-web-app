@@ -60,12 +60,12 @@ describe('Test the title and subtitle props of SkillCard component', () => {
     cy.get('div[class*="_title_"]').contains(ENTITLED_PROPS.title);
   });
 
-  it('Should black, bold and have size of 12px', () => {
+  it('Should black, bold and have size of 14px', () => {
     mount(<SkillCard {...ENTITLED_PROPS} />);
     cy.get('div[class*="_title_"]')
       .contains(ENTITLED_PROPS.title)
       .should('have.css', 'color', hexToRgb(Style.colorBlack))
-      .should('have.css', 'font-size', '12px');
+      .should('have.css', 'font-size', '14px');
   });
 
   it('Should have a text as subtitle', () => {
@@ -103,7 +103,7 @@ describe('Test the content prop of SkillCard component', () => {
     mount(<SkillCard {...CONTENT_PROPS}/>);
     cy.get('div[class*="_icon_"]')
       .should('have.text', CONTENT_PROPS.content)
-      .should('have.css', 'font-size', '12px')
+      .should('have.css', 'font-size', '14px')
       .should('have.css', 'color', hexToRgb(Style.colorDarkGrey));
   });
 });

@@ -6,7 +6,7 @@
 
   .wrapper {
     padding: $sideBarNavBarWrapperTopPadding $sideBarNavBarWrapperLateralPadding 0 $sideBarNavBarWrapperLateralPadding;
-    font-size: 30px;
+    font-size: $fontSizeTitle;
     color: $colorDarkGrey;
     display: flex;
     justify-content: space-between;
@@ -17,7 +17,8 @@
 
       transition: color 0.25s ease-out;
 
-      &:hover, &.active {
+      &:hover,
+      &.active {
         color: $colorBlue;
       }
 

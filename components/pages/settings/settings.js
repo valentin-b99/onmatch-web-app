@@ -12,13 +12,13 @@ const SettingsPage = ({ user }) => {
   return (
     <div>
       <Card
-        shadow="lighter"
-        background="greyExtraLight"
+        shadow="none"
+        background="white"
         padding="28-28"
         className={css.headerCard}
       >
         <Avatar
-          src="https://i.imgur.com/fttbGKi.png"
+          src="https://i.imgur.com/IjmPLlL.png"
           name="Emilie Rose"
           size="large"
           handleEdit
@@ -31,7 +31,7 @@ const SettingsPage = ({ user }) => {
 
       <div className={css.settingsCard}>
         <Card        
-          shadow="lighter"
+          shadow="none"
           background="white"
           className={css.profile}
         >
@@ -61,7 +61,7 @@ const SettingsPage = ({ user }) => {
               <Input 
                 id="4" 
                 type="date"
-                className={css.input} 
+                className={`${css.input} ${css.date}`} 
                 value={user.date} 
               />
               <h2>{t('location')}</h2>
@@ -81,7 +81,7 @@ const SettingsPage = ({ user }) => {
         </Card>
 
         <Card        
-          shadow="lighter"
+          shadow="none"
           background="white"
           className={css.editPassword}
         >
@@ -124,12 +124,6 @@ const SettingsPage = ({ user }) => {
                 type="password"
               />
             </div>
-            <Button 
-              background="blue"
-              className={css.button} 
-            >
-              {t('register')}
-            </Button>
           </div>
         </Card>
       </div>

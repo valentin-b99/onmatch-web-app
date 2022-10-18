@@ -51,9 +51,13 @@ const OffersPage = ({
   const { t } = useTranslation('offers');
 
   return (
-    <div className={css.card}>
+    <div className={`${
+      css.card
+    } ${
+      css.spacing
+    }`}>
       <div className={css.content}>
-        <Card background="greyExtraLight" padding="28-28">
+        <Card background="white" padding="28-28">
           <div className={css.profile}>
             <div className={css.avatarBorder}>
               <Avatar src={avatar} name={companyName} size="medium" />

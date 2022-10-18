@@ -37,6 +37,7 @@ a {
     display: flex;
     flex-flow: column;
     height: calc(100% - #{$topBarHeight});
+    background-color: $colorGreyExtraLight;
 
     .pageContent {
       flex-grow: 1;

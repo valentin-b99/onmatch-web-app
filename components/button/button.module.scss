@@ -94,9 +94,9 @@
   .content {
     display: flex;
     font-style: $primaryFont;
-    font-size: 16px;
+    font-size: $fontSizeCommon;
+    color: $colorWhite;
     line-height: 16px;
-    font-weight: 507px;
 
     text-align: center;
     white-space: nowrap;
@@ -106,12 +106,12 @@
 
       &Small {
         position: relative;
-        font-size: 30px;
+        font-size: $fontSizeTitle;
       }
 
       &Medium {
         position: relative;
-        font-size: 42px;
+        font-size: $fontSizeBigTitle;
       }
     }
   }

@@ -38,11 +38,11 @@
 
       .name {
         font-weight: bolder;
-        font-size: 18px;
+        font-size: $fontSizeCommon;
       }
 
       .localisation {
-        font-size: 14px;
+        font-size: $fontSizeSmall;
         color: $colorGreyMiddle;
       }
 
@@ -57,11 +57,11 @@
 
       .title {
         font-weight: bolder;
-        font-size: 18px;
+        font-size: $fontSizeCommon;
       }
 
       .description {
-        font-size: 13px;
+        font-size: $fontSizeSmall;
         line-height: 15px;
         margin-top: 4px;
         margin-bottom: 20px;
@@ -79,7 +79,7 @@
         align-items: center;
         margin-top: 5px;
         margin-bottom: 5px;
-        font-size: 14px;
+        font-size: $fontSizeSmall;
 
         .text {
           margin-right: 10px;
@@ -93,7 +93,7 @@
       padding-bottom: 15px;
 
       .skillText {
-        font-size: 14px;
+        font-size: $fontSizeSmall;
         margin-top: 10px;
         margin-bottom: 10px;
       }

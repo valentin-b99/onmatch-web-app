@@ -1,5 +1,6 @@
 import { useDispatch } from 'react-redux';
 
+import { useEffect, useMemo } from 'react';
 import { strapi } from 'redux/DataFetcher';
 import { update as updateUser } from 'redux/user/actions';
 import { getUser } from 'redux/user/selector';
@@ -8,7 +9,6 @@ import Base from 'components/layouts/Base/Base';
 import ApplicationsPage from 'components/pages/applications/applications';
 import SidebarContent from 'components/pages/applications/sidebarContent';
 import TopbarContent from 'components/pages/applications/topbarContent';
-import { useEffect, useMemo } from 'react';
 
 
 const Application = ({ id }) => {
@@ -46,10 +46,8 @@ const Application = ({ id }) => {
   );
 };
 
-export const getServerSideProps = ({ params: { id } }) => {
-  return {
-    props: { id },
-  };
-};
+export const getServerSideProps = ({ params: { id } }) => ({
+  props: { id },
+});
 
 export default Application;

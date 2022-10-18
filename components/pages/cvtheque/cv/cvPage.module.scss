@@ -4,89 +4,112 @@
   .head {
     display: flex;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 
     .userTitle {
       margin-left: 50px;
       color: $colorDarkGrey;
 
       h1 {
-        font-weight: 600;
-        font-size: 40px;
+        font-weight: bold;
+        font-size: $fontSizeBigTitle;
         margin-top: 0;
         margin-bottom: 10px;
       }
 
       h2 {
-        font-weight: 400;
-        font-size: 30px;
+        font-size: $fontSizeSmallTitle;
         margin: 0;
       }
     }
   }
 
   h3 {
-    font-weight: 600;
-    font-size: 24px;
+    font-weight: bold;
+    font-size: $fontSizeSmallTitle;
     line-height: 36px;
     color: $colorDarkGrey;
-    margin-top: 20px;
-    margin-bottom: 0;
+    margin: 20px 0 0 0;
   }
 
   p {
     font-weight: 500;
-    font-size: 18px;
+    font-size: $fontSizeCommon;
     line-height: 27px;
     color: $colorDarkGrey;
     margin: 0;
     padding-left: 15px;
   }
 
-  .skills {
-    padding-left: 15px;
-    display: flex;
+  .content {
+    display: grid;
+    gap: 20px;
+    grid-template-rows: 1fr 2fr;
+    grid-template-columns: 1fr 1fr;
 
-    & > div:not(:last-child) {
-      margin-right: 10px;
+    .profile {
+      width: 130%;
     }
 
-    .empty {
-      color: $colorGreyMiddle;
-    }
-  }
+    .skills {
+      .skillsIcons {
+        display: flex;
+        gap: 50px;
+        padding-left: 15px;
 
-  .experience {
-    margin-left: 10px;
-    padding-left: 5px;
-    margin-bottom: 10px;
+        & > div:not(:last-child) {
+          margin-right: 10px;
+        }
 
-    border-left: 3px solid $colorBlue;
-
-    h5 {
-      margin: 0;
-      font-size: 16px;
-    }
-
-    div {
-      color: $colorGrey-08;
-    }
-  }
-
-  .education {
-    margin-left: 10px;
-    padding-left: 5px;
-    margin-bottom: 10px;
-
-    border-left: 3px solid $colorBlue;
-
-    h5 {
-      margin: 0;
-      font-size: 16px;
+        .empty {
+          color: $colorGreyMiddle;
+        }
+      }
     }
 
-    div {
-      color: $colorGrey-08;
+    .experiences {
+      .experience {
+        margin: 0 0 20px 10px;
+        padding-left: 5px;
+
+        border-left: 3px solid $colorBlue;
+
+        h5 {
+          margin: 0;
+          font-size: $fontSizeCommon;
+        }
+
+        div {
+          color: $colorGrey-08;
+        }
+      }
+    }
+
+    .educations {
+      .education {
+        margin: 0 0 20px 10px;
+        padding-left: 5px;
+
+        border-left: 3px solid $colorBlue;
+
+        h5 {
+          margin: 0;
+          font-size: 16px;
+        }
+
+        div {
+          color: $colorGrey-08;
+        }
+      }
+    }
+
+    .contacts {
+      width: 70%;
+      margin: 0 0 0 30%;
+
+      b {
+        margin-right: 4px;
+      }
     }
   }
 }

@@ -124,10 +124,10 @@ describe('Tests the default props of Home page', () => {
       cy.get('div[class*="_description_"]').contains(DEFAULT_PROPS.cards[0].description);
     });
 
-    it('Should be grey with a size of 13px ', () => {
+    it('Should be grey with a size of 14px ', () => {
       mount(<Home {...DEFAULT_PROPS}/>);
       cy.get('div[class*="_description_"]')
-        .should('have.css', 'font-size', '13px')
+        .should('have.css', 'font-size', '14px')
         .should('have.css', 'color', hexToRgb(Style.colorGreyMiddle));
     });
   });
@@ -203,7 +203,7 @@ describe('Tests the default props of Home page', () => {
     describe('Test the dislike button', () => {
       it('Should be red', () => {
         mount(<Home {...DEFAULT_PROPS}/>);
-        cy.get('button[class*="_thumbDown_"]').should('have.css', 'background-color', hexToRgb(Style.colorRed));
+        cy.get('button[class*="_thumbDown_"]').should('have.css', 'color', hexToRgb(Style.colorRed));
       });
 
       it('Should be medium', () => {
@@ -215,14 +215,14 @@ describe('Tests the default props of Home page', () => {
     });
 
     describe('Test the super-like button', () => {
-      it('Should be red', () => {
+      it('Should be white', () => {
         mount(<Home {...DEFAULT_PROPS}/>);
-        cy.get('button[class*="_bgWhite_"]').should('have.css', 'background-color', hexToRgb(Style.colorWhite));
+        cy.get('button[class*="_textBlueLight_"]').should('have.css', 'background-color', hexToRgb(Style.colorWhite));
       });
 
       it('Should be small', () => {
         mount(<Home {...DEFAULT_PROPS}/>);
-        cy.get('button[class*="_bgWhite_"]')
+        cy.get('button[class*="_textBlueLight_"]')
           .should('have.css', 'width', '42px')
           .should('have.css', 'height', '42px');
       });
@@ -231,12 +231,12 @@ describe('Tests the default props of Home page', () => {
     describe('Test the like button', () => {
       it('Should be green', () => {
         mount(<Home {...DEFAULT_PROPS}/>);
-        cy.get('button[class*="_bgGreen_"]').should('have.css', 'background-color', hexToRgb(Style.colorGreen));
+        cy.get('button[class*="_textGreen_"]').should('have.css', 'color', hexToRgb(Style.colorGreen));
       });
 
       it('Should be medium', () => {
         mount(<Home {...DEFAULT_PROPS}/>);
-        cy.get('button[class*="_bgGreen_"]')
+        cy.get('button[class*="_textGreen_"]')
           .should('have.css', 'width', '64px')
           .should('have.css', 'height', '64px');
       });

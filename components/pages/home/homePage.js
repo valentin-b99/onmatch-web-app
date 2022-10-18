@@ -151,7 +151,7 @@ const HomePage = ({ isRecruiter, cards }) => {
         </div>
       </div>
       <div className={css.buttons}>
-        <Button background="red" icon="thumb-up" className={css.thumbDown} onClick={handleLike(-1)} />
+        <Button background="white" color="red" icon="times" className={css.thumbDown} onClick={handleLike(-1)} />
         <Button
           size="small"
           background="white"
@@ -161,7 +161,7 @@ const HomePage = ({ isRecruiter, cards }) => {
           icon="star"
           onClick={handleSuperlike}
         />
-        <Button background="green" icon="thumb-up" onClick={handleLike(1)} />
+        <Button background="white" color="green" icon="thumb-up" onClick={handleLike(1)} />
       </div>
       <style dangerouslySetInnerHTML={{ __html: '.pageContainer, .pageContent { overflow: hidden; }' }} />
     </div>

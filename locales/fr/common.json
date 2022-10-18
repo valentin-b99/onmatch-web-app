@@ -8,9 +8,9 @@
   "continue": "Continuer",
   "OnMatch": "OnMatch",
   "distanceUnit": "km",
-  "colonSpacing": ": ",
+  "colonSpacing": " : ",
   "spacing": " ",
   "settings": "Paramètres",
-  "profile": "Profile",
+  "profile": "Profil",
   "newOfferButton": "Créer une nouvelle offre"
 }

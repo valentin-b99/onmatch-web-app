@@ -24,13 +24,13 @@ const SidebarSettings = ({
   return (
     <div>
       <div className={css.marginBottom}>
-        <OnMatchSubscriptionCard formule="standard" />
+        <OnMatchSubscriptionCard formule="standard" shadow="none" />
       </div>
       <div className={css.marginBottom}>
-        <OnMatchSubscriptionCard formule="blue" />
+        <OnMatchSubscriptionCard formule="blue" shadow="none"/>
       </div>
       <div className={css.marginBottom}>
-        <OnMatchSubscriptionCard formule="diamant" />
+        <OnMatchSubscriptionCard formule="diamant" shadow="none"/>
       </div>
 
       <h2 className={css.accountParam}>

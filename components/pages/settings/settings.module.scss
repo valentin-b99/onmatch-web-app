@@ -11,14 +11,14 @@
 
     h1 {
       font-weight: 600;
-      font-size: 40px;
+      font-size: $fontSizeBigTitle;
       margin-top: 0;
       margin-bottom: 10px;
     }
 
     h2 {
       font-weight: 400;
-      font-size: 30px;
+      font-size: $fontSizeTitle;
       margin: 0;
     }
   }
@@ -26,8 +26,7 @@
 
 .settingsCard {
   position: relative;
-  background: $colorGreyExtraLight;
-  box-shadow: -1px 0px 5px $colorBlack-025;
+  background: $colorWhite;
   border-radius: 0px 0px 10px 10px;
   height: 100%;
   padding: 20px;
@@ -47,10 +46,12 @@
     height: 570px;
 
     .content {
+      font-size: $fontSizeSmall;
       color: $colorBlue;
       margin-left: 20px;
 
       .setting {
+        font-size: $fontSizeSmall;
         align-items: center;
         color: black;
         display: grid;
@@ -58,7 +59,8 @@
 
         .input {
           margin-left: auto;
-          background: $colorGreyExtraLight;
+          width: 250px;
+          border-radius: 5px;
         }
       }
 
@@ -69,7 +71,8 @@
   }
 
   .profile {
-    width: 54%;
+    width: 42%;
+    margin-right: 42px;
   }
 
   .editPassword {

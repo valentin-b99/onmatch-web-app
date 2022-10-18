@@ -35,12 +35,12 @@
 
       .name {
         font-weight: bold;
-        font-size: 24px;
+        font-size: $fontSizeTitle;
         line-height: 24px;
       }
 
       .localisation {
-        font-size: 14px;
+        font-size: $fontSizeSmall;
         color: $colorGreyMiddle;
       }
 
@@ -57,15 +57,15 @@
 
       .title {
         font-weight: bolder;
-        font-size: 24px;
+        font-size: $fontSizeTitle;
 
         .link {
-          font-size: 12px;
+          font-size: $fontSizeSmall;
           color: $colorBlueLight;
         }
 
         .description {
-          font-size: 13px;
+          font-size: $fontSizeSmall;
           line-height: 15px;
           color: $colorGreyMiddle;
         }
@@ -105,7 +105,7 @@
 .question {
   &Text {
     font-weight: bolder;
-    font-size: 18px;
+    font-size: $fontSizeCommon;
     margin-bottom: 15px;
   }
 
