@@ -4,112 +4,89 @@
   .head {
     display: flex;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 
     .userTitle {
       margin-left: 50px;
       color: $colorDarkGrey;
 
       h1 {
-        font-weight: bold;
-        font-size: $fontSizeBigTitle;
+        font-weight: 600;
+        font-size: 40px;
         margin-top: 0;
         margin-bottom: 10px;
       }
 
       h2 {
-        font-size: $fontSizeSmallTitle;
+        font-weight: 400;
+        font-size: 30px;
         margin: 0;
       }
     }
   }
 
   h3 {
-    font-weight: bold;
-    font-size: $fontSizeSmallTitle;
+    font-weight: 600;
+    font-size: 24px;
     line-height: 36px;
     color: $colorDarkGrey;
-    margin: 20px 0 0 0;
+    margin-top: 20px;
+    margin-bottom: 0;
   }
 
   p {
     font-weight: 500;
-    font-size: $fontSizeCommon;
+    font-size: 18px;
     line-height: 27px;
     color: $colorDarkGrey;
     margin: 0;
     padding-left: 15px;
   }
 
-  .content {
-    display: grid;
-    gap: 20px;
-    grid-template-rows: 1fr 2fr;
-    grid-template-columns: 1fr 1fr;
+  .skills {
+    padding-left: 15px;
+    display: flex;
 
-    .profile {
-      width: 130%;
+    & > div:not(:last-child) {
+      margin-right: 10px;
     }
 
-    .skills {
-      .skillsIcons {
-        display: flex;
-        gap: 50px;
-        padding-left: 15px;
+    .empty {
+      color: $colorGreyMiddle;
+    }
+  }
 
-        & > div:not(:last-child) {
-          margin-right: 10px;
-        }
+  .experience {
+    margin-left: 10px;
+    padding-left: 5px;
+    margin-bottom: 10px;
 
-        .empty {
-          color: $colorGreyMiddle;
-        }
-      }
+    border-left: 3px solid $colorBlue;
+
+    h5 {
+      margin: 0;
+      font-size: 16px;
     }
 
-    .experiences {
-      .experience {
-        margin: 0 0 20px 10px;
-        padding-left: 5px;
+    div {
+      color: $colorGrey-08;
+    }
+  }
 
-        border-left: 3px solid $colorBlue;
+  .education {
+    margin-left: 10px;
+    padding-left: 5px;
+    margin-bottom: 10px;
 
-        h5 {
-          margin: 0;
-          font-size: $fontSizeCommon;
-        }
+    border-left: 3px solid $colorBlue;
 
-        div {
-          color: $colorGrey-08;
-        }
-      }
+    h5 {
+      margin: 0;
+      font-size: 16px;
     }
 
-    .educations {
-      .education {
-        margin: 0 0 20px 10px;
-        padding-left: 5px;
-
-        border-left: 3px solid $colorBlue;
-
-        h5 {
-          margin: 0;
-          font-size: 16px;
-        }
-
-        div {
-          color: $colorGrey-08;
-        }
-      }
-    }
-
-    .contacts {
-      width: 70%;
-      margin: 0 0 0 30%;
-
-      b {
-        margin-right: 4px;
-      }
+    div {
+      color: $colorGrey-08;
     }
   }
 }

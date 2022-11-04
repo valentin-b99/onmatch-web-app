@@ -13,7 +13,7 @@ const SettingsPage = ({ user }) => {
     <div>
       <Card
         shadow="none"
-        background="white"
+        background="none"
         padding="28-28"
         className={css.headerCard}
       >
