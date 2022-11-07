@@ -51,11 +51,7 @@ const OffersPage = ({
   const { t } = useTranslation('offers');
 
   return (
-    <div className={`${
-      css.card
-    } ${
-      css.spacing
-    }`}>
+    <div className={`${css.card} ${css.spacing}`}>
       <div className={css.content}>
         <Card background="white" padding="28-28">
           <div className={css.profile}>

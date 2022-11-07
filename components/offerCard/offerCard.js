@@ -42,7 +42,7 @@ const OfferCard = ({
       <Card
         padding="12-14"
         shadow="extraLighter"
-        className={`${css.offerCard} ${css[`${className}`]}`}
+        className={`${css.offerCard} ${css[className]}`}
         backgroundHover={backgroundHover}
       >
         <div className={css.offerCardHeader}>

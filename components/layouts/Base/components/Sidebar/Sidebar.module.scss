@@ -73,7 +73,14 @@
 
   .sidebarContent {
     /* stylelint-disable */
-    height: calc(100vh - ($topBarHeight + $sideBarNavBarMarginBottom + $sideBarNavBarWrapperTopPadding + ($sideBarNavBarLinkPadding * 2) + $sideBarNavBarIconHeight + $sideBarNavBarHighlightBorderHeight));
+    height: calc(100vh - (
+      $topBarHeight 
+      + $sideBarNavBarMarginBottom 
+      + $sideBarNavBarWrapperTopPadding 
+      + ($sideBarNavBarLinkPadding * 2) 
+      + $sideBarNavBarIconHeight 
+      + $sideBarNavBarHighlightBorderHeight
+    ));
     /* stylelint-enable */
     padding: 10px;
 

@@ -40,33 +40,33 @@ const SettingsPage = ({ user }) => {
             <div className={css.setting}>
               <h2>{t('number')}</h2>
               <Input 
-                id="1" 
+                id="number" 
                 className={css.input} 
                 value={user.number} 
               />
               <h2>{t('common:email')}</h2>
               <Input 
-                id="2" 
+                id="mail" 
                 className={css.input} 
                 value={user.email}
               />
               <h2>{t('common:password')}</h2>
               <Input 
-                id="3" 
+                id="password" 
                 className={css.input} 
                 type="password" 
                 value={user.password}
               />
               <h2>{t('birthday')}</h2>
               <Input 
-                id="4" 
+                id="date" 
                 type="date"
                 className={`${css.input} ${css.date}`} 
                 value={user.date} 
               />
               <h2>{t('location')}</h2>
               <Input 
-                id="5" 
+                id="location" 
                 className={css.input} 
                 value={user.location}
               />
@@ -98,7 +98,7 @@ const SettingsPage = ({ user }) => {
                 {t('common:password')}
               </h2>
               <Input 
-                id="1" 
+                id="oldPassword" 
                 className={css.input} 
                 type="password"/>
               <h2>
@@ -107,7 +107,7 @@ const SettingsPage = ({ user }) => {
                 {t('common:password')}
               </h2>
               <Input 
-                id="2" 
+                id="newPassword" 
                 className={css.input} 
                 type="password"
               />
@@ -119,7 +119,7 @@ const SettingsPage = ({ user }) => {
                 {t('common:password')}
               </h2>
               <Input 
-                id="3" 
+                id="confirmPassword" 
                 className={css.input} 
                 type="password"
               />
