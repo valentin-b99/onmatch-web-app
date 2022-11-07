@@ -10,12 +10,7 @@ const CvPage = ({ profile }) => {
   const { t } = useTranslation('cvtheque');
 
   return (
-    <Card
-      shadow="none"
-      background="greyTooLight"
-      padding="28-28"
-      className={css.profileContainer}
-    > 
+    <Card shadow="none" background="greyTooLight" padding="28-28" className={css.profileContainer}    > 
       <div className={css.head}>
         <Avatar src={profile.avatar} name={profile.name} size="large" />
         <div className={css.userTitle}>
@@ -25,35 +20,25 @@ const CvPage = ({ profile }) => {
       </div>
        
       <div className={css.content}>
-        <Card className={css.profile} 
-          shadow="lighter"
-        >
+        <Card className={css.profile} shadow="lighter">
           <h3>
             {t('common:profile')}
           </h3>
           <p>
             {profile.description}
           </p>
-          <Card className={css.skills} 
-            shadow="none" 
-            background="transparent"
-          >
+          <Card className={css.skills} shadow="none" background="transparent">
             <h3>{t('skills')}</h3>
             <div className={css.skillsIcons}>
               {profile.skills.slice(0, 10).map(skill => (
-                <SkillCard
-                  key={skill.title}
-                  {...skill}
-                />
+                <SkillCard key={skill.title} {...skill} />
               ))}
               {profile.skills.length > 6 && <SkillCard content={`+${profile.skills.length - 10}`} />}
               {profile.skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
             </div>
           </Card>
         </Card>
-        <Card className={css.contacts} 
-          shadow="lighter"
-        >
+        <Card className={css.contacts} shadow="lighter">
           <h3>
             {t('contact')}
           </h3>
@@ -86,9 +71,7 @@ const CvPage = ({ profile }) => {
             {profile.linkedin}
           </p>
         </Card>
-        <Card className={css.experiences} 
-          shadow="lighter"
-        >
+        <Card className={css.experiences} shadow="lighter">
           <h3>
             {t('experience')}
           </h3>
@@ -105,9 +88,7 @@ const CvPage = ({ profile }) => {
             </div>
           ))}
         </Card>
-        <Card className={css.educations} 
-          shadow="lighter"
-        >
+        <Card className={css.educations} shadow="lighter">
           <h3>
             {t('education')}
           </h3>
