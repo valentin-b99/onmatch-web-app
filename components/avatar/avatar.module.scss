@@ -37,7 +37,7 @@
       background-color: $colorGreen;
     }
 
-    &.absent {
+    &.idle {
       background-color: $colorOrange;
     }
 
@@ -46,7 +46,7 @@
     }
 
     &.disconnected {
-      background-color: $colorGreyMiddle;
+      background-color: $colorRed;
     }
   }
 

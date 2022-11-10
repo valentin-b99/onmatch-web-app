@@ -1,11 +1,13 @@
 import { useSprings, animated, to as interpolate } from '@react-spring/web';
 import { useDrag } from '@use-gesture/react';
-
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import MainCard from 'components/mainCard/mainCard';
 import Button from 'components/button/button';
-
+import { socket } from 'utils/socket';
 import css from './homePage.module.scss';
+
+import { strapi } from 'redux/DataFetcher';
+
 
 const DEFAULT_VALUES = {
   x: 0,
@@ -17,6 +19,8 @@ const DEFAULT_VALUES = {
 const HomePage = ({ isRecruiter, cards }) => {
   const [currentCards, setCurrentCards] = useState([...cards.reverse()]);
   const [props, api] = useSprings(currentCards.length, () => DEFAULT_VALUES);
+
+  const currentUser = strapi?.user;
 
   const removeTopCard = () => {
     setTimeout(() => {
@@ -107,6 +111,12 @@ const HomePage = ({ isRecruiter, cards }) => {
 
     handleSubmitSuperlike();
   };
+
+  useEffect(async () => {
+    if (currentUser) {
+      await socket.emit('set:user:id', currentUser.id);
+    }
+  }, []);
 
   return (
     <div className={css.card}>

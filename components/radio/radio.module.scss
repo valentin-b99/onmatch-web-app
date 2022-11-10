@@ -36,8 +36,8 @@
         line-height: $inputRadioSize;
         border-radius: 50%;
         background: $colorWhite;
-        top: $inputRadioSize / 2;
-        left: $inputRadioSize / 2;
+        top: calc($inputRadioSize / 2);
+        left: calc($inputRadioSize / 2);
         transform: translate(-50%, -50%);
 
         @extend %transition;
