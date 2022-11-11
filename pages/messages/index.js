@@ -46,7 +46,7 @@ const Messages = () => {
           <MessageCard
             key={messageRoom.id}
             avatar={getFileUrl(recipient?.userInformation?.avatar, 'avatar')}
-            name={`${recipient.userInformation.firstName  } ${  recipient.userInformation.lastName}`}
+            name={`${recipient.userInformation.firstName} ${recipient.userInformation.lastName}`}
             message={lastMessage.content}
             time={lastMessageDate}
             status={recipient.userConnectionStatus.status}
