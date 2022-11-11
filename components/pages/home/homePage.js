@@ -20,8 +20,6 @@ const HomePage = ({ isRecruiter, cards }) => {
   const [currentCards, setCurrentCards] = useState([...cards.reverse()]);
   const [props, api] = useSprings(currentCards.length, () => DEFAULT_VALUES);
 
-  const currentUser = strapi?.user;
-
   const removeTopCard = () => {
     setTimeout(() => {
       setCurrentCards(prevState => prevState.slice(0, -1));
@@ -113,8 +111,9 @@ const HomePage = ({ isRecruiter, cards }) => {
   };
 
   useEffect(async () => {
-    if (currentUser) {
-      await socket.emit('set:user:id', currentUser.id);
+    const user = strapi?.user;
+    if (user) {
+      await socket.emit('set:user:id', user.id);
     }
   }, []);
 
