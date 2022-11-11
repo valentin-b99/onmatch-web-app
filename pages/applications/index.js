@@ -28,9 +28,7 @@ const Applications = () => {
       sidebarContent={<SidebarContent />}
       topbarContent={<TopbarContent />}
       title="Applications"
-    >
-
-    </Base>
+    />
   );
 };
 

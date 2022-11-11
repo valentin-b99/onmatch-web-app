@@ -178,7 +178,7 @@
 
         a {
           font-weight: 500;
-          font-size: 14px;
+          font-size: $fontSizeSmall;
           line-height: 21px;
           text-decoration-line: underline;
           color: $colorBlueMiddle;
@@ -197,7 +197,7 @@
       margin-top: 20px;
       text-decoration: underline;
       font-weight: 600;
-      font-size: 14px;
+      font-size: $fontSizeSmall;
       line-height: 21px;
       color: $colorGreyMiddle;
 

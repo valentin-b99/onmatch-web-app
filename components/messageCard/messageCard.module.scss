@@ -24,7 +24,7 @@
 
   .messageContent {
     font-weight: normal;
-    font-size: 13px;
+    font-size: $fontSizeSmall;
     line-height: 15px;
     color: $colorDarkGrey;
     margin-bottom: 10px;
@@ -34,15 +34,14 @@
   }
 
   .messageName {
-    font-weight: 500;
-    font-size: 24px;
+    font-size: $fontSizeTitle;
     line-height: 36px;
     color: $colorDarkGrey;
   }
 
   .time {
     font-weight: bold;
-    font-size: 15px;
+    font-size: $fontSizeSmall;
     line-height: 16px;
     color: $colorDarkGrey;
     margin-left: 5px;

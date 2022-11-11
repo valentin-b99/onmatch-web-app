@@ -10,7 +10,7 @@
         font-family: $primaryFont;
         font-style: normal;
         font-weight: 500;
-        font-size: 14px;
+        font-size: $fontSizeSmall;
         cursor: pointer;
         position: relative;
         border-radius: 3px;
@@ -34,7 +34,7 @@
             height: 100%;
             content: '\e91a'; // omi-check
             font-family: OnMatchIcon, arial, sans-serif;
-            font-size: 12px;
+            font-size: $fontSizeSmall;
             display: flex;
             align-items: center;
             justify-content: center;

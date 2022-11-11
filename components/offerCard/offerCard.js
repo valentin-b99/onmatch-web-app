@@ -41,8 +41,8 @@ const OfferCard = ({
     <LinkWrapper route={route}>
       <Card
         padding="12-14"
-        shadow="lighter"
-        className={`${css.offerCard} ${className}`}
+        shadow="extraLighter"
+        className={`${css.offerCard} ${css[className]}`}
         backgroundHover={backgroundHover}
       >
         <div className={css.offerCardHeader}>

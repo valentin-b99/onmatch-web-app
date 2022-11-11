@@ -291,7 +291,7 @@ describe('Test sidebar content', () => {
         .contains(`Bonjour ${MOCKED_USER.firstName}`);
       cy.get('h3 > a[href*="/profile"]')
         .should('have.css', 'font-weight', '600')
-        .should('have.css', 'font-size', '26px');
+        .should('have.css', 'font-size', '24px');
     });
   });
 

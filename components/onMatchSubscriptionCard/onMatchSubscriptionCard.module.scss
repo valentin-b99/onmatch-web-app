@@ -4,7 +4,7 @@
   position: relative;
 
   font-family: $primaryFont;
-  font-size: 24px;
+  font-size: $fontSizeTitle;
   text-align: center;
   color: $colorDarkGrey;
 
@@ -17,6 +17,6 @@
   position: relative;
 
   font-family: $primaryFont;
-  font-size: 14px;
+  font-size: $fontSizeSmall;
   text-align: center;
 }

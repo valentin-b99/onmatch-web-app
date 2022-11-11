@@ -14,7 +14,7 @@ const TopbarContent = ({
   title,
   logo,
 }) => {
-  const { t } = useTranslation('applications');
+  const { t } = useTranslation('common');
 
   return (
     <div className={css.wrapper}>
