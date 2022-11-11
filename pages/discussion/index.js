@@ -10,6 +10,7 @@ import Button from 'components/button/button';
 import Input from 'components/input/input';
 import Avatar from 'components/avatar/avatar';
 import MessageBubble from 'components/messageBubble/messageBubble';
+
 import css from './discussion.module.scss';
 
 const Discussion = () => {
