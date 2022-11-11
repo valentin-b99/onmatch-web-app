@@ -49,6 +49,7 @@
     "redux": "^4.1.2",
     "redux-thunk": "^2.4.1",
     "sass": "^1.45.1",
+    "socket.io-client": "^4.5.3",
     "strapi-sdk-js": "^2.2.0",
     "url-join": "^4.0.1"
   },

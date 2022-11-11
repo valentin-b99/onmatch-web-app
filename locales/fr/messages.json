@@ -1,0 +1,8 @@
+{
+    "dateHour": "il y a {{time}} heures",
+    "dateMinute": "il y a {{time}} minutes",
+    "dateDay": "il y a {{time}} jours",
+    "sidebarContent": "Page Message",
+    "sidebarTitle": "Messages",
+    "topbarContent": "Messages"
+}

@@ -7,7 +7,7 @@ import css from './avatar.module.scss';
  * @param {string} src - Define avatar's picture.
  * @param {string} name - Define avatar's name and alt.
  * @param {string} size - Define avatar's size (small or medium or large).
- * @param {string} status - Define badge's status (connected or absent or busy or disconnected.
+ * @param {string} status - Define badge's status (connected or idle or busy or disconnected.
  * @param {Function} handleEdit - Set user's avatar value (edit data & display)
  *
 */

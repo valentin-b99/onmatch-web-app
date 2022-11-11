@@ -1,11 +1,13 @@
 import { useSprings, animated, to as interpolate } from '@react-spring/web';
 import { useDrag } from '@use-gesture/react';
-
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import MainCard from 'components/mainCard/mainCard';
 import Button from 'components/button/button';
-
+import { socket } from 'utils/socket';
 import css from './homePage.module.scss';
+
+import { strapi } from 'redux/DataFetcher';
+
 
 const DEFAULT_VALUES = {
   x: 0,
@@ -107,6 +109,13 @@ const HomePage = ({ isRecruiter, cards }) => {
 
     handleSubmitSuperlike();
   };
+
+  useEffect(async () => {
+    const user = strapi?.user;
+    if (user) {
+      await socket.emit('set:user:id', user.id);
+    }
+  }, []);
 
   return (
     <div className={css.card}>
