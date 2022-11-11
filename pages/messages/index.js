@@ -50,7 +50,7 @@ const Messages = () => {
             message={lastMessage.content}
             time={lastMessageDate}
             status={recipient.userConnectionStatus.status}
-            link={`/discussion?id=${ messageRoom.id}`}
+            link={`/discussion?id=${messageRoom.id}`}
           />
         );
       })}
