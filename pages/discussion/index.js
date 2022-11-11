@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
+import useTranslation from 'next-translate/useTranslation';
 
 import { strapi } from 'redux/DataFetcher';
 import { socket } from 'utils/socket';
@@ -14,15 +15,15 @@ import MessageBubble from 'components/messageBubble/messageBubble';
 import css from './discussion.module.scss';
 
 const Discussion = () => {
-  const currentUser = strapi?.user;
+  const { t } = useTranslation('discussion');
   const router = useRouter();
+
   const [messages, setMessages] = useState([]);
   const [recipient, setRecipient] = useState(null);
   const [text, setText] = useState('');
-
-
+  
+  const currentUser = strapi?.user;
   const messageRoomId = router.query.id;
-
 
   const sendMessage = async () => {
     if (text.length < 1) {
@@ -58,9 +59,8 @@ const Discussion = () => {
   };
 
   useEffect(async () => {
-    const url = 'messages/rooms';
     const user = strapi?.user;
-    await strapi.findOne(url, messageRoomId).then(res => {
+    await strapi.findOne('messages/rooms', messageRoomId).then(res => {
       if (!res.users.find(u => u.id === user.id)) {
         router.push('/messages', '/messages');
       }
@@ -89,7 +89,7 @@ const Discussion = () => {
 
   return (
     <LayoutBase
-      sidebarContent="Discussion page sidebar content"
+      sidebarContent={t('sidebarContent')}
       topbarContent={<div className={css.header}>
         <div className={css.headerLeft}>
           <Avatar
@@ -106,7 +106,7 @@ const Discussion = () => {
           </div>
         </div>
       </div>}
-      title="Discussion"
+      title={t('sidebarTitle')}
     >
       <div className={css.container}>
         <div className={css.messages}>
@@ -120,7 +120,7 @@ const Discussion = () => {
               <div key={message.id}>
                 <MessageBubble
                   avatar={getFileUrl(avatar)}
-                  status={recipient?.userConnectionStatus.status}
+                  status={isMessageFromCurrentUser ? '' : recipient?.userConnectionStatus.status}
                   me={isMessageFromCurrentUser}
                   message={message.msg}
                 />
@@ -129,12 +129,12 @@ const Discussion = () => {
           })}
         </div>
         <div className={css.footer}>
-          <div className={css.footer_input}>
-            <Input label="Nouveau message" onChange={e => setText(e.target.value)} value={text} />
+          <div className={css.footerInput}>
+            <Input label={t('newMessage')} onChange={e => setText(e.target.value)} value={text} />
           </div>
-          <div className={css.footer_button}>
+          <div className={css.footerButton}>
             <Button primary onClick={sendMessage}>
-              Envoyer
+              {t('send')}
             </Button>
           </div>
         </div>

@@ -1,16 +1,19 @@
 import { useState, useEffect } from 'react';
+import useTranslation from 'next-translate/useTranslation';
+
 import { getFileUrl } from 'utils/getFiles';
 import { strapi } from 'redux/DataFetcher';
+
 import LayoutBase from 'components/layouts/Base/Base';
 import MessageCard from 'components/messageCard/messageCard';
 
 const Messages = () => {
+  const { t } = useTranslation('messages');
   const currentUser = strapi?.user;
   const [messageRooms, setMessageRooms] = useState([]);
 
   useEffect(async () => {
-    const url = 'messages/rooms';
-    const Rooms = await strapi.find(url);
+    const Rooms = await strapi.find('messages/rooms');
     setMessageRooms(Rooms);
   }, []);
 
@@ -23,18 +26,18 @@ const Messages = () => {
     const diffInDays = diffInHours / 24;
     if (diffInHours < 24) {
       if (diffInHours < 1) {
-        return `il y a ${Math.floor(diffInHours * 60)} minutes`;
+        return t('dateMinute', { time: Math.floor(diffInHours * 60) });
       }
-      return `il y a ${Math.floor(diffInHours)} heures`;
+      return t('dateHour', { time: Math.floor(diffInHours) });
     }
-    return `il y a ${Math.floor(diffInDays)} jours`;
+    return t('dateDay', { time: Math.floor(diffInDays) });
   };
 
   return (
     <LayoutBase
-      sidebarContent="Messages page sidebar content"
-      topbarContent={<h3>Messages</h3>}
-      title="Messages"
+      sidebarContent={t('sidebarContent')}
+      topbarContent={<h3>{t('topbarContent')}</h3>}
+      title={t('sidebarTitle')}
     >
       {messageRooms.map(messageRoom => {
         const lastMessage = messageRoom.messages.length
