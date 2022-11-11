@@ -106,7 +106,7 @@
       .modalTitle {
         font-style: normal;
         font-weight: 600;
-        font-size: 14px;
+        font-size: $fontSizeSmall;
         line-height: 16px;
         text-align: center;
         letter-spacing: 1px;
@@ -130,7 +130,7 @@
 
         a {
           font-weight: 500;
-          font-size: 14px;
+          font-size: $fontSizeSmall;
           line-height: 21px;
           text-decoration-line: underline;
           color: $colorBlueMiddle;
@@ -150,7 +150,7 @@
 
         font-style: normal;
         font-weight: 600;
-        font-size: 14px;
+        font-size: $fontSizeSmall;
         line-height: 16px;
 
         display: flex;

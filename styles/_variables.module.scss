@@ -3,6 +3,7 @@ $colorWhite: #fff;
 $colorWhite-08: rgba(255, 255, 255, 0.8);
 $colorWhite-09: rgba(255, 255, 255, 0.9);
 
+$colorGreyExtraLighter: #fafafa;
 $colorGreyExtraLight: #f5f5f5;
 $colorGreyLight: #e5e5e5;
 $colorDarkGrey: #444444;
@@ -34,7 +35,9 @@ $scrollbarHover: #004683;
 $gradientColorDarkBlueToBlue: linear-gradient(90deg, $colorDarkBlue 0.6%, $colorBlue 100%);
 
 // Fonts
-$primaryFont: poppins, arial, sans-serif;
+$primaryFont: poppins,
+  arial,
+  sans-serif;
 
 // Height and Width
 $sideBarWidth: 400px;
@@ -47,10 +50,17 @@ $sideBarNavBarIconHeight: 35px;
 $sideBarNavBarHighlightBorderHeight: 3px;
 $topBarHeight: 80px;
 
+$fontSizeBigTitle: 36px;
+$fontSizeTitle: 24px;
+$fontSizeSmallTitle: 20px;
+$fontSizeCommon: 18px;
+$fontSizeSmall: 14px;
+
 :export {
   colorWhite: $colorWhite;
   colorWhite-08: $colorWhite-08;
   colorWhite-09: $colorWhite-09;
+  colorGreyExtraLighter: $colorGreyExtraLighter;
   colorGreyExtraLight: $colorGreyExtraLight;
   colorGreyLight: $colorGreyLight;
   colorDarkGrey: $colorDarkGrey;

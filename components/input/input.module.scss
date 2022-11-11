@@ -9,7 +9,7 @@
 
   .textInput {
     color: $colorDarkBlue;
-    font-size: 16px;
+    font-size: $fontSizeCommon;
     font-family: $primaryFont;
 
     border: none;
@@ -67,7 +67,7 @@
   }
 
   label {
-    font-size: 14px;
+    font-size: $fontSizeSmall;
     color: $colorBlueMiddle;
 
     position: absolute;
@@ -130,7 +130,7 @@
 
 .errorMessage {
   color: $colorRed;
-  font-size: 13px;
+  font-size: $fontSizeSmall;
   margin-top: -8px;
   text-align: left;
 }

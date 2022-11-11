@@ -6,9 +6,10 @@
   font-family: $primaryFont;
   font-style: normal;
   font-weight: normal;
-  font-size: 14px;
+  font-size: $fontSizeSmall;
   line-height: 21px;
   color: $colorGrey-08;
+
   %transition {
     transition: 0.3s;
   }

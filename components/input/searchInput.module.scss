@@ -30,7 +30,7 @@
       transform: translateY(-50%);
       content: '\e900'; // omi-search
       font-family: OnMatchIcon, arial, sans-serif;
-      font-size: 15px;
+      font-size: $fontSizeSmall;
       color: $colorGrey-08;
     }
   }

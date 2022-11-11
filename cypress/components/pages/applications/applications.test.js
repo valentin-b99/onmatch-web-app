@@ -143,10 +143,10 @@ describe('Tests the default props of Applications page', () => {
       cy.get('div[class*="_description_"]').contains(DEFAULT_PROPS.description);
     });
 
-    it('Should be grey with a size of 13px ', () => {
+    it('Should be grey with a size of 14px ', () => {
       mount(<ApplicationsPage {...DEFAULT_PROPS}/>);
       cy.get('div[class*="_description_"]')
-        .should('have.css', 'font-size', '13px')
+        .should('have.css', 'font-size', '14px')
         .should('have.css', 'color', hexToRgb(Style.colorGreyMiddle));
     });
   });

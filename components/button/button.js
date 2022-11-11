@@ -73,7 +73,7 @@ const Button = ({
     <div className={css.content}>
       {icon && (
         <div className={!children ? css[`icon${stringCapitalize(size)}`] : css.icon}>
-          <i className={`omi-${icon}`} />
+          <i className={`omi-${icon} ${css[`text${stringCapitalize(color)}`]}`} />
         </div>
       )}
       {children}

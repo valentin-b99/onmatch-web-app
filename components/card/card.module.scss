@@ -30,6 +30,10 @@
   }
 
   &.shadow {
+    &ExtraLighter {
+      box-shadow: 0px 1px 2px $colorBlack-025;
+    }
+
     &Lighter {
       box-shadow: 0px 2px 5px $colorBlack-025;
     }

@@ -11,14 +11,14 @@
 
     h1 {
       font-weight: 600;
-      font-size: 40px;
+      font-size: $fontSizeBigTitle;
       margin-top: 0;
       margin-bottom: 10px;
     }
 
     h2 {
       font-weight: 400;
-      font-size: 30px;
+      font-size: $fontSizeTitle;
       margin: 0;
     }
   }
@@ -26,7 +26,7 @@
 
 .tabbarContent {
   position: relative;
-  background: $colorGreyExtraLight;
+  background-color: $colorGreyExtraLight;
   box-shadow: -1px 0px 5px $colorBlack-025;
   border-radius: 0px 0px 10px 10px;
   height: 581px;

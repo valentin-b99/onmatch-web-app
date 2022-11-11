@@ -16,12 +16,12 @@ const ProfilePageRecruiter = () => {
     <div>
       <Card
         shadow="lighter"
-        background="greyExtraLight"
+        background="white"
         padding="28-28"
         className={css.headerCard}
       >
         <Avatar
-          src="https://i.imgur.com/fttbGKi.png"
+          src="https://i.imgur.com/IjmPLlL.png"
           name="Emilie Rose"
           size="large"
           handleEdit

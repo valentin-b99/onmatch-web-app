@@ -1,0 +1,81 @@
+@import '~/styles/_variables.module.scss';
+
+.headerCard {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+
+  .userTitle {
+    margin-left: 50px;
+    color: $colorDarkGrey;
+
+    h1 {
+      font-weight: 600;
+      font-size: $fontSizeBigTitle;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-weight: 400;
+      font-size: $fontSizeTitle;
+      margin: 0;
+    }
+  }
+}
+
+.settingsCard {
+  position: relative;
+  background: $colorWhite;
+  border-radius: 0px 0px 10px 10px;
+  height: 100%;
+  padding: 20px;
+
+  display: flex;
+  align-content: flex-start;
+  flex-wrap: wrap;
+
+  .cardWrapper {
+    flex: 1 1 350px;
+    margin: 10px;
+    max-width: 350px;
+  }
+
+  .profile,
+  .editPassword {
+    height: 570px;
+
+    .content {
+      font-size: $fontSizeSmall;
+      color: $colorBlue;
+      margin-left: 20px;
+
+      .setting {
+        font-size: $fontSizeSmall;
+        align-items: center;
+        color: black;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+
+        .input {
+          margin-left: auto;
+          width: 250px;
+          border-radius: 5px;
+        }
+      }
+
+      .button {
+        margin-top: 42px;
+      }
+    }
+  }
+
+  .profile {
+    width: 42%;
+    margin-right: 42px;
+  }
+
+  .editPassword {
+    width: 42%;
+  }
+}

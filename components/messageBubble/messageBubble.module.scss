@@ -17,7 +17,7 @@
     font-family: $primaryFont;
     font-style: normal;
     font-weight: normal;
-    font-size: 18px;
+    font-size: $fontSizeCommon;
     line-height: 27px;
     color: $colorBlack;
   }
@@ -40,7 +40,7 @@
     font-family: $primaryFont;
     font-style: normal;
     font-weight: normal;
-    font-size: 18px;
+    font-size: $fontSizeCommon;
     line-height: 27px;
     color: $colorWhite;
   }
