@@ -21,7 +21,7 @@ const Discussion = () => {
   const [messages, setMessages] = useState([]);
   const [recipient, setRecipient] = useState(null);
   const [text, setText] = useState('');
-  
+
   const currentUser = strapi?.user;
   const messageRoomId = router.query.id;
 
@@ -44,15 +44,13 @@ const Discussion = () => {
       userId: message.user,
       updatedAt: message.updatedAt,
     };
-    // eslint-disable-next-line no-shadow
-    setMessages(messages => [...messages, newMessage]);
+    setMessages(_messages => [..._messages, newMessage]);
   };
 
   const handleSocketUpdateUserStatus = newUserConnectionInfo => {
     if (newUserConnectionInfo.userId === recipient.id) {
-      // eslint-disable-next-line no-shadow
-      setRecipient(recipient => ({
-        ...recipient,
+      setRecipient(_recipient => ({
+        ..._recipient,
         userConnectionStatus: newUserConnectionInfo.userConnectionStatus,
       }));
     }
@@ -99,7 +97,7 @@ const Discussion = () => {
           />
           <div className={css.headerLeftText}>
             <h3>
-              {recipient?.userInformation?.firstName} 
+              {recipient?.userInformation?.firstName}
               {' '}
               {recipient?.userInformation?.lastName}
             </h3>
@@ -112,8 +110,8 @@ const Discussion = () => {
         <div className={css.messages}>
           {messages.map(message => {
             const isMessageFromCurrentUser = message.userId === currentUser.id;
-            const avatar = isMessageFromCurrentUser 
-              ? currentUser?.userInformation?.avatar 
+            const avatar = isMessageFromCurrentUser
+              ? currentUser?.userInformation?.avatar
               : recipient?.userInformation?.avatar;
 
             return (
