@@ -12,7 +12,7 @@ const TYPE_MAPPING = {
   },
   recruiter: {
     home: '/',
-    file: '/applications',
+    file: '/offers',
     bubble: '/messages',
     books: '/cvtheque',
   },
