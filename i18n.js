@@ -12,6 +12,6 @@ module.exports = {
     '/cvtheque' : ['cvtheque'],
     '/cvtheque/[id]' : ['cvtheque'],
     '/messages' : ['messages'],
-    '/discussion' : ['discussion'],
+    '/messages/[id]' : ['messages'],
   },
 };

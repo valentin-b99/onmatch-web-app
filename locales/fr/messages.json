@@ -1,8 +1,13 @@
 {
+    "dateNow": "à l'instant",
     "dateHour": "il y a {{time}} heures",
     "dateMinute": "il y a {{time}} minutes",
     "dateDay": "il y a {{time}} jours",
     "sidebarContent": "Page Message",
     "sidebarTitle": "Messages",
-    "topbarContent": "Messages"
+    "topbarContent": "Messages",
+    "sidebarContentDiscussion": "Page de discussion",
+    "sidebarTitleDiscussion": "Discussion",
+    "newMessage": "Nouveau message",
+    "send": "Envoyer"
 }
