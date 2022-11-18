@@ -1,4 +1,26 @@
 {
   "skillText": "Compétence requises",
-  "noSkill": "Aucun skills"
+  "noSkill": "Aucun skills",
+  "positionTaking" : "Prise de poste",
+  "contractType" : "Type de contract",
+  "education" : "Formation",
+  "experience" : "Expérience",
+  "salary" : "Salaire",
+  "thereWas" : "Il y a",
+  "hours" : "heures",
+  "now" : "Maintenant",
+  "lessThanOneMonth" : "moins d'un mois",
+  "betweenOneAndTwoMonths" : "entre 1 et 2 mois",
+  "betweenTwoAndThreeMonths" : "entre 2 et 3 mois",
+  "betweenThreeAndSixMonths" : "entre 3 et 6 mois",
+  "moreThanSixMonths" : "plus de 6 mois",
+  "permanentContract" : "CDI",
+  "fixedTermContract" : "CDD",
+  "alternant" : "Alternance",
+  "internship" : "Stage",
+  "fullTime" : "Temps plein",
+  "partTime" : "Temps partiel",
+  "interim" : "Interim",
+  "independant" : "Mission",
+  "civicService" : "Fonction publique"
 }

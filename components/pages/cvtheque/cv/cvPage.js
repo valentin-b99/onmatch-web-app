@@ -80,9 +80,10 @@ const CvPage = ({ profile }) => {
               <h5>{experience.title}</h5>
               <div>
                 {experience.company}
-                {t('from')}
+                {t('common:colonSpacing')}
+                {t('common:from')}
                 {experience.startDate}
-                {t('to')}
+                {t('common:to')}
                 {experience.endDate}
               </div>
             </div>

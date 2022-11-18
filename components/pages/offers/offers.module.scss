@@ -1,6 +1,8 @@
 @import '~/styles/_variables.module.scss';
 
 .card {
+  max-height: 80%;
+
   .content {
     display: grid;
     row-gap: 40px;
@@ -80,32 +82,40 @@
         .offer {
           display: flex;
 
-          align-items: center;
-          justify-content: flex-start;
-
+          line-height: 36px;
           white-space: nowrap;
-          margin: 10px auto;
+          flex-direction: column;
 
           .text {
-            font-size: $fontSizeCommon;
+            display: flex;
+            justify-content: space-between;
+            margin-left: 42px;
+            
+            font-size: $fontSizeSmallTitle;
+            font-style: $primaryFont;
             font-weight: bolder;
-            width: 250px;
-          }
-
-          .select {
-            width: 250px;
+            
+            .select {
+              font-size: $fontSizeCommon;
+              font-weight: normal;
+              width: 80%;
+            }
           }
         }
-
-        .spaced {
-          z-index: 2;
+      }
+      
+      .questions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        
+        .questionCard {
+          margin-bottom: 24px;
         }
       }
     }
 
     .bottom {
-      margin-top: 40px;
-
       .skillText {
         display: flex;
         align-items: center;
@@ -130,12 +140,4 @@
   }
 }
 
-.questionCard {
-  max-width: 350px;
 
-  &Text {
-    font-weight: bolder;
-    font-size: $fontSizeCommon;
-    margin-bottom: 15px;
-  }
-}
