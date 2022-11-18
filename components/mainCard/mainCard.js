@@ -7,6 +7,7 @@ import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';
 
 import css from './mainCard.module.scss';
+import { reactRouterV3Instrumentation } from '@sentry/react';
 
 /**
  * MainCard component.
@@ -34,22 +35,23 @@ import css from './mainCard.module.scss';
 */
 
 const MainCard = ({
-  firstName,
-  lastName,
-  companyName,
-  avatar,
-  city,
-  title,
-  description,
-  details = [],
-  skills = [],
-  buttonRoute,
-  isRecruiter = false,
-  className = '',
-  likeOpacity,
-  dislikeOpacity,
-  superlikeOpacity,
-}) => (
+   userInformation = [],
+  // lastName,
+  // companyName,
+  // avatar,
+  // city,
+  // title,
+  // description,
+  // details = [],
+  // skills = [],
+  // buttonRoute,
+  // isRecruiter = false,
+  // className = '',
+  // likeOpacity,
+  // dislikeOpacity,
+  // superlikeOpacity,
+}) => {
+return (
   <div className={css.wrapper}>
     <Card padding="0-0" shadow="lighter" className={`${css.card} ${className}`}>
       {!!likeOpacity && !!dislikeOpacity && !!superlikeOpacity && (
@@ -73,7 +75,7 @@ const MainCard = ({
       )}
       <div className={css.profile}>
         <div className={!isRecruiter ? css.avatarBorder : ''}>
-          <Avatar src={avatar} name={!isRecruiter ? companyName : `${firstName} ${lastName}`} size="medium" />
+          <Avatar src={avatar} name={!isRecruiter ? companyName : `${userInformation.firstName} ${lastName}`} size="medium" />
         </div>
         <div className={css.text}>
           <div className={css.name}>
@@ -132,5 +134,5 @@ const MainCard = ({
     </Card>
   </div>
 );
-
+          }
 export default MainCard;

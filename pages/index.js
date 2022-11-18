@@ -3,6 +3,10 @@ import SidebarHome from 'components/pages/home/sidebarHome';
 import TopbarHome from '../components/pages/home/topbarHome';
 import HomePage from 'components/pages/home/homePage';
 
+import { strapi } from 'redux/DataFetcher';
+import { useRouter } from 'next/router'
+import { useState, useEffect } from 'react';
+import axios from 'axios'; 
 // TODO
 const CARDS_JOB_SEEKER = [
   {
@@ -229,14 +233,24 @@ const CARDS_RECRUITER = [
   },
 ];
 
-const Home = () => (
-  <LayoutBase
+const Home = () => {
+
+  const [cards, setCards] = useState([]);
+  
+  useEffect(async () => {
+    const cards = await strapi.find('recruiters/job-seekers');
+    setCards(cards);
+  }, []);
+  console.log(cards);
+  return (
+   <LayoutBase
     sidebarContent={<SidebarHome />}
     topbarContent={<TopbarHome />}
     title="Accueil"
   >
-    <HomePage cards={CARDS_JOB_SEEKER} />
+    <HomePage cards={cards}/>
   </LayoutBase>
 );
+  }
 
 export default Home;
