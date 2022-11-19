@@ -28,17 +28,39 @@ const Register = () => {
   const submitForm = async event => {
     event.preventDefault();
 
+    console.log(strapi.sendEmailConfirmation("nboffredo@gmail.com"))
+
     try {
       const { user } = await strapi.register({ email, password });
+
       if (user) {
         strapi.setUser(user);
+        
+        strapi.sendEmailConfirmation(email)
+        /**
+         * TODO
+         * Prendre en compte la <Promise> retournée par la fonction sendEmailConfirmation de strapi.
+         */
+        
         router.push('/', '/');
+        
+        /**
+         * Todo
+         *  - Changement de la carte (
+         *    - Card superposée + Transition d'opacité
+         *    - Texte indiquant de rentrer le code reçu par mail
+         *    - Champs de texte pour rentrer le code 
+         *    - Lien de renvoie de mail
+         *        todo : 
+         *          - Onclick : redirection vers fonction d'envoie du mail (voir doc strapi)
+         */
       } else {
         toast.error('Oops ! Le compte n\'a pas pu être créé...');
       }
     } catch (e) {
       toast.error('Oops ! Une erreur est survenue...');
     }
+
   };
 
   return (
