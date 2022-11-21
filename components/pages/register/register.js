@@ -6,6 +6,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
 import { strapi } from 'redux/DataFetcher';
+import { set as setUser } from 'redux/user/actions.js';
 
 import css from './register.module.scss';
 
@@ -24,43 +25,24 @@ const Register = () => {
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [isRecruiter, setisRecruiter] = useState(true);
 
   const submitForm = async event => {
     event.preventDefault();
 
-    console.log(strapi.sendEmailConfirmation("nboffredo@gmail.com"))
-
     try {
-      const { user } = await strapi.register({ email, password });
+      const { user } = await strapi.register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' });
 
       if (user) {
-        strapi.setUser(user);
-        
-        strapi.sendEmailConfirmation(email)
-        /**
-         * TODO
-         * Prendre en compte la <Promise> retournée par la fonction sendEmailConfirmation de strapi.
-         */
-        
-        router.push('/', '/');
-        
-        /**
-         * Todo
-         *  - Changement de la carte (
-         *    - Card superposée + Transition d'opacité
-         *    - Texte indiquant de rentrer le code reçu par mail
-         *    - Champs de texte pour rentrer le code 
-         *    - Lien de renvoie de mail
-         *        todo : 
-         *          - Onclick : redirection vers fonction d'envoie du mail (voir doc strapi)
-         */
+        setUser(user);
+        router.push({pathname: '/confirmEmail', query: {email: email}});
       } else {
         toast.error('Oops ! Le compte n\'a pas pu être créé...');
       }
     } catch (e) {
       toast.error('Oops ! Une erreur est survenue...');
+      console.log(e)
     }
-
   };
 
   return (
