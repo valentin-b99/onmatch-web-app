@@ -11,7 +11,8 @@ const Profile = () => {
   useEffect(async () => {
     const profileCards = await strapi.find('users/informations/me');
     setProfileCard(profileCards);
-  }, []);
+    
+  },console.log('TRETRETERTER'), []);
   return (
     <LayoutBase
       sidebarContent={<SidebarProfileRecruiter />}
