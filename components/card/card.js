@@ -14,6 +14,7 @@ import { stringCapitalize } from 'utils/formatTools';
  * @param {string} cursor - Define the cursor style on the card
 */
 const Card = ({
+  user,
   border,
   shadow = 'light',
   background = 'white',

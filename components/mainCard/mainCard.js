@@ -7,6 +7,7 @@ import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';
 
 import css from './mainCard.module.scss';
+import { reactRouterV3Instrumentation } from '@sentry/react';
 
 /**
  * MainCard component.
@@ -34,22 +35,24 @@ import css from './mainCard.module.scss';
 */
 
 const MainCard = ({
-  firstName,
-  lastName,
-  companyName,
-  avatar,
-  city,
-  title,
-  description,
-  details = [],
-  skills = [],
-  buttonRoute,
-  isRecruiter = false,
-  className = '',
-  likeOpacity,
-  dislikeOpacity,
-  superlikeOpacity,
-}) => (
+   user,
+   jobOffer,
+  // lastName,
+  // companyName,
+   //avatar,
+  // city,
+  // title,
+  // description,
+  // details = [],
+  // skills = [],
+  // buttonRoute,
+   isRecruiter = false,
+   className = '',
+   likeOpacity,
+   dislikeOpacity,
+   superlikeOpacity,
+}) => {
+return (
   <div className={css.wrapper}>
     <Card padding="0-0" shadow="lighter" className={`${css.card} ${className}`}>
       {!!likeOpacity && !!dislikeOpacity && !!superlikeOpacity && (
@@ -73,14 +76,14 @@ const MainCard = ({
       )}
       <div className={css.profile}>
         <div className={!isRecruiter ? css.avatarBorder : ''}>
-          <Avatar src={avatar} name={!isRecruiter ? companyName : `${firstName} ${lastName}`} size="medium" />
+          <Avatar src={user.userInformation.avatar.url} name={!isRecruiter ? companyName : `${user.userInformation.firstName} ${user.userInformation.lastName}`} size="medium" />
         </div>
         <div className={css.text}>
           <div className={css.name}>
-            {!isRecruiter ? companyName : `${firstName} ${lastName}`}
+            {!isRecruiter ? companyName : `${user.userInformation.firstName} ${user.userInformation.lastName}`}
           </div>
           <div className={css.localisation}>
-            {city}
+            {user.userInformation.city}
             <br />
             <i className="omi-map-point" />
             &nbsp;
@@ -88,43 +91,41 @@ const MainCard = ({
           </div>
         </div>
       </div>
-      <div className={css.info}>
+       <div className={css.info}>
         <div className={css.title}>
-          {title}
+          {user.userInformation.title}
         </div>
         <div className={css.description}>
-          {description}
+          {user.userInformation.description}
         </div>
-        {details.map(detail =>
-          <div className={css.detail} key={detail.id}>
+          <div className={css.detail} >
             <div className={css.text}>
-              {detail.text}
+              A postulé 
               &nbsp;:&nbsp;
             </div>
-            <Label label={detail.label} small />
+            <Label label={jobOffer.title} small />
           </div>
-        )}
       </div>
       <div className={css.bottom}>
         <div className={css.skillText}>
-          {!isRecruiter ? 'Compétence requises' : `Les compétences de ${firstName} ${lastName}`}
+          {!isRecruiter ? 'Compétence requises' : `Les compétences de ${user.userInformation.firstName} ${user.userInformation.lastName}`}
         </div>
-        <div className={css.skills}>
-          {skills.slice(0, 6).map(skill => (
+        {user.userSkills &&<div className={css.skills}>
+          {user.userSkills.slice(0, 6).map(skill => (
             <SkillCard
-              key={skill.id}
-              img={skill.icon}
+              key={skill.skill.id}
+              img={skill.skill.icon.url}
               size="large"
               className={css.skill}
-              title={skill.title}
-              subtitle={skill.subtitle}
+              title={skill.skill.name}
+              subtitle={skill.skillLevel}
             />
           ))}
-          {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
-          {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
-        </div>
+          {user.userSkills.length > 12 && <SkillCard content={`+${user.userSkills.length - 12}`} size="small" className={css.skill} />}
+          {user.userSkills.length === 0 && <span className={css.empty}>Aucun skills</span>}
+        </div>}
         <div className={css.button}>
-          <Button size="small" background="blue" route={buttonRoute}>
+          <Button size="small" background="blue" route={null}>
             {!isRecruiter ? 'En savoir plus' : 'Voir le CV'}
           </Button>
         </div>
@@ -132,5 +133,5 @@ const MainCard = ({
     </Card>
   </div>
 );
-
+          }
 export default MainCard;

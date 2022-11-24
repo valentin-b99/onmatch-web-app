@@ -7,6 +7,7 @@ import { socket } from 'utils/socket';
 import css from './homePage.module.scss';
 
 import { strapi } from 'redux/DataFetcher';
+import { prop } from 'ramda';
 
 
 const DEFAULT_VALUES = {
@@ -17,22 +18,38 @@ const DEFAULT_VALUES = {
 };
 
 const HomePage = ({ isRecruiter, cards }) => {
-  const [currentCards, setCurrentCards] = useState([...cards.reverse()]);
-  const [props, api] = useSprings(currentCards.length, () => DEFAULT_VALUES);
+  const [currentCards, setCurrentCards] = useState(cards.reverse());
+  const [props, api] = useSprings(cards.length, () => DEFAULT_VALUES);
 
+  useEffect(() => {
+    if(cards){
+      setCurrentCards(cards.reverse());
+    }
+  }, []);
+  
   const removeTopCard = () => {
     setTimeout(() => {
-      setCurrentCards(prevState => prevState.slice(0, -1));
-      api.set(DEFAULT_VALUES);
+      cards.slice(0, -1);
+      // setCurrentCards(prevState => prevState.slice(0, -1));
+       api.set(DEFAULT_VALUES);
     }, 250);
   };
 
-  const handleSubmitLike = direction => {
+  const handleSubmitLike = async direction => {
     const isDislike = direction < 0;
+    const card = cards[cards.length - 1]
     if (isDislike) {
-      // TODO send dislike to api
+      if(isRecruiter){
+        await strapi.request("PATCH","recruiters/job-offers/applications/"+card.id, {data: {
+          status: "refused",
+        }})
+      }
     } else {
-      // TODO send like to api
+      if(isRecruiter){
+        await strapi.request("PATCH","recruiters/job-offers/applications/"+card.id, {data: {
+          status: "accepted",
+        }})
+      }
     }
 
     removeTopCard();
@@ -45,7 +62,7 @@ const HomePage = ({ isRecruiter, cards }) => {
   };
 
   const bind = useDrag(({ args: [index], down, movement: [mx, my] }) => {
-    if (index !== currentCards.length - 1) return;
+    if (index !== cards.length - 1) return;
 
     const isActionActiveX = Math.abs(mx) > 150;
     const isActionActiveY = Math.abs(my) > 300;
@@ -116,7 +133,7 @@ const HomePage = ({ isRecruiter, cards }) => {
       await socket.emit('set:user:id', user.id);
     }
   }, []);
-
+  console.log(props);
   return (
     <div className={css.card}>
       <div className={css.center}>
@@ -128,19 +145,19 @@ const HomePage = ({ isRecruiter, cards }) => {
             opacity,
           }, i) => (
             <animated.div
-              key={currentCards[i].id}
+              key={cards[i].id}
               {...bind(i)}
               className={css.animatedDiv}
               style={
-                i === currentCards.length - 1
+                i === cards.length - 1
                   ? { x, y, transform: interpolate([rotate], deg => `rotateZ(${deg}deg)`), opacity }
                   : { x: 15, transform: 'scale(0.95)' }
               }
             >
               <MainCard
                 isRecruiter={isRecruiter}
-                {...currentCards[i]}
-                {...(i === currentCards.length - 1 && {
+                {...cards[i]}
+                {...(i === cards.length - 1 && {
                   likeOpacity: x.to({
                     range: [80, 350],
                     output: [0, 0.7],

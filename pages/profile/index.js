@@ -2,16 +2,26 @@ import LayoutBase from 'components/layouts/Base/Base';
 import ProfilePageRecruiter from 'components/pages/profile/recruiter/profilePageRecruiter';
 import SidebarProfileRecruiter from 'components/pages/profile/recruiter/sidebarProfileRecruiter';
 import TopbarProfileRecruiter from 'components/pages/profile/recruiter/topbarProfileRecruiter';
+import { strapi } from 'redux/DataFetcher';
+import { useState, useEffect } from 'react';
 
-const Profile = () => (
+const Profile = () => {
+  const [profileCard, setProfileCard] = useState([]);
+  
+  useEffect(async () => {
+    const profileCards = await strapi.find('users/informations/me');
+    setProfileCard(profileCards);
+    console.log(profileCards);
+  }, []);
+  return (
   <LayoutBase
     sidebarContent={<SidebarProfileRecruiter />}
     topbarContent={<TopbarProfileRecruiter />}
     title="Profil"
     backToPrevious="/"
   >
-    <ProfilePageRecruiter />
+{profileCard&&<ProfilePageRecruiter profileCards={profileCard}/>}
   </LayoutBase>
-);
+)};
 
 export default Profile;

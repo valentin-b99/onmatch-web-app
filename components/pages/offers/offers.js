@@ -56,7 +56,7 @@ const OffersPage = ({
         <Card background="white" padding="28-28">
           <div className={css.profile}>
             <div className={css.avatarBorder}>
-              <Avatar src={avatar} name={companyName} size="medium" />
+              {<Avatar src={avatar} name={companyName} size="small" />}
             </div>
             <div className={css.text}>
               <div className={css.name}>
@@ -81,18 +81,15 @@ const OffersPage = ({
               </div>
             </div>
             <div className={css.offers}>
-              {details.map(offer => (
+              {console.log(details)}
+              {details && details.map(offer => (
                 <div className={css.offer} key={offer.id}>
                   <div className={css.text}>
-                    {offer.text}
+                    {offer.name}
                     {t('common:colonSpacing')}
                   </div>
                   <div className={css.select}>
-                    <Select 
-                      selected={selected}
-                      setSelected={handleSelect(offer.select)}
-                      items={offer.content}
-                    />
+                    {offer.name}
                   </div>
                 </div>
               ))}
@@ -101,26 +98,19 @@ const OffersPage = ({
           <div className={css.bottom}>
             <div className={css.skillText}>
               {t('skillText')}
-              <Button 
-                icon="add-rounded-full" 
-                size="small" 
-                color="blueLight" 
-                background="transparent" 
-                shadow="none"
-              />
             </div>
             <div className={css.skills}>
-              {skills.slice(0, 6).map(skill => (
+              {skills && skills.slice(0, 6).map(skill => (
                 <SkillCard 
                   key={skill.id} 
-                  img={skill.icon} 
+                  img={skill.skill.icon.url} 
                   size="large" 
                   className={css.skill} 
-                  title={skill.title} 
-                  subtitle={skill.subtitle} />
+                  title={skill.skill.name} 
+                  subtitle={skill.skillLevel} />
               ))}
-              {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
-              {skills.length === 0 && <span className={css.empty}>{t('noSkill')}</span>}
+              {skills && skills.length > 12 && <SkillCard content={`+${skills.length - 12}`} size="small" className={css.skill} />}
+              {skills && skills.length === 0 && <span className={css.empty}>{t('noSkill')}</span>}
             </div>
           </div>
         </Card>

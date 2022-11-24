@@ -15,7 +15,7 @@ import MessageBubble from 'components/messageBubble/messageBubble';
 import css from './discussion.module.scss';
 
 const Discussion = () => {
-  const { t } = useTranslation('messages');
+  const { t } = useTranslation('discussion');
   const router = useRouter();
 
   const [messages, setMessages] = useState([]);
@@ -23,7 +23,7 @@ const Discussion = () => {
   const [text, setText] = useState('');
 
   const currentUser = strapi?.user;
-  const { id } = router.query;
+  const messageRoomId = router.query.id;
 
   const sendMessage = async () => {
     if (text.length < 1) {
@@ -32,7 +32,7 @@ const Discussion = () => {
     socket.emit('messages:send', {
       userId: currentUser.id,
       message: text,
-      roomId: id,
+      roomId: messageRoomId,
     });
     setText('');
   };
@@ -58,7 +58,7 @@ const Discussion = () => {
 
   useEffect(async () => {
     const user = strapi?.user;
-    await strapi.findOne('messages/rooms', id).then(res => {
+    await strapi.findOne('messages/rooms', messageRoomId).then(res => {
       if (!res.users.find(u => u.id === user.id)) {
         router.push('/messages', '/messages');
       }
@@ -73,7 +73,7 @@ const Discussion = () => {
       router.push('/messages');
     });
     socket.emit('messages:join', {
-      roomId: id,
+      roomId: messageRoomId,
     });
     socket.on('messages:new', handleSocketUpdateMessages);
     return () => socket.off('messages:new', handleSocketUpdateMessages);
@@ -87,7 +87,7 @@ const Discussion = () => {
 
   return (
     <LayoutBase
-      sidebarContent={t('sidebarContentDiscussion')}
+      sidebarContent={t('sidebarContent')}
       topbarContent={<div className={css.header}>
         <div className={css.headerLeft}>
           <Avatar
@@ -104,7 +104,7 @@ const Discussion = () => {
           </div>
         </div>
       </div>}
-      title={t('sidebarTitleDiscussion')}
+      title={t('sidebarTitle')}
     >
       <div className={css.container}>
         <div className={css.messages}>
