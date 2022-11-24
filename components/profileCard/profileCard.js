@@ -28,25 +28,25 @@ const LinkWrapper = ({ id, children }) => (
 */
 const ProfileCard = ({
   id,
-  name,
-  title,
-  avatar,
-  skills = [],
-}) => (
+  userInformation,
+  skills,
+  userSkills,
+}) => {
+  return (
   <LinkWrapper id={id}>
     <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
       <div className={css.profileCard}>
-        <Avatar src={avatar} name={name} size="small" />
+        <Avatar src={userInformation.avatar.url} name={userInformation.firstName} size="small" />
         <div className={css.contentWrapper}>
           <div className={css.content}>
-            <div className={css.name}>{name}</div>
-            <div className={css.work}>{title}</div>
+            <div className={css.name}>{userInformation.firstName} {userInformation.lastName}</div>
+            <div className={css.work}>{userInformation.title}</div>
             <div className={css.skills}>
-              {skills.slice(0, 6).map(skill => (
-                <SkillCard key={skill.title} img={skill.img} size="small" className={css.skill} />
+              {userSkills.slice(0, 6).map(skill => (
+                <SkillCard key={skill.skill.icon.id} img={skill.skill.icon.url} size="small" className={css.skill} />
               ))}
-              {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}
-              {skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
+              {userSkills.length > 12 && <SkillCard content={`+${userSkills.length - 12}`} size="small" className={css.skill} />}
+              {userSkills.length === 0 && <span className={css.empty}>Aucun skills</span>}
               {/* TODO TRANSLATE */}
             </div>
           </div>
@@ -59,6 +59,7 @@ const ProfileCard = ({
       </div>
     </Card>
   </LinkWrapper>
-);
+  );
+          };
 
 export default ProfileCard;

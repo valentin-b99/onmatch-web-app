@@ -1,7 +1,11 @@
+import { useState, useEffect } from 'react';
+
 import LayoutBase from 'components/layouts/Base/Base';
 import CvThequePage from 'components/pages/cvtheque/cvThequePage';
 import SidebarCvTheque from 'components/pages/cvtheque/sidebarCvTheque';
 import TopbarCvTheque from 'components/pages/cvtheque/topbarCvTheque';
+
+import { strapi } from 'redux/DataFetcher';
 
 // TODO
 export const PROFILES = [
@@ -269,14 +273,23 @@ export const PROFILES = [
   },
 ];
 
-const CvTheque = () => (
+const CvTheque = () => {
+
+  const [cvThèque, setCvthèque] = useState([]);
+
+  useEffect(async () => {
+    const listCv = await strapi.find('recruiters/cvs');
+    setCvthèque(listCv);
+  },[]);
+  return (
   <LayoutBase
     sidebarContent={<SidebarCvTheque />}
     topbarContent={<TopbarCvTheque />}
     title="CvThèque"
   >
-    <CvThequePage profiles={PROFILES} />
+    {cvThèque &&<CvThequePage listCvs={cvThèque} />}
   </LayoutBase>
-);
+  );
+};
 
 export default CvTheque;
