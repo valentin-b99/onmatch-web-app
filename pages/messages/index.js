@@ -26,10 +26,6 @@ const Messages = () => {
     const diffInDays = diffInHours / 24;
     if (diffInHours < 24) {
       if (diffInHours < 1) {
-        // if it's less than an minute
-        if (diffInHours * 60 < 1) {
-          return t('dateNow');
-        }
         return t('dateMinute', { time: Math.floor(diffInHours * 60) });
       }
       return t('dateHour', { time: Math.floor(diffInHours) });
@@ -57,7 +53,7 @@ const Messages = () => {
             message={lastMessage.content}
             time={lastMessageDate}
             status={recipient.userConnectionStatus.status}
-            link={`/messages/${messageRoom.id}`}
+            link={`/discussion?id=${messageRoom.id}`}
           />
         );
       })}

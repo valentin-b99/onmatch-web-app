@@ -3,10 +3,15 @@ import TopbarContent from 'components/pages/offers/topbarContent';
 import OffersPage from 'components/pages/offers/offers';
 import Base from 'components/layouts/Base/Base';
 
+import { strapi } from 'redux/DataFetcher';
+import { useRouter } from 'next/router'
+import { useState, useEffect } from 'react';
+import axios from 'axios'; 
+
 const OFFERS = [ 
   {
     id: 1,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
+    //company:logo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
     status: 'new',
     time: 'il y a 48 minutes',
     title: 'Développeur web fullstack',
@@ -161,7 +166,7 @@ const OFFERS = [
       [''],
       [''],
     ],
-    questions: [
+    jobOfferQuestions: [
       {
         id: 1,
         text: 'Présentez vous brièvement.',
@@ -260,22 +265,46 @@ const OFFERS = [
   },
 ];
 
-const Offers = ({ offers = OFFERS }) => (
-  <Base
-    sidebarContent={<SidebarContent offers={offers}/>}
-    topbarContent={<TopbarContent title={offers[0].title} logo={offers[0].logo}/>} 
-    title="Offers" 
-  >
-    <OffersPage 
-      companyName={offers[0].companyName}
-      city={offers[0].city}
-      avatar={offers[0].logo}
-      title={offers[0].title}
-      description={offers[0].description}
-      details={offers[0].details}
-      skills={offers[0].skills}
-    />
+const Offers = () => {
+
+  const [offers, setOffers] = useState([]);
+  const [offer, setOffer] = useState(null);
+
+  useEffect(async () => {
+    const offers = await strapi.find('recruiters/job-offers');
+    setOffers(offers);
+  }, []);
+
+  const router = useRouter()
+  const { id } = router.query
+
+  useEffect(async () => {
+    if(id) { 
+      const offer = await strapi.findOne('recruiters/job-offers', id);
+      setOffer(offer);
+    }
+  }, [id]);
+
+  console.log(id)
+  console.log(offer)
+
+  return(
+    offers && <Base
+      sidebarContent={<SidebarContent offers={offers}/>}
+      topbarContent={offer && <TopbarContent title={offer.title} logo={offer.company.logo.url}/>} 
+      title="Offers" 
+    >
+      {offer &&<OffersPage 
+        companyName={offer.company.name}
+        city={offer.company.city}
+        avatar={offer.company.logo.url}
+        title={offer.title}
+        description={offer.description}
+        details={offer.jobPositionTakings}
+        skills={offer.jobOfferSkills}
+      />}
   </Base>
-);
+  );
+}
 
 export default Offers;

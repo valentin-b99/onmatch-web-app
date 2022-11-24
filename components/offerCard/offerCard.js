@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Card from 'components/card/card';
 import css from './offerCard.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
+import { useRouter } from 'next/router';
 
 
 const LinkWrapper = ({ route, children }) => (
@@ -27,14 +28,14 @@ const LinkWrapper = ({ route, children }) => (
 */
 const OfferCard = ({
   logo,
-  status,
+  status = 'new',
   time,
   title,
   route,
   className,
   backgroundHover,
 }) => {
-  // Todo: use translation system
+  const router = useRouter();
   const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre cloturée';
 
   return (
