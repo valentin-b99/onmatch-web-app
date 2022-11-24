@@ -9,12 +9,12 @@ import MessageCard from 'components/messageCard/messageCard';
 import css from './profilePageRecruiter.module.scss';
 
 
-const ProfilePageRecruiter = ({user}) => {
+const ProfilePageRecruiter = ({ user }) => {
   const [currentTab, setCurrentTab] = useState('announcements');
   return (
     console.log(user),
     <div>
-      <Card
+        <Card
         shadow="lighter"
         background="white"
         padding="28-28"
@@ -27,12 +27,12 @@ const ProfilePageRecruiter = ({user}) => {
           handleEdit
         />
         <div className={css.userTitle}>
-          <h1>Emilie Rose</h1>
-          <h2>Recruteuse chez Thales</h2>
-        </div>
+            <h1>Emilie Rose</h1>
+            <h2>Recruteuse chez Thales</h2>
+          </div>
       </Card>
 
-      <Tabbar
+        <Tabbar
         tabs={[
           {
             key: 'announcements',
@@ -57,7 +57,7 @@ const ProfilePageRecruiter = ({user}) => {
         ]}
         onClick={setCurrentTab}
       />
-      <div className={css.tabbarContent}>
+        <div className={css.tabbarContent}>
         {currentTab === 'announcements' && (
           <>
             <div className={css.cardWrapper}>
@@ -117,7 +117,7 @@ const ProfilePageRecruiter = ({user}) => {
           </>
         )}
       </div>
-    </div>
+      </div>
   );
 };
 
