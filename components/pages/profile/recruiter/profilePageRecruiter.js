@@ -11,7 +11,9 @@ import css from './profilePageRecruiter.module.scss';
 
 const ProfilePageRecruiter = ({ profileCards }) => {
   const [currentTab, setCurrentTab] = useState('announcements');
+  console.log("TARARARARA", profileCards);
   return (
+    
     <div>
         <Card
         shadow="lighter"
@@ -20,14 +22,14 @@ const ProfilePageRecruiter = ({ profileCards }) => {
         className={css.headerCard}
       >
         <Avatar
-          src= {profileCards.userInformation.avatar.url}
+          src= {profileCards.userInformation?.avatar.url}
           name=""
           size="large"
           handleEdit
         />
         <div className={css.userTitle}>
-            <h1 > {profileCards.userInformation.firstName} {profileCards.userInformation.lastName} </h1>
-            <h2>{profileCards.userInformation.title}</h2>
+            <h1 > {profileCards.userInformation?.firstName} {profileCards.userInformation?.lastName} </h1>
+            <h2>{profileCards.userInformation?.title}</h2>
           </div>
       </Card>
 
