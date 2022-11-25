@@ -9,10 +9,9 @@ import MessageCard from 'components/messageCard/messageCard';
 import css from './profilePageRecruiter.module.scss';
 
 
-const ProfilePageRecruiter = ({ user }) => {
+const ProfilePageRecruiter = ({ profileCards }) => {
   const [currentTab, setCurrentTab] = useState('announcements');
   return (
-    console.log(user),
     <div>
         <Card
         shadow="lighter"
@@ -21,14 +20,14 @@ const ProfilePageRecruiter = ({ user }) => {
         className={css.headerCard}
       >
         <Avatar
-          src="TEST"
-          name="TEST"
+          src= {profileCards.userInformation.avatar.url}
+          name=""
           size="large"
           handleEdit
         />
         <div className={css.userTitle}>
-            <h1>Emilie Rose</h1>
-            <h2>Recruteuse chez Thales</h2>
+            <h1 > {profileCards.userInformation.firstName} {profileCards.userInformation.lastName} </h1>
+            <h2>{profileCards.userInformation.title}</h2>
           </div>
       </Card>
 

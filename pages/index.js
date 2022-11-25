@@ -234,19 +234,22 @@ const CARDS_RECRUITER = [
 const Home = () => {
 
   const [cards, setCards] = useState([]);
-  
+  const [meInformation, setMeInformation]=useState([]);
+    
   useEffect(async () => {
     const cards = await strapi.find('recruiters/job-seekers');
     setCards(cards);
+    console.log("ICICICICCI", cards);
   }, []);
   return (
-    <LayoutBase
+    <LayoutBase meInfos={meInformation}
       sidebarContent={<SidebarHome />}
       topbarContent={<TopbarHome />}
       title="Accueil"
     >
       {cards &&<HomePage isRecruiter cards={cards}/>}
     </LayoutBase>
+    
   );
 };
 

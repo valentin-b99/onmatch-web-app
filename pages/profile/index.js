@@ -9,10 +9,10 @@ import { strapi } from 'redux/DataFetcher';
 const Profile = () => {
   const [profileCard, setProfileCard] = useState([]);
   useEffect(async () => {
-    const profileCards = await strapi.find('users/informations/me');
+    const profileCards = await strapi.find('users/me');
     setProfileCard(profileCards);
-    
-  },console.log('TRETRETERTER'), []);
+    console.log('TRETRETERTER', profileCards);
+  },[]);
   return (
     <LayoutBase
       sidebarContent={<SidebarProfileRecruiter />}
