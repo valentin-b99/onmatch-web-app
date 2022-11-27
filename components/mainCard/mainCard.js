@@ -39,6 +39,7 @@ const MainCard = ({
   jobOffer,
   isRecruiter = false,
   className = '',
+  companyName,
   likeOpacity,
   dislikeOpacity,
   superlikeOpacity,
@@ -66,7 +67,8 @@ const MainCard = ({
       )}
       <div className={css.profile}>
         <div className={!isRecruiter ? css.avatarBorder : ''}>
-          <Avatar src={user.userInformation.avatar.url} name={!isRecruiter ? companyName : `${user.userInformation.firstName} ${user.userInformation.lastName}`} size="medium" />
+          <Avatar src={user.userInformation.avatar.url} name={!isRecruiter ? companyName 
+            : `${user.userInformation.firstName} ${user.userInformation.lastName}`} size="medium" />
         </div>
         <div className={css.text}>
           <div className={css.name}>
@@ -98,7 +100,8 @@ const MainCard = ({
       </div>
       <div className={css.bottom}>
         <div className={css.skillText}>
-          {!isRecruiter ? 'Compétence requises' : `Les compétences de ${user.userInformation.firstName} ${user.userInformation.lastName}`}
+          {!isRecruiter ? 'Compétence requises' 
+            : `Les compétences de ${user.userInformation.firstName} ${user.userInformation.lastName}`}
         </div>
         {user.userSkills &&<div className={css.skills}>
           {user.userSkills.slice(0, 6).map(skill => (
@@ -111,7 +114,8 @@ const MainCard = ({
               subtitle={skill.skillLevel}
             />
           ))}
-          {user.userSkills.length > 12 && <SkillCard content={`+${user.userSkills.length - 12}`} size="small" className={css.skill} />}
+          {user.userSkills.length > 12 
+          && <SkillCard content={`+${user.userSkills.length - 12}`} size="small" className={css.skill} />}
           {user.userSkills.length === 0 && <span className={css.empty}>Aucun skills</span>}
         </div>}
         <div className={css.button}>

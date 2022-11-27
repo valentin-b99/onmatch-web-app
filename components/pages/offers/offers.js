@@ -4,8 +4,6 @@ import { useState } from 'react';
 
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
-import Select from 'components/select/select';
-import Button from 'components/button/button';
 import SkillCard from 'components/skillCard/skillCard';
 
 import css from './offers.module.scss';
@@ -108,7 +106,8 @@ const OffersPage = ({
                   title={skill.skill.name} 
                   subtitle={skill.skillLevel} />
               ))}
-              {skills && skills.length > 12 && <SkillCard content={`+${skills.length - 12}`} size="small" className={css.skill} />}
+              {skills && skills.length > 12 
+              && <SkillCard content={`+${skills.length - 12}`} size="small" className={css.skill} />}
               {skills && skills.length === 0 && <span className={css.empty}>{t('noSkill')}</span>}
             </div>
           </div>

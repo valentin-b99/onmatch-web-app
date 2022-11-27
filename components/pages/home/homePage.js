@@ -127,7 +127,6 @@ const HomePage = ({ isRecruiter, cards }) => {
       await socket.emit('set:user:id', user.id);
     }
   }, []);
-  console.log(props);
   return (
     <div className={css.card}>
       <div className={css.center}>
