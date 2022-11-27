@@ -43,14 +43,14 @@ const ProfileCard = ({
               {userInformation?.lastName}
             </div>
             <div className={css.work}>{userInformation?.title}</div>
-            <div className={css.skills}>
-              {userSkills?.slice(0, 6).map(skill => (
+            {userSkills && <div className={css.skills}>
+              {userSkills.slice(0, 6).map(skill => (
                 <SkillCard key={skill.skill.icon.id} img={skill.skill.icon.url} size="small" className={css.skill} />
               ))}
-              {userSkills?.length > 12 && <SkillCard content={`+${userSkills?.length - 12}`} size="small" className={css.skill} />}
-              {userSkills?.length === 0 && <span className={css.empty}>Aucun skills</span>}
-              {/* TODO TRANSLATE */}
-            </div>
+              { userSkills.length > 12 && <SkillCard content={`+${userSkills.length - 12}`} 
+                size="small" className={css.skill} />}
+              {userSkills.length === 0 && <span className={css.empty}>Aucun skills</span>}
+            </div>}
           </div>
           {id && (
             <div className={css.eye}>

@@ -7,8 +7,6 @@ import SidebarCvTheque from 'components/pages/cvtheque/sidebarCvTheque';
 import CvPage from 'components/pages/cvtheque/cv/cvPage';
 import { strapi } from 'redux/DataFetcher';
 
-import { PROFILES } from './index';
-
 const Cv = () => {
 
   const router = useRouter();
