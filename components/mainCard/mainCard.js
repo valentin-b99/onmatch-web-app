@@ -1,5 +1,6 @@
 import { animated } from '@react-spring/web';
 
+import { reactRouterV3Instrumentation } from '@sentry/react';
 import Label from 'components/label/label';
 import Button from 'components/button/button';
 import Card from 'components/card/card';
@@ -7,7 +8,6 @@ import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';
 
 import css from './mainCard.module.scss';
-import { reactRouterV3Instrumentation } from '@sentry/react';
 
 /**
  * MainCard component.
@@ -35,24 +35,14 @@ import { reactRouterV3Instrumentation } from '@sentry/react';
 */
 
 const MainCard = ({
-   user,
-   jobOffer,
-  // lastName,
-  // companyName,
-   //avatar,
-  // city,
-  // title,
-  // description,
-  // details = [],
-  // skills = [],
-  // buttonRoute,
-   isRecruiter = false,
-   className = '',
-   likeOpacity,
-   dislikeOpacity,
-   superlikeOpacity,
-}) => {
-return (
+  user,
+  jobOffer,
+  isRecruiter = false,
+  className = '',
+  likeOpacity,
+  dislikeOpacity,
+  superlikeOpacity,
+}) => (
   <div className={css.wrapper}>
     <Card padding="0-0" shadow="lighter" className={`${css.card} ${className}`}>
       {!!likeOpacity && !!dislikeOpacity && !!superlikeOpacity && (
@@ -91,20 +81,20 @@ return (
           </div>
         </div>
       </div>
-       <div className={css.info}>
+      <div className={css.info}>
         <div className={css.title}>
           {user.userInformation.title}
         </div>
         <div className={css.description}>
           {user.userInformation.description}
         </div>
-          <div className={css.detail} >
-            <div className={css.text}>
-              A postulé 
-              &nbsp;:&nbsp;
-            </div>
-            <Label label={jobOffer.title} small />
+        <div className={css.detail} >
+          <div className={css.text}>
+            A postulé 
+            &nbsp;:&nbsp;
           </div>
+          <Label label={jobOffer.title} small />
+        </div>
       </div>
       <div className={css.bottom}>
         <div className={css.skillText}>
@@ -133,5 +123,4 @@ return (
     </Card>
   </div>
 );
-          }
 export default MainCard;

@@ -1,8 +1,9 @@
+import { useRouter } from 'next/router';
+
 import Link from 'next/link';
 import Card from 'components/card/card';
 import css from './offerCard.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
-import { useRouter } from 'next/router';
 
 
 const LinkWrapper = ({ route, children }) => (

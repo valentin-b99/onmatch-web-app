@@ -9,12 +9,6 @@ import Topbar from './components/Topbar/Topbar';
 import { strapi } from 'redux/DataFetcher';
 
 // TEMPORARY CONST
-const MOCKED_USER = {
-  firstName: 'Julien',
-  profilePicture: 'https://i.imgur.com/hjz36bu.png',
-  profileType: 'recruiter', // jobSeeker | recruiter
-  messagesCount: 2,
-};
 const LayoutBase = ({
   sidebarContent,
   topbarContent,
@@ -31,7 +25,7 @@ const LayoutBase = ({
   onlyNecessary,
 }) => {
   const currentUser = strapi?.user;
- return ( <>
+  return (<>
     <Head
       title={title}
       description={description}
@@ -71,7 +65,7 @@ const LayoutBase = ({
         </div>
       </div>
     ) : children}
-  </>)
+  </>);
 };
 
 export default LayoutBase;
