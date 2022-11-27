@@ -56,7 +56,7 @@ const OffersPage = ({
         <Card background="white" padding="28-28">
           <div className={css.profile}>
             <div className={css.avatarBorder}>
-              {<Avatar src={avatar} name={companyName} size="small" />}
+              <Avatar src={avatar} name={companyName} size="small" />
             </div>
             <div className={css.text}>
               <div className={css.name}>
@@ -81,7 +81,6 @@ const OffersPage = ({
               </div>
             </div>
             <div className={css.offers}>
-              {console.log(details)}
               {details && details.map(offer => (
                 <div className={css.offer} key={offer.id}>
                   <div className={css.text}>

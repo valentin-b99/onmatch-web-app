@@ -7,8 +7,6 @@ import { socket } from 'utils/socket';
 import css from './homePage.module.scss';
 
 import { strapi } from 'redux/DataFetcher';
-import { prop } from 'ramda';
-
 
 const DEFAULT_VALUES = {
   x: 0,
@@ -30,33 +28,29 @@ const HomePage = ({ isRecruiter, cards }) => {
   const removeTopCard = () => {
     setTimeout(() => {
       cards.slice(0, -1);
-      // setCurrentCards(prevState => prevState.slice(0, -1));
-       api.set(DEFAULT_VALUES);
+      api.set(DEFAULT_VALUES);
     }, 250);
   };
 
   const handleSubmitLike = async direction => {
     const isDislike = direction < 0;
-    const card = cards[cards.length - 1]
+    const card = cards[cards.length - 1];
     if (isDislike) {
       if(isRecruiter){
-        await strapi.request("PATCH","recruiters/job-offers/applications/"+card.id, {data: {
-          status: "refused",
-        }})
+        await strapi.request('PATCH',`recruiters/job-offers/applications/${card.id}`, { data: {
+          status: 'refused',
+        } });
       }
-    } else {
-      if(isRecruiter){
-        await strapi.request("PATCH","recruiters/job-offers/applications/"+card.id, {data: {
-          status: "accepted",
-        }})
-      }
+    } else if(isRecruiter){
+      await strapi.request('PATCH',`recruiters/job-offers/applications/${card.id}`, { data: {
+        status: 'accepted',
+      } });
     }
 
     removeTopCard();
   };
 
   const handleSubmitSuperlike = () => {
-    // TODO send superlike to api
 
     removeTopCard();
   };
