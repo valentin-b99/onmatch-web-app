@@ -6,13 +6,13 @@ import TopbarCvTheque from 'components/pages/cvtheque/topbarCvTheque';
 import { strapi } from 'redux/DataFetcher';
 
 const CvTheque = () => {
-
   const [cvTheque, setCvtheque] = useState([]);
 
   useEffect(async () => {
     const listCv = await strapi.find('recruiters/cvs');
     setCvtheque(listCv);
   },[]);
+
   return (
     <LayoutBase
       sidebarContent={<SidebarCvTheque />}
