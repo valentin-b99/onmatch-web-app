@@ -1,29 +1,36 @@
 import { useRouter } from 'next/router';
-
+import { useState, useEffect } from 'react';
+import useTranslation from 'next-translate/useTranslation';
 import LayoutBase from 'components/layouts/Base/Base';
 import TopbarCvTheque from 'components/pages/cvtheque/topbarCvTheque';
 import SidebarCvTheque from 'components/pages/cvtheque/sidebarCvTheque';
 import CvPage from 'components/pages/cvtheque/cv/cvPage';
-
-import { PROFILES } from './index';
+import { strapi } from 'redux/DataFetcher';
 
 const Cv = () => {
   const router = useRouter();
   const { id } = router.query;
+  const [cvTheque, setCvtheque] = useState([]);
+  const { t } = useTranslation('cvTheque');
 
-  const profile = PROFILES.find(p => p.id === parseInt(id, 10));
+  useEffect(async () => {
+    const listCv = await strapi.find('recruiters/cvs');
+    setCvtheque(listCv);
+  },[]);
+  
+  const profile = cvTheque.find(p => p.id === parseInt(id, 10));
 
   if (!profile) {
     return null;
   }
-
+  
   return (
     <LayoutBase
       sidebarContent={<SidebarCvTheque />}
-      topbarContent={<TopbarCvTheque profile={profile} />}
-      title={`Cv : ${profile.name}`}
+      topbarContent={cvTheque && <TopbarCvTheque profile={cvTheque} />}
+      title={`${t('cv')}${profile.name}`}
     >
-      <CvPage profile={profile} />
+      {profile && <CvPage profile={profile} />}
     </LayoutBase>
   );
 };

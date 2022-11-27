@@ -8,14 +8,17 @@ import css from './cvPage.module.scss';
 
 const CvPage = ({ profile }) => {
   const { t } = useTranslation('cvtheque');
-
   return (
     <Card shadow="none" background="greyTooLight" padding="28-28" className={css.profileContainer}    > 
       <div className={css.head}>
-        <Avatar src={profile.avatar} name={profile.name} size="large" />
+        <Avatar src={profile.userInformation?.avatar.url} name={profile.userInformation?.firstName} size="large" />
         <div className={css.userTitle}>
-          <h1>{profile.name}</h1>
-          <h2>{profile.title}</h2>
+          <h1>
+            {profile.userInformation?.firstName} 
+            {' '}
+            {profile.userInformation?.lastName}
+          </h1>
+          <h2>{profile.userInformation?.title}</h2>
         </div>
       </div>
        
@@ -25,16 +28,16 @@ const CvPage = ({ profile }) => {
             {t('common:profile')}
           </h3>
           <p>
-            {profile.description}
+            {profile.userInformation?.description}
           </p>
           <Card className={css.skills} shadow="none" background="transparent">
             <h3>{t('skills')}</h3>
             <div className={css.skillsIcons}>
-              {profile.skills.slice(0, 10).map(skill => (
-                <SkillCard key={skill.title} {...skill} />
+              {profile.userSkills.slice(0, 10).map(skill => (
+                <SkillCard key={skill.skill.icon.id} img={skill.skill.icon.url} title={skill.skill.name}/>
               ))}
-              {profile.skills.length > 6 && <SkillCard content={`+${profile.skills.length - 10}`} />}
-              {profile.skills.length === 0 && <span className={css.empty}>Aucun skills</span>}
+              {profile.userSkills.length > 6 && <SkillCard content={`+${profile.userSkills.length - 10}`} />}
+              {profile.userSkills.length === 0 && <span className={css.empty}>Aucun skills</span>}
             </div>
           </Card>
         </Card>
@@ -47,7 +50,7 @@ const CvPage = ({ profile }) => {
               {t('phone')}
             </b>
             {t('common:colonSpacing')}
-            {profile.phone}
+            {profile.userInformation?.phone}
           </p>
           <p>
             <b>
@@ -61,14 +64,14 @@ const CvPage = ({ profile }) => {
               {t('location')}
             </b>
             {t('common:colonSpacing')}
-            {profile.address}
+            {profile.userInformation?.city}
           </p>
           <p>
             <b>
               {t('linkedin')}
             </b>
             {t('common:colonSpacing')}
-            {profile.linkedin}
+            {profile.userInformation?.linkedin}
           </p>
         </Card>
         <Card className={css.experiences} shadow="lighter">
@@ -76,14 +79,14 @@ const CvPage = ({ profile }) => {
             {t('experience')}
           </h3>
           {profile.experiences.map(experience => (
-            <div key={experience.title} className={css.experience}>
+            <div key={experience.id} className={css.experience}>
               <h5>{experience.title}</h5>
               <div>
                 {experience.company}
                 {t('from')}
-                {experience.startDate}
+                {experience.fromDate}
                 {t('to')}
-                {experience.endDate}
+                {experience.toDate}
               </div>
             </div>
           ))}
@@ -93,16 +96,16 @@ const CvPage = ({ profile }) => {
             {t('education')}
           </h3>
           {profile.educations.map(education => (
-            <div key={education.title} className={css.education}>
+            <div key={education.id} className={css.education}>
               <h5>
                 {education.title}
               </h5>
               <div>
                 {education.school}
                 {t('from')}
-                {education.startDate}
+                {education.fromDate}
                 {t('to')}
-                {education.endDate}
+                {education.toDate}
               </div>
             </div>
           ))}
