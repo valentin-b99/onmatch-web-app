@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+
 import LayoutBase from 'components/layouts/Base/Base';
 import CvThequePage from 'components/pages/cvtheque/cvThequePage';
 import SidebarCvTheque from 'components/pages/cvtheque/sidebarCvTheque';
@@ -12,7 +13,7 @@ const CvTheque = () => {
     const listCv = await strapi.find('recruiters/cvs');
     setCvtheque(listCv);
   },[]);
-
+  
   return (
     <LayoutBase
       sidebarContent={<SidebarCvTheque />}

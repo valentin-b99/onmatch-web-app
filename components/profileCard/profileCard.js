@@ -1,9 +1,9 @@
+import useTranslation from 'next-translate/useTranslation';
 import Link from 'next/link';
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';
 import css from './profileCard.module.scss';
-
 
 const LinkWrapper = ({ id, children }) => (
   <>
@@ -30,37 +30,41 @@ const ProfileCard = ({
   id,
   userInformation,
   userSkills,
-}) => (
-  <LinkWrapper id={id}>
-    <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
-      <div className={css.profileCard}>
-        <Avatar src={userInformation?.avatar.url} name={userInformation?.firstName} size="small" />
-        <div className={css.contentWrapper}>
-          <div className={css.content}>
-            <div className={css.name}>
-              {userInformation?.firstName} 
-              {' '}
-              {userInformation?.lastName}
+}) => {
+  const { t } = useTranslation('cvTheque');
+
+  return (
+    <LinkWrapper id={id}>
+      <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
+        <div className={css.profileCard}>
+          <Avatar src={userInformation?.avatar.url} name={userInformation?.firstName} size="small" />
+          <div className={css.contentWrapper}>
+            <div className={css.content}>
+              <div className={css.name}>
+                {userInformation?.firstName} 
+                {' '}
+                {userInformation?.lastName}
+              </div>
+              <div className={css.work}>{userInformation?.title}</div>
+              {userSkills && <div className={css.skills}>
+                {userSkills.slice(0, 6).map(skill => (
+                  <SkillCard key={skill.skill.icon.id} img={skill.skill.icon.url} size="small" className={css.skill} />
+                ))}
+                { userSkills.length > 12 && <SkillCard content={`+${userSkills.length - 12}`} 
+                  size="small" className={css.skill} />}
+                {userSkills.length === 0 && <span className={css.empty}>{t('noSkills')}</span>}
+              </div>}
             </div>
-            <div className={css.work}>{userInformation?.title}</div>
-            {userSkills && <div className={css.skills}>
-              {userSkills.slice(0, 6).map(skill => (
-                <SkillCard key={skill.skill.icon.id} img={skill.skill.icon.url} size="small" className={css.skill} />
-              ))}
-              { userSkills.length > 12 && <SkillCard content={`+${userSkills.length - 12}`} 
-                size="small" className={css.skill} />}
-              {userSkills.length === 0 && <span className={css.empty}>Aucun skills</span>}
-            </div>}
+            {id && (
+              <div className={css.eye}>
+                <i className="omi-eye" />
+              </div>
+            )}
           </div>
-          {id && (
-            <div className={css.eye}>
-              <i className="omi-eye" />
-            </div>
-          )}
         </div>
-      </div>
-    </Card>
-  </LinkWrapper>
-);
+      </Card>
+    </LinkWrapper>
+  );
+};
 
 export default ProfileCard;
