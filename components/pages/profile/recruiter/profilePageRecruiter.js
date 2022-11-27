@@ -11,11 +11,10 @@ import css from './profilePageRecruiter.module.scss';
 
 const ProfilePageRecruiter = ({ profileCards }) => {
   const [currentTab, setCurrentTab] = useState('announcements');
-  console.log("TARARARARA", profileCards);
   return (
     
     <div>
-        <Card
+      <Card
         shadow="lighter"
         background="white"
         padding="28-28"
@@ -28,12 +27,18 @@ const ProfilePageRecruiter = ({ profileCards }) => {
           handleEdit
         />
         <div className={css.userTitle}>
-            <h1 > {profileCards.userInformation?.firstName} {profileCards.userInformation?.lastName} </h1>
-            <h2>{profileCards.userInformation?.title}</h2>
-          </div>
+          <h1 > 
+            {' '}
+            {profileCards.userInformation?.firstName} 
+            {' '}
+            {profileCards.userInformation?.lastName}
+            {' '}
+          </h1>
+          <h2>{profileCards.userInformation?.title}</h2>
+        </div>
       </Card>
 
-        <Tabbar
+      <Tabbar
         tabs={[
           {
             key: 'announcements',
@@ -58,7 +63,7 @@ const ProfilePageRecruiter = ({ profileCards }) => {
         ]}
         onClick={setCurrentTab}
       />
-        <div className={css.tabbarContent}>
+      <div className={css.tabbarContent}>
         {currentTab === 'announcements' && (
           <>
             <div className={css.cardWrapper}>
@@ -118,7 +123,7 @@ const ProfilePageRecruiter = ({ profileCards }) => {
           </>
         )}
       </div>
-      </div>
+    </div>
   );
 };
 
