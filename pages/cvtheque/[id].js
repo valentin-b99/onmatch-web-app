@@ -19,11 +19,7 @@ const Cv = () => {
     const listCv = await strapi.find('recruiters/cvs');
     setCvthèque(listCv);
   },[]);
-
-  useEffect(async () => {
-    const listCv = await strapi.find('recruiters/cvs');
-    setCvthèque(listCv);
-  },[]);
+  
   const profile = cvThèque.find(p => p.id === parseInt(id, 10));
 
   if (!profile) {
@@ -32,10 +28,10 @@ const Cv = () => {
   return (
     <LayoutBase
       sidebarContent={<SidebarCvTheque />}
-      topbarContent={cvThèque &&<TopbarCvTheque profile={cvThèque} />}
+      topbarContent={cvThèque && <TopbarCvTheque profile={cvThèque} />}
       title={`Cv : ${profile.name}`}
     >
-       {profile &&<CvPage profile={profile} />}
+      {profile && <CvPage profile={profile} />}
     </LayoutBase>
   );
 };

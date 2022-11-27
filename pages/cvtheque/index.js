@@ -275,20 +275,20 @@ export const PROFILES = [
 
 const CvTheque = () => {
 
-  const [cvThèque, setCvthèque] = useState([]);
+  const [cvTheque, setCvthèque] = useState([]);
 
   useEffect(async () => {
     const listCv = await strapi.find('recruiters/cvs');
     setCvthèque(listCv);
   },[]);
   return (
-  <LayoutBase
-    sidebarContent={<SidebarCvTheque />}
-    topbarContent={<TopbarCvTheque />}
-    title="CvThèque"
-  >
-    {cvThèque &&<CvThequePage listCvs={cvThèque} />}
-  </LayoutBase>
+    <LayoutBase
+      sidebarContent={<SidebarCvTheque />}
+      topbarContent={<TopbarCvTheque />}
+      title="CvThèque"
+    >
+      {cvTheque && <CvThequePage listCvs={cvTheque} />}
+    </LayoutBase>
   );
 };
 
