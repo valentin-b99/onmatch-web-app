@@ -1,5 +1,3 @@
-import { useRouter } from 'next/router';
-
 import Link from 'next/link';
 import Card from 'components/card/card';
 import css from './offerCard.module.scss';
@@ -36,7 +34,6 @@ const OfferCard = ({
   className,
   backgroundHover,
 }) => {
-  const router = useRouter();
   const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre cloturée';
 
   return (

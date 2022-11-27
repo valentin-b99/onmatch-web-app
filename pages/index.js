@@ -9,14 +9,13 @@ import { strapi } from 'redux/DataFetcher';
 const Home = () => {
 
   const [cards, setCards] = useState([]);
-  const [meInformation, setMeInformation]=useState([]);
     
   useEffect(async () => {
     const card = await strapi.find('recruiters/job-seekers');
     setCards(card);
   }, []);
   return (
-    <LayoutBase meInfos={meInformation}
+    <LayoutBase
       sidebarContent={<SidebarHome />}
       topbarContent={<TopbarHome />}
       title="Accueil"

@@ -44,7 +44,6 @@ const UserContent = ({ user }) => (
 const Sidebar = ({ user, backToPrevious, children }) => (
   
   <div className={css.wrapper}>
-    {console.log(user)}
     <div className={`${css.top} ${!backToPrevious && user.type === 'recruiter' ? css.recruiter : null}`}>
       {backToPrevious ? (
         <div className={css.backToPrevious}>
