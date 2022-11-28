@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import useTranslation from 'next-translate/useTranslation';
 
 import css from './confirmEmail.module.scss';
