@@ -27,6 +27,10 @@ const Register = () => {
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [isRecruiter, setisRecruiter] = useState(true);
 
+  const checkFormStates = () => (
+    !(firstName && lastName && acceptTerms)
+  )
+
   const submitForm = async event => {
     event.preventDefault();
 
@@ -41,9 +45,8 @@ const Register = () => {
       }
     } catch (e) {
       toast.error('Oops ! Une erreur est survenue...');
-      console.log(e)
     }
-  };
+  }
 
   return (
     <div className={css.container}>
@@ -117,7 +120,7 @@ const Register = () => {
                   className={css.terms}
                 />
                 <div className={css.btnConnextion}>
-                  <Button size="large" primary onClick={submitForm}>
+                  <Button size="large" primary onClick={submitForm} disabled={checkFormStates() ? true : false}>
                     {t('common:continue')}
                   </Button>
                 </div>

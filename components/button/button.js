@@ -47,7 +47,7 @@ const Button = ({
   tertiary,
   disabled,
 }) => (
-  <ButtonWrapper
+  !disabled && <ButtonWrapper
     route={route}
     onClick={onClick}
     className={[
