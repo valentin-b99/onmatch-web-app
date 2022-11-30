@@ -10,6 +10,11 @@ import Button from 'components/button/button';
 import Avatar from 'components/avatar/avatar';
 import css from './settings.module.scss';
 
+/**
+ * TODO
+ * - edit params upon edition (+saving) from the page.
+ */
+
 const SettingsPage = ({ user }) => {
   const { t } = useTranslation('settings');
   const router = useRouter();
@@ -22,7 +27,6 @@ const SettingsPage = ({ user }) => {
       toast.error('An error occured!');
     }
   };
-
 
   return (
     <div>
