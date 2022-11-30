@@ -46,7 +46,7 @@ const Messages = () => {
       {messageRooms.map(messageRoom => {
         const lastMessage = messageRoom.messages.length
         && messageRoom.messages[messageRoom.messages.length - 1];
-        const recipient = messageRoom.users.find(u => u.id !== currentUser.id);
+        const recipient = messageRoom.users.find(u => u.id !== currentUser?.id);
         const lastMessageDate = getDate(lastMessage.createdAt || messageRoom.createdAt);
 
         return (
