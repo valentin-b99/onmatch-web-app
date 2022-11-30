@@ -103,16 +103,26 @@
           }
         }
       }
-      
-      .questions {
+     
+      .applications {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-around;
         
-        .questionCard {
+        .profile {
           margin-bottom: 24px;
         }
       }
+
+      // .questions {
+      //   display: flex;
+      //   flex-wrap: wrap;
+      //   justify-content: space-around;
+        
+      //   .questionCard {
+      //     margin-bottom: 24px;
+      //   }
+      // }
     }
 
     .bottom {

@@ -4,6 +4,7 @@ import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';
 import QuestionCard from 'components/questionCard/questionCard';
+import ApplicationCard from 'components/applicationCard/applicationCard';
 
 import css from './offers.module.scss';
 
@@ -55,6 +56,7 @@ const OffersPage = ({
   educationRequired = [],
   experienceRequired = [],
   salary = [],
+  applications = [],
   questions = []
 }) => {
   const { t } = useTranslation('offers');
@@ -64,21 +66,21 @@ const OffersPage = ({
       <div className={css.content}>
         <Card background="white" padding="28-28">
           <div className={css.profile}>
-            <div className={css.avatarBorder}>
-              {<Avatar src={avatar} name={companyName} size="small" />}
-            </div>
-            <div className={css.text}>
-              <div className={css.name}>
-                {companyName}
+              <div className={css.avatarBorder}>
+                {<Avatar src={avatar} name={companyName} size="small" />}
               </div>
-              <div className={css.localisation}>
-                {city}
-                <br />
-                <i className="omi-map-point" />
-                {t('common:spacing')}
-                ~35km
+              <div className={css.text}>
+                <div className={css.name}>
+                  {companyName}
+                </div>
+                <div className={css.localisation}>
+                  {city}
+                  <br />
+                  <i className="omi-map-point" />
+                  {t('common:spacing')}
+                  ~35km
+                </div>
               </div>
-            </div>
           </div>
           <div className={css.center}> 
             <div className={css.title}>
@@ -161,7 +163,14 @@ const OffersPage = ({
                 }
               </div>
             </div>
-            <div className={css.questions}>
+            <div className={css.applications}>
+            {applications && applications.map(profile => (
+              <div className={css.profile} key={profile.id}>
+                <ApplicationCard {...profile.user} status={profile.status}/>
+              </div>
+            ))}
+            </div>
+            {/* <div className={css.questions}>
               {questions && questions.map(question => (
                 <div className={css.questionCard} key={question.id}>
                   <QuestionCard id={question.id} onclick={playVideo(question)}>
@@ -169,7 +178,7 @@ const OffersPage = ({
                   </QuestionCard>
                 </div>
               ))}
-            </div>
+            </div> */}
           </div>
           <div className={css.bottom}>
             <div className={css.skillText}>

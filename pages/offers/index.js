@@ -7,12 +7,18 @@ import { strapi } from 'redux/DataFetcher';
 import { useRouter } from 'next/router'
 import { useState, useEffect } from 'react';
 
+/** TODO
+ * - Display questions and answers on clic on ApplicationCard 
+ */
+
 const Offers = () => {
   const [offers, setOffers] = useState([]);
   const [offer, setOffer] = useState(null);
+  const [applications, setApplications] = useState([]);
 
   useEffect(async () => {
     const offers = await strapi.find('recruiters/job-offers');
+    
     setOffers(offers);
   }, []);
 
@@ -23,6 +29,13 @@ const Offers = () => {
     if(id) { 
       const offer = await strapi.findOne('recruiters/job-offers', id);
       setOffer(offer);
+    }
+  }, [id]);
+
+  useEffect(async () => {
+    if(id) { 
+      const applications = await strapi.find(`recruiters/job-offers/${id}/applications`);
+      setApplications(applications);
     }
   }, [id]);
 
@@ -45,6 +58,7 @@ const Offers = () => {
         experienceRequired={offer.experiencesRequired}
         salary={offer.jobSalary}
         skills={offer.jobOfferSkills}
+        applications={applications}
         questions={offer.jobOfferQuestions}
       />}
   </Base>

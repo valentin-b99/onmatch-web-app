@@ -7,7 +7,7 @@ module.exports = {
     '/register' : ['register'],
     '/applications' : ['applications'],
     '/applications/[id]' : ['applications'],
-    '/offers' : ['offers'],
+    '/offers' : ['offers', 'applications'],
     '/settings' : ['settings'],
     '/cvtheque' : ['cvtheque'],
     '/cvtheque/[id]' : ['cvtheque'],
