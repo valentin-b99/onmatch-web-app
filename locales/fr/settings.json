@@ -8,5 +8,6 @@
     "number": "Numéro",
     "location": "Localisation",
     "birthday": "Date de naissance",
-    "register": "Enregistrer"
+    "register": "Enregistrer",
+    "logout": "Deconnexion"
 }

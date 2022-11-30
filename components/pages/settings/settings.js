@@ -1,5 +1,9 @@
 import useTranslation from 'next-translate/useTranslation';
 
+import { useRouter } from 'next/router';
+import { toast } from 'react-toastify';
+import { strapi } from 'redux/DataFetcher';
+
 import Card from 'components/card/card';
 import Input from 'components/input/input';
 import Button from 'components/button/button';
@@ -8,6 +12,17 @@ import css from './settings.module.scss';
 
 const SettingsPage = ({ user }) => {
   const { t } = useTranslation('settings');
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await strapi.logout();
+      router.push('/login');
+    } catch(e) {
+      toast.error('An error occured!');
+    }
+  };
+
 
   return (
     <div>
@@ -18,14 +33,20 @@ const SettingsPage = ({ user }) => {
         className={css.headerCard}
       >
         <Avatar
-          src="https://i.imgur.com/IjmPLlL.png"
-          name="Emilie Rose"
+          src={user?.userInformation.avatar.url}
+          name={user?.userInformation.firstName}
           size="large"
           handleEdit
         />
         <div className={css.userTitle}>
-          <h1>Emilie Rose</h1>
-          <h2>Recruteuse chez Thales</h2>
+          <h1>
+            {user?.userInformation.firstName}
+            {t('common:spacing')}
+            {user?.userInformation.lastName}
+          </h1>
+          <h2>            
+            {user?.userInformation.title}
+          </h2>
         </div>
       </Card>
 
@@ -42,37 +63,30 @@ const SettingsPage = ({ user }) => {
               <Input 
                 id="number" 
                 className={css.input} 
-                value={user.number} 
+                value={user?.userInformation.phone} 
               />
               <h2>{t('common:email')}</h2>
               <Input 
                 id="mail" 
                 className={css.input} 
-                value={user.email}
-              />
-              <h2>{t('common:password')}</h2>
-              <Input 
-                id="password" 
-                className={css.input} 
-                type="password" 
-                value={user.password}
+                value={user?.email}
               />
               <h2>{t('birthday')}</h2>
               <Input 
                 id="date" 
                 type="date"
                 className={`${css.input} ${css.date}`} 
-                value={user.date} 
+                value={user?.userInformation.birthDate} 
               />
               <h2>{t('location')}</h2>
               <Input 
                 id="location" 
                 className={css.input} 
-                value={user.location}
+                value={user?.userInformation.city}
               />
             </div>
             <Button 
-              background="blue" 
+              primary 
               className={css.button} 
             >
               {t('register')}
@@ -124,6 +138,13 @@ const SettingsPage = ({ user }) => {
                 type="password"
               />
             </div>
+            <Button 
+                secondary 
+                className={css.logoutBtn}
+                onClick={handleLogout}
+            >
+              {t('logout')}
+            </Button>
           </div>
         </Card>
       </div>

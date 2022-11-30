@@ -1,3 +1,5 @@
+import { handleTimeStamp } from 'utils/formatTools';
+
 import useTranslation from 'next-translate/useTranslation';
 import OnMatchSubscriptionCard from 'components/onMatchSubscriptionCard/onMatchSubscriptionCard';
 import OfferCard from 'components/offerCard/offerCard';
@@ -15,6 +17,13 @@ import css from './sidebarSettings.module.scss';
  * @param {string} offer.title - Define each offer' title.
  * @param {string} offer.route - Define each offers' link leading to more detailed display of it.
 */
+
+const getOfferStatus = offer => (
+  offer.isActive ? 
+    handleTimeStamp(offer.updatedAt) > 1 ? 'current' 
+    : 'new'
+  : 'closed'
+);
 
 const SidebarSettings = ({
   offers = [],
@@ -37,14 +46,14 @@ const SidebarSettings = ({
         {t('yourOffers')}
       </h2>
 
-      {offers.map(offer => (
+      {offers?.map(offer => (
         <OfferCard
           key={offer.id}
-          logo={offer.logo}
-          status={offer.status}
-          time={offer.time}
+          logo={offer.company.logo.url}
+          status={getOfferStatus(offer)}
+          time={offer.updatedAt}
           title={offer.title}
-          route={offer.route}
+          route={'/offers?id=' + offer.id}
           className="spacing"
           backgroundHover="GreyExtraLightHoverDarken"
         />

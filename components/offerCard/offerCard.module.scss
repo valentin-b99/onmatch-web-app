@@ -21,7 +21,7 @@
   .offerCardTitle {
     color: $colorDarkGrey;
     font-size: $fontSizeCommon;
-    max-width: 150px;
+    max-width: 200px;
   }
 
   .status {
@@ -44,6 +44,11 @@
     max-width: 134px;
     max-height: 23px;
     margin-top: 30px;
+
+    img {
+      max-height: 58px;
+      max-width: 58px;
+    }
   }
 
   .offerCardLogo img {
