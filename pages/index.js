@@ -20,7 +20,7 @@ const Home = () => {
       topbarContent={<TopbarHome />}
       title="Accueil"
     >
-      {cards &&<HomePage isRecruiter cards={cards}/>}
+      {cards &&<HomePage isRecruiter="true" cards={cards}/>}
     </LayoutBase>
     
   );
