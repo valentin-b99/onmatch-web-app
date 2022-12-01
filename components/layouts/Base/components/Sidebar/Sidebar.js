@@ -16,7 +16,7 @@ const UserContent = ({ user }) => (
   <div className={css.profile}>
     <Link href="/profile">
       <a>
-        <img src={user.profilePicture} alt="user" />
+        <img src={user.avatar.url} alt="user" />
       </a>
     </Link>
     <h3>
@@ -42,8 +42,9 @@ const UserContent = ({ user }) => (
  * @param {Object} children - Define the component to render in the sideBar
 */
 const Sidebar = ({ user, backToPrevious, children }) => (
+  
   <div className={css.wrapper}>
-    <div className={`${css.top} ${!backToPrevious && user.profileType === 'recruiter' ? css.recruiter : null}`}>
+    <div className={`${css.top} ${!backToPrevious && user.type === 'recruiter' ? css.recruiter : null}`}>
       {backToPrevious ? (
         <div className={css.backToPrevious}>
           <Link href={backToPrevious}>
@@ -59,9 +60,9 @@ const Sidebar = ({ user, backToPrevious, children }) => (
             </Link>
           </h3>
         </div>
-      ) : user.profileType === 'recruiter' ? (
+      ) : user.type === 'recruiter' ? (
         <>
-          <UserContent user={user} />
+          <UserContent user={user.userInformation} />
           <div className={css.iconLinks}>
             <Link href="/settings">
               <a>
@@ -76,10 +77,10 @@ const Sidebar = ({ user, backToPrevious, children }) => (
           </div>
         </>
       ) : (
-        <UserContent user={user} />
+        <UserContent user={user.userInformation} />
       )}
     </div>
-    <Navbar type={user.profileType} messagesCount={user.messagesCount} />
+    <Navbar type={user.type} messagesCount={0} />
     <div className={css.sidebarContent}>
       {children}
     </div>

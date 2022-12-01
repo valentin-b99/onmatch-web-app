@@ -6,15 +6,9 @@ import Head from '../Head/Head';
 import Footer from './components/Footer/Footer';
 import Sidebar from './components/Sidebar/Sidebar';
 import Topbar from './components/Topbar/Topbar';
+import { strapi } from 'redux/DataFetcher';
 
 // TEMPORARY CONST
-const MOCKED_USER = {
-  firstName: 'Julien',
-  profilePicture: 'https://i.imgur.com/hjz36bu.png',
-  profileType: 'recruiter', // jobSeeker | recruiter
-  messagesCount: 2,
-};
-
 const LayoutBase = ({
   sidebarContent,
   topbarContent,
@@ -29,8 +23,9 @@ const LayoutBase = ({
   additionalMetaTags = [],
   additionalLinkTags = [],
   onlyNecessary,
-}) => (
-  <>
+}) => {
+  const currentUser = strapi?.user;
+  return (<>
     <Head
       title={title}
       description={description}
@@ -56,9 +51,9 @@ const LayoutBase = ({
 
     {!onlyNecessary ? (
       <div className="contentWrapper">
-        <Sidebar user={MOCKED_USER} backToPrevious={backToPrevious}>
+        { currentUser &&<Sidebar user={currentUser} backToPrevious={backToPrevious}>
           {sidebarContent}
-        </Sidebar>
+        </Sidebar>}
         <Topbar>
           {topbarContent}
         </Topbar>
@@ -70,7 +65,7 @@ const LayoutBase = ({
         </div>
       </div>
     ) : children}
-  </>
-);
+  </>);
+};
 
 export default LayoutBase;
