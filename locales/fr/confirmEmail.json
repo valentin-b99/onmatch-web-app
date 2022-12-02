@@ -3,7 +3,7 @@
   "emailNotReceived" : "Je n'ai pas reçu d'email",
   "confirmYourEmail": "Confirmez votre email",
   "explanationsBegin": "Nous vous avons envoyé un code de confirmation à l'adresse ",
-  "explanationsEnd": " afin de confirmer votre compte.",
+  "explanationsEnd": " afin de valider votre compte.",
   "confirmationToken": "Code de confirmation",
   "confirmationTokenPlaceholder": "042042"
 }

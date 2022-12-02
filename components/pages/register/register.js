@@ -6,7 +6,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
 import { strapi } from 'redux/DataFetcher';
-import { set as setUser } from 'redux/user/actions.js';
 
 import css from './register.module.scss';
 
@@ -25,11 +24,7 @@ const Register = () => {
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
-  const [isRecruiter, setisRecruiter] = useState(true);
-
-  const checkFormStates = () => (
-    !(firstName && lastName && acceptTerms)
-  )
+  const [isRecruiter, setIsRecruiter] = useState(true);
 
   const submitForm = async event => {
     event.preventDefault();
@@ -38,15 +33,15 @@ const Register = () => {
       const { user } = await strapi.register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' });
 
       if (user) {
-        setUser(user);
-        router.push({pathname: '/confirmEmail', query: {email: email}});
+        strapi.setUser(user);
+        router.push({ pathname: '/confirmEmail', query: { email } });
       } else {
         toast.error('Oops ! Le compte n\'a pas pu être créé...');
       }
     } catch (e) {
       toast.error('Oops ! Une erreur est survenue...');
     }
-  }
+  };
 
   return (
     <div className={css.container}>
@@ -113,6 +108,13 @@ const Register = () => {
                   className={css.input}
                 />
                 <Checkbox
+                  name="isJobSeeker"
+                  label={t('isJobSeeker')}
+                  checked={!isRecruiter}
+                  onChange={() => setIsRecruiter(!isRecruiter)}
+                  className={css.terms}
+                />
+                <Checkbox
                   name="acceptTerms"
                   label={t('TermsAndConditions')}
                   checked={acceptTerms}
@@ -120,7 +122,7 @@ const Register = () => {
                   className={css.terms}
                 />
                 <div className={css.btnConnextion}>
-                  <Button size="large" primary onClick={submitForm} disabled={checkFormStates() ? true : false}>
+                  <Button size="large" primary onClick={submitForm} disabled={!(firstName && lastName && acceptTerms)}>
                     {t('common:continue')}
                   </Button>
                 </div>

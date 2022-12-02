@@ -1,22 +1,21 @@
 import useTranslation from 'next-translate/useTranslation';
 
-import css from './confirmEmail.module.scss';
-
-import Card from 'components/card/card';
-import Input from 'components/input/input';
-import Button from 'components/button/button';
 
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
+import Button from 'components/button/button';
+import Input from 'components/input/input';
+import Card from 'components/card/card';
 import { strapi } from 'redux/DataFetcher';
 import {
-  set as setUser,
   setData as setUserData,
-  updateData as updateUserData,
   resetToken as resetUserToken,
   setToken as setUserToken,
 } from 'redux/user/actions';
+
+import css from './confirmEmail.module.scss';
 
 const ConfirmEmail = () => {
   const { t } = useTranslation('confirmEmail');
@@ -30,8 +29,7 @@ const ConfirmEmail = () => {
   }, []);
 
   const handleEmailNotReceived = () => {
-    console.log(email); 
-    strapi.sendEmailConfirmation({ email })
+    strapi.sendEmailConfirmation({ email });
   };
 
   const submitCode = async event => {
@@ -45,9 +43,9 @@ const ConfirmEmail = () => {
       router.push('/login', '/login');
       return { user, jwt };
     } catch (e) {
-      e == "Invalid token" 
-      ? toast.error('Oops ! Invalid token...')
-      : console.log('confirmEmail - submitCode - error :', e)
+      e === 'Invalid token' 
+        ? toast.error('Oops ! Invalid token...')
+        : console.log('confirmEmail - submitCode - error :', e);
     }
   };
 
@@ -83,7 +81,7 @@ const ConfirmEmail = () => {
               </form>
             </div>
           </Card>
-          <Link href='' >
+          <Link href="/" >
             <a className={css.modalFooter} onClick={handleEmailNotReceived}>
               {t('emailNotReceived')}
             </a>
