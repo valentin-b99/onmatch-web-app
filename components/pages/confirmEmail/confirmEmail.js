@@ -1,6 +1,5 @@
 import useTranslation from 'next-translate/useTranslation';
 
-
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
@@ -43,9 +42,9 @@ const ConfirmEmail = () => {
       router.push('/login', '/login');
       return { user, jwt };
     } catch (e) {
-      e === 'Invalid token' 
+      (e === 'Invalid token') 
         ? toast.error('Oops ! Invalid token...')
-        : console.log('confirmEmail - submitCode - error :', e);
+        : '';
     }
   };
 
@@ -81,8 +80,8 @@ const ConfirmEmail = () => {
               </form>
             </div>
           </Card>
-          <Link href="/" >
-            <a className={css.modalFooter} onClick={handleEmailNotReceived}>
+          <Link href="/" onClick={handleEmailNotReceived}>
+            <a className={css.modalFooter}>
               {t('emailNotReceived')}
             </a>
           </Link>
