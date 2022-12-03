@@ -143,9 +143,9 @@ const SettingsPage = ({ user }) => {
               />
             </div>
             <Button 
-                secondary 
-                className={css.logoutBtn}
-                onClick={handleLogout}
+              secondary 
+              className={css.logoutBtn}
+              onClick={handleLogout}
             >
               {t('logout')}
             </Button>

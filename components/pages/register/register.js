@@ -24,15 +24,17 @@ const Register = () => {
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [isRecruiter, setIsRecruiter] = useState(true);
 
   const submitForm = async event => {
     event.preventDefault();
 
     try {
-      const { user } = await strapi.register({ email, password });
+      const { user } = await strapi.register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' });
+
       if (user) {
         strapi.setUser(user);
-        router.push('/', '/');
+        router.push({ pathname: '/confirmEmail', query: { email } });
       } else {
         toast.error('Oops ! Le compte n\'a pas pu être créé...');
       }
@@ -106,6 +108,13 @@ const Register = () => {
                   className={css.input}
                 />
                 <Checkbox
+                  name="isJobSeeker"
+                  label={t('isJobSeeker')}
+                  checked={!isRecruiter}
+                  onChange={() => setIsRecruiter(!isRecruiter)}
+                  className={css.terms}
+                />
+                <Checkbox
                   name="acceptTerms"
                   label={t('TermsAndConditions')}
                   checked={acceptTerms}
@@ -113,7 +122,12 @@ const Register = () => {
                   className={css.terms}
                 />
                 <div className={css.btnConnextion}>
-                  <Button size="large" primary onClick={submitForm}>
+                  <Button 
+                    primary
+                    size="large" 
+                    onClick={submitForm} 
+                    disabled={!(firstName && lastName && acceptTerms)}
+                  >
                     {t('common:continue')}
                   </Button>
                 </div>
