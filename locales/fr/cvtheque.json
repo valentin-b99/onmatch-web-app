@@ -6,5 +6,7 @@
   "credentials": "Références",
   "phone": "Téléphone",
   "location": "Adresse",
-  "linkedin": "LinkedIn"
+  "linkedin": "LinkedIn",
+  "noSkills": "Aucun Skills",
+  "cv": "Cv : "
 }

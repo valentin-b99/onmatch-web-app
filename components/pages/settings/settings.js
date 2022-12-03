@@ -6,6 +6,10 @@ import Button from 'components/button/button';
 import Avatar from 'components/avatar/avatar';
 import css from './settings.module.scss';
 
+/** TODO
+ *  - édition des paramètres utilisateurs.
+ */
+
 const SettingsPage = ({ user }) => {
   const { t } = useTranslation('settings');
 

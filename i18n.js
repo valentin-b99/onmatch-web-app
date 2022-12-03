@@ -9,9 +9,10 @@ module.exports = {
     '/applications/[id]' : ['applications'],
     '/offers' : ['offers', 'applications'],
     '/settings' : ['settings'],
+    '/confirmEmail' : ['confirmEmail'],
     '/cvtheque' : ['cvtheque'],
     '/cvtheque/[id]' : ['cvtheque'],
     '/messages' : ['messages'],
-    '/discussion' : ['discussion'],
+    '/messages/[id]' : ['messages'],
   },
 };

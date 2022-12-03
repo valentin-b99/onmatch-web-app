@@ -2,14 +2,22 @@ import Link from 'next/link';
 import css from './button.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
 
-const ButtonWrapper = ({ route, children, className, onClick }) => (
-  route ? (
+const ButtonWrapper = ({ route, children, className, onClick, disabled }) => (
+  route && disabled ? (
+    <a className={className}>
+      {children}
+    </a>
+  ) : route ? (
     <Link href={route}>
       <a className={className}>
         {children}
       </a>
     </Link>
-  ) : <button type="button" onClick={onClick} className={className}>{children}</button>
+  ) : (
+    <button type="button" onClick={onClick} className={className} disabled={disabled}>
+      {children}
+    </button>
+  )
 );
 
 /**
@@ -50,6 +58,7 @@ const Button = ({
   <ButtonWrapper
     route={route}
     onClick={onClick}
+    disabled={disabled}
     className={[
       className,
       css.button,
