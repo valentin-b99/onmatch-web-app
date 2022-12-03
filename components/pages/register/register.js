@@ -122,7 +122,12 @@ const Register = () => {
                   className={css.terms}
                 />
                 <div className={css.btnConnextion}>
-                  <Button size="large" primary onClick={submitForm} disabled={!(firstName && lastName && acceptTerms)}>
+                  <Button 
+                    primary
+                    size="large" 
+                    onClick={submitForm} 
+                    disabled={!(firstName && lastName && acceptTerms)}
+                  >
                     {t('common:continue')}
                   </Button>
                 </div>

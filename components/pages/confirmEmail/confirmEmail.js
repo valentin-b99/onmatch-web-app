@@ -1,18 +1,18 @@
-import useTranslation from 'next-translate/useTranslation';
-
-import Link from 'next/link';
-import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
+import useTranslation from 'next-translate/useTranslation';
+import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
-import Button from 'components/button/button';
-import Input from 'components/input/input';
-import Card from 'components/card/card';
+
 import { strapi } from 'redux/DataFetcher';
 import {
   setData as setUserData,
   resetToken as resetUserToken,
   setToken as setUserToken,
 } from 'redux/user/actions';
+
+import Button from 'components/button/button';
+import Input from 'components/input/input';
+import Card from 'components/card/card';
 
 import css from './confirmEmail.module.scss';
 
@@ -23,8 +23,10 @@ const ConfirmEmail = () => {
   const [email, setEmail] = useState('');
   const router = useRouter();
 
-  useEffect(async () => {
-    router.query && setEmail(router.query.email);
+  useEffect(() => {
+    if(router.query) {
+      setEmail(router.query.email);
+    }
   }, []);
 
   const handleEmailNotReceived = () => {
@@ -36,15 +38,14 @@ const ConfirmEmail = () => {
 
     try {
       await resetUserToken();
-      const { user, jwt } = await strapi.request('post', '/auth/email-confirmation', { data: { email, confirmationToken } });
+      const { user, jwt } = await strapi.request('post', '/auth/email-confirmation', {
+        data: { email, confirmationToken },
+      });
       await setUserToken(jwt);
       await setUserData(user);
       router.push('/login', '/login');
-      return { user, jwt };
     } catch (e) {
-      (e === 'Invalid token') 
-        ? toast.error('Oops ! Invalid token...')
-        : '';
+      toast.error('Oops ! Invalid token...');
     }
   };
 
@@ -80,11 +81,9 @@ const ConfirmEmail = () => {
               </form>
             </div>
           </Card>
-          <Link href="/" onClick={handleEmailNotReceived}>
-            <a className={css.modalFooter}>
-              {t('emailNotReceived')}
-            </a>
-          </Link>
+          <a className={css.modalFooter} onClick={handleEmailNotReceived} aria-hidden="true">
+            {t('emailNotReceived')}
+          </a>
         </div>
       </div>
     </div>
