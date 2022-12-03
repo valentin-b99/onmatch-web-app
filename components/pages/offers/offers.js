@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import useTranslation from 'next-translate/useTranslation';
 
 import Card from 'components/card/card';
@@ -31,17 +32,7 @@ import css from './offers.module.scss';
  * 
 */
 
-const playVideo = question => {
-  /**
-   * TODO
-   * Si une réponse est liée (jobOfferAnswer) à la question (jobOfferQuestion)
-   * Alors la lancer.
-   * 
-   * Nb:
-   * url récupérée de l'app mobile :
-   * `/recruiters/job-offers/questions/${question?.id}/answers`
-   */
-}
+
 
 const OffersPage = ({
   companyName,
@@ -57,30 +48,56 @@ const OffersPage = ({
   experienceRequired = [],
   salary = [],
   applications = [],
-  questions = []
+  questions = [],
 }) => {
   const { t } = useTranslation('offers');
+  const [questionDisplay, setQuestionDisplay] = useState(false);
   
+  const displayQuestions = () => {
+    setQuestionDisplay(!questionDisplay);
+  };
+  
+  // const displayQuestions = () => {
+
+  //   /** TODO
+  //    *  Upon clic on ApplicationCard
+  //    *    display questionCards related to the user and the job-offer
+  //    */
+  //   setQuestionDisplayed(!questionDisplayed);
+  // };
+  
+  // const playVideo = question => {
+  //   /**
+  //    * TODO
+  //    * Si une réponse est liée (jobOfferAnswer) à la question (jobOfferQuestion)
+  //    * Alors la lancer.
+  //    * 
+  //    * Nb:
+  //    * url récupérée de l'app mobile :
+  //    * `/recruiters/job-offers/questions/${question?.id}/answers`
+  //    */
+  // };
+
   return (
     <div className={css.card}>
       <div className={css.content}>
         <Card background="white" padding="28-28">
           <div className={css.profile}>
-              <div className={css.avatarBorder}>
-                {<Avatar src={avatar} name={companyName} size="small" />}
+            <div className={css.avatarBorder}>
+              <Avatar src={avatar} name={companyName} size="small" />
+            </div>
+            <div className={css.text}>
+              <div className={css.name}>
+                {companyName}
               </div>
-              <div className={css.text}>
-                <div className={css.name}>
-                  {companyName}
-                </div>
-                <div className={css.localisation}>
-                  {city}
-                  <br />
-                  <i className="omi-map-point" />
-                  {t('common:spacing')}
-                  ~35km
-                </div>
+              <div className={css.localisation}>
+                {city}
+                <br />
+                <i className="omi-map-point" />
+                {t('common:spacing')}
+                ~35km
               </div>
+            </div>
           </div>
           <div className={css.center}> 
             <div className={css.title}>
@@ -93,8 +110,8 @@ const OffersPage = ({
             </div>
             <div className={css.offers}>
               <div className={css.offer}>
-                {contract && 
-                  <div className={css.text}>
+                {contract 
+                  && <div className={css.text}>
                     {t('contractType')}
                     {t('common:colonSpacing')}
                     <div className={css.select}>
@@ -102,27 +119,25 @@ const OffersPage = ({
                     </div>
                   </div>
                 }
-                {minPositionTakings && 
-                  <div className={css.text}>
+                {minPositionTakings 
+                  && <div className={css.text}>
                     {t('positionTaking')}
                     {t('common:colonSpacing')}
                     <div className={css.select}>
                       {maxPositionTakings 
-                        ? 
-                        t('common:from') +
-                        t('common:spacing') +
-                        t(minPositionTakings.name) +
-                        t('common:spacing') +
-                        t('common:to') +
-                        t(maxPositionTakings.name)
-                        : 
-                        t(minPositionTakings.name)
+                        ?                         t('common:from')
+                        + t('common:spacing')
+                        + t(minPositionTakings.name)
+                        + t('common:spacing')
+                        + t('common:to')
+                        + t(maxPositionTakings.name)
+                        :                         t(minPositionTakings.name)
                       }
                     </div>
                   </div>
                 }
-                {educationRequired && 
-                  <div className={css.text}>
+                {educationRequired 
+                  && <div className={css.text}>
                     {t('education')}
                     {t('common:colonSpacing')}
                     <div className={css.select}>
@@ -130,8 +145,8 @@ const OffersPage = ({
                     </div>
                   </div>
                 }
-                {experienceRequired &&
-                  <div className={css.text}>
+                {experienceRequired
+                  && <div className={css.text}>
                     {t('experience')}
                     {t('common:colonSpacing')}
                     <div className={css.select}>
@@ -139,46 +154,51 @@ const OffersPage = ({
                     </div>
                   </div>
                 }
-                {salary.in && 
-                  <div className={css.text}>
+                {salary.in 
+                  && <div className={css.text}>
                     {t('salary')}
                     {t('common:colonSpacing')}
                     <div className={css.select}>
-                    {(salary.max && salary.min != salary.max) 
-                        ? 
-                        t('common:from') +
-                        t('common:spacing') +
-                        salary.min +
-                        t('common:euro') +
-                        t('common:spacing') +
-                        t('common:to') +
-                        salary.max +
-                        t('common:euro') 
-                        : 
-                        t(salary.min) +
-                        t('common:euro') 
-                    }
+                      {(salary.max && salary.min != salary.max) 
+                        ? t('common:from')
+                        + t('common:spacing')
+                        + salary.min
+                        + t('common:euro')
+                        + t('common:spacing')
+                        + t('common:to')
+                        + salary.max
+                        + t('common:euro') 
+                        : t(salary.min)
+                        + t('common:euro') 
+                      }
                     </div>
                   </div>
                 }
               </div>
             </div>
             <div className={css.applications}>
-            {applications && applications.map(profile => (
-              <div className={css.profile} key={profile.id}>
-                <ApplicationCard {...profile.user} status={profile.status}/>
-              </div>
-            ))}
-            </div>
-            {/* <div className={css.questions}>
-              {questions && questions.map(question => (
-                <div className={css.questionCard} key={question.id}>
-                  <QuestionCard id={question.id} onclick={playVideo(question)}>
-                    {question.text}
-                  </QuestionCard>
+              {applications && applications.map(profile => (
+                <div className={css.profile} key={profile.id}>
+                  <ApplicationCard 
+                    {...profile.user} 
+                    status={profile.status} 
+                    handleOnClick={displayQuestions}
+                  />
                 </div>
               ))}
-            </div> */}
+            </div>
+            {questions && questionDisplay 
+                    && <div className={css.questions}>
+                      {questions.map(question => (
+                        <div className={css.questionCard} key={question.id}>
+                          <QuestionCard id={question.id}>
+                            {question.text}
+                          </QuestionCard>
+                        </div>
+                      ))}
+                    </div>
+            }
+
           </div>
           <div className={css.bottom}>
             <div className={css.skillText}>
@@ -194,8 +214,18 @@ const OffersPage = ({
                   title={skill.skill.name} 
                   subtitle={skill.skillLevel} />
               ))}
-              {skills && skills.length > 12 && <SkillCard content={`+${skills.length - 12}`} size="small" className={css.skill} />}
-              {skills && skills.length === 0 && <span className={css.empty}>{t('noSkill')}</span>}
+              {skills && skills.length > 12 
+                && <SkillCard 
+                  content={`+${skills.length - 12}`} 
+                  size="small" 
+                  className={css.skill}
+                />
+              }
+              {skills && skills.length === 0 
+                && <span className={css.empty}>
+                  {t('noSkill')}
+                </span>
+              }
             </div>
           </div>
         </Card>

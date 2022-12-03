@@ -63,9 +63,11 @@
       .refused {
         color: $colorRed;
       }
+
       .pre_interview_viewed {
         color: $colorOrange;
       }
+
       .waiting {
         color: $colorOrange;
       }
@@ -74,5 +76,9 @@
         color: $colorGreen;
       }
     }
+  }
+
+  &:hover {
+    cursor: pointer;
   }
 }

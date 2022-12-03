@@ -1,18 +1,15 @@
 import useTranslation from 'next-translate/useTranslation';
-import Link from 'next/link';
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';
 import css from './applicationCard.module.scss';
 
-const LinkWrapper = ({ id, children }) => (
+const LinkWrapper = ({ id, children, handleOnClick }) => (
   <>
     {id ? (
-      <Link href={`/`}>
-        <a>
-          {children}
-        </a>
-      </Link>
+      <a aria-hidden="true" onClick={handleOnClick}>
+        {children}
+      </a>
     ) : children}
   </>
 );
@@ -31,12 +28,13 @@ const ApplicationCard = ({
   id,
   userInformation,
   userSkills,
-  status
+  status,
+  handleOnClick,
 }) => {
   const { t } = useTranslation('applications');
 
   return (
-    <LinkWrapper id={id}>
+    <LinkWrapper id={id} handleOnClick={handleOnClick}>
       <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
         <div className={css.applicationCard}>
           <Avatar src={userInformation?.avatar.url} name={userInformation?.firstName} size="small" />

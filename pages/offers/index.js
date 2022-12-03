@@ -1,11 +1,13 @@
+import { useRouter } from 'next/router';
+import { useState, useEffect } from 'react';
+
+import { strapi } from 'redux/DataFetcher';
+
 import SidebarContent from 'components/pages/offers/sidebarContent';
 import TopbarContent from 'components/pages/offers/topbarContent';
 import OffersPage from 'components/pages/offers/offers';
 import Base from 'components/layouts/Base/Base';
 
-import { strapi } from 'redux/DataFetcher';
-import { useRouter } from 'next/router'
-import { useState, useEffect } from 'react';
 
 /** TODO
  * - Display questions and answers on clic on ApplicationCard 
@@ -17,32 +19,34 @@ const Offers = () => {
   const [applications, setApplications] = useState([]);
 
   useEffect(async () => {
-    const offers = await strapi.find('recruiters/job-offers');
+    const jobOffers = await strapi.find('recruiters/job-offers');
     
-    setOffers(offers);
+    setOffers(jobOffers);
   }, []);
 
-  const router = useRouter()
-  const { id } = router.query
+  const router = useRouter();
+  const { id } = router.query;
 
   useEffect(async () => {
     if(id) { 
-      const offer = await strapi.findOne('recruiters/job-offers', id);
-      setOffer(offer);
+      const jobOffer = await strapi.findOne('recruiters/job-offers', id);
+      setOffer(jobOffer);
     }
   }, [id]);
 
   useEffect(async () => {
     if(id) { 
-      const applications = await strapi.find(`recruiters/job-offers/${id}/applications`);
-      setApplications(applications);
+      const jobApplications = await strapi.find(`recruiters/job-offers/${id}/applications`);
+      setApplications(jobApplications);
     }
   }, [id]);
 
   return(
     offers && <Base
       sidebarContent={<SidebarContent offers={offers}/>}
-      topbarContent={offer && <TopbarContent title={offer.title} logo={offer.company.logo.url}/>} 
+      topbarContent={offer 
+        ? <TopbarContent title={offer.title} logo={offer.company.logo.url}/> 
+        : <TopbarContent title="Offers"/>} 
       title="Offers" 
     >
       {offer && <OffersPage 
@@ -61,8 +65,8 @@ const Offers = () => {
         applications={applications}
         questions={offer.jobOfferQuestions}
       />}
-  </Base>
+    </Base>
   );
-}
+};
 
 export default Offers;
