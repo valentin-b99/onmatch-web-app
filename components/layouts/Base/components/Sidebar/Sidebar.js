@@ -6,11 +6,11 @@ import css from './Sidebar.module.scss';
 /**
  * UserContent component. This component is custom userContent.
  *
- * @param {object} user - Define user's information 
+ * @param {object} user - Define user's information
  * @param {string} user.firstName - Define user's first name
  * @param {string} user.profilePicture - Define link of user's profil picture
  * @param {string} user.profileType - Define link of user's profil type (jobSeeker | recruiter)
- * @param {int} user.messagesCount - Define the the user's number of messages in waiting 
+ * @param {int} user.messagesCount - Define the the user's number of messages in waiting
 */
 const UserContent = ({ user }) => (
   <div className={css.profile}>
@@ -33,11 +33,11 @@ const UserContent = ({ user }) => (
 /**
  * Sidebar component. This component is custom sidebar.
  *
- * @param {Object} user - Define user's information 
+ * @param {Object} user - Define user's information
  * @param {string} user.firstName - Define user's first name
  * @param {string} user.profilePicture - Define link of user's profil picture
  * @param {string} user.profileType - Define link of user's profil type (jobSeeker | recruiter)
- * @param {int} user.messagesCount - Define the the user's number of messages in waiting 
+ * @param {int} user.messagesCount - Define the the user's number of messages in waiting
  * @param {string} backToPrevious - Define link to previous page
  * @param {Object} children - Define the component to render in the sideBar
 */
@@ -68,7 +68,7 @@ const Sidebar = ({ user, backToPrevious, children }) => (
                 <i className="omi-settings" />
               </a>
             </Link>
-            <Link href="#">
+            <Link href="/newOffer">
               <a>
                 <i className="omi-add-rounded-border" />
               </a>
