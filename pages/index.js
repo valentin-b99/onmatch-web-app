@@ -24,7 +24,6 @@ const Home = () => {
     >
       {cards && <HomePage isRecruiter="true" cards={cards}/>}
     </LayoutBase>
-
   );
 };
 
