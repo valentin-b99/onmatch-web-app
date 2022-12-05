@@ -16,6 +16,7 @@ const DEFAULT_VALUES = {
 };
 
 const HomePage = ({ isRecruiter, cards }) => {
+  // eslint-disable-next-line no-unused-vars
   const [currentCards, setCurrentCards] = useState(cards.reverse());
   const [props, api] = useSprings(cards.length, () => DEFAULT_VALUES);
 
