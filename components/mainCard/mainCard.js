@@ -1,6 +1,5 @@
 import { animated } from '@react-spring/web';
 
-import { reactRouterV3Instrumentation } from '@sentry/react';
 import Label from 'components/label/label';
 import Button from 'components/button/button';
 import Card from 'components/card/card';
