@@ -1,8 +1,11 @@
-import useTranslation from 'next-translate/useTranslation';
-
+import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
+import useTranslation from 'next-translate/useTranslation';
+import { useDispatch } from 'react-redux';
 import { strapi } from 'redux/DataFetcher';
+// import { update as updateUser } from 'redux/user/actions';
+import { updateData as updateUserData } from 'redux/user/actions';
 
 import Card from 'components/card/card';
 import Input from 'components/input/input';
@@ -10,13 +13,9 @@ import Button from 'components/button/button';
 import Avatar from 'components/avatar/avatar';
 import css from './settings.module.scss';
 
-/**
- * TODO
- * - edit params upon edition (+saving) from the page.
- */
-
 const SettingsPage = ({ user }) => {
   const { t } = useTranslation('settings');
+  const dispatch = useDispatch();
   const router = useRouter();
 
   const handleLogout = async () => {
@@ -26,6 +25,31 @@ const SettingsPage = ({ user }) => {
     } catch(e) {
       toast.error('An error occured!');
     }
+  };
+
+  const [userInformation, setuserInformation] = useState({
+    lastName: '',
+    firstName: '',
+    city: '',
+    country: '',
+    phone: '',
+    title: '',
+    birthDate: null,
+  });
+  
+  const handleOnChange = key => e => {
+    setuserInformation({ ...userInformation, [key]: e.target.value });
+  };
+
+  // const updateUser = async newUser => dispatch(updateUserData(newUser));
+
+  const registerEdit = async () => {
+    await strapi.request(
+      'patch',
+      '/users/informations/me', 
+      { data: userInformation }
+    );
+    await dispatch(updateUserData({ userInformation }));
   };
 
   return (
@@ -63,35 +87,62 @@ const SettingsPage = ({ user }) => {
           <div className={css.content}>
             <h2>{t('common:profile')}</h2>
             <div className={css.setting}>
-              <h2>{t('number')}</h2>
+              <h2>{t('common:firstName')}</h2>
               <Input 
-                id="number" 
+                id="firstName" 
                 className={css.input} 
-                value={user?.userInformation.phone} 
+                placeholder={user?.userInformation.firstName}
+                onChange={handleOnChange('firstName')}
               />
-              <h2>{t('common:email')}</h2>
+              <h2>{t('common:lastName')}</h2>
               <Input 
-                id="mail" 
+                id="lastName" 
                 className={css.input} 
-                value={user?.email}
+                placeholder={user?.userInformation.lastName}
+                onChange={handleOnChange('lastName')}
               />
               <h2>{t('birthday')}</h2>
               <Input 
-                id="date" 
+                id="birthday" 
                 type="date"
                 className={`${css.input} ${css.date}`} 
-                value={user?.userInformation.birthDate} 
+                value={user?.userInformation.birthDate}
+                onChange={handleOnChange('birthDate')}
               />
-              <h2>{t('location')}</h2>
+              <h2>{t('city')}</h2>
               <Input 
-                id="location" 
+                id="city" 
                 className={css.input} 
-                value={user?.userInformation.city}
+                placeholder={user?.userInformation.city}
+                onChange={handleOnChange('city')}
+              />
+              <h2>{t('country')}</h2>
+              <Input 
+                id="country" 
+                className={css.input} 
+                placeholder={user?.userInformation.country}
+                onChange={handleOnChange('country')}
+              />
+              <h2>{t('number')}</h2>
+              <Input 
+                id="number" 
+                type="number"
+                className={css.input} 
+                placeholder={user?.userInformation.phone}
+                onChange={handleOnChange('phone')}
+              />
+              <h2>{t('title')}</h2>
+              <Input 
+                id="title" 
+                className={css.input} 
+                placeholder={user?.userInformation.title}
+                onChange={handleOnChange('title')}
               />
             </div>
             <Button 
               primary 
               className={css.button} 
+              onClick={registerEdit}
             >
               {t('register')}
             </Button>

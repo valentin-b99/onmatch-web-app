@@ -1,10 +1,10 @@
+import { useState, useEffect } from 'react';
 import SidebarSettingsPage from 'components/pages/settings/sidebarSettings';
 import TopbarSettingsPage from 'components/pages/settings/topbarSettings';
 import SettingsPage from 'components/pages/settings/settings';
 import LayoutBase from 'components/layouts/Base/Base';
 
 import { strapi } from 'redux/DataFetcher';
-import { useState, useEffect } from 'react';
 
 const Settings = () => {
   const [user, setUser] = useState(null);
@@ -12,14 +12,13 @@ const Settings = () => {
   
 
   useEffect(async () => {
-    const offers = await strapi.find('recruiters/job-offers');
+    const jobOffers = await strapi.find('recruiters/job-offers');
     
-    setOffers(offers);
+    setOffers(jobOffers);
   }, []);
 
   useEffect(async () => {
     const userInfos = await strapi.find('users/me');
-    console.log(userInfos)
     setUser(userInfos);
   }, []);
 
@@ -33,5 +32,5 @@ const Settings = () => {
       <SettingsPage user={user}/>
     </LayoutBase>
   );
-}
+};
 export default Settings;

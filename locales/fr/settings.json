@@ -9,5 +9,8 @@
     "location": "Localisation",
     "birthday": "Date de naissance",
     "register": "Enregistrer",
-    "logout": "Deconnexion"
+    "logout": "Deconnexion",
+    "country": "Pays",
+    "title": "Titre",
+    "city": "Ville"
 }
