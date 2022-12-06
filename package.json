@@ -44,6 +44,7 @@
     "react-dom": "^17.0.2",
     "react-i18next": "^11.18.5",
     "react-redux": "^7.2.6",
+    "react-select": "^5.7.0",
     "react-toastify": "^8.1.1",
     "react-transition-group": "^4.4.2",
     "react-use": "^17.3.1",
@@ -52,7 +53,8 @@
     "sass": "^1.45.1",
     "socket.io-client": "^4.5.3",
     "strapi-sdk-js": "^2.2.0",
-    "url-join": "^4.0.1"
+    "url-join": "^4.0.1",
+    "uuid": "^9.0.0"
   },
   "devDependencies": {
     "@cypress/webpack-dev-server": "^1.8.0",
