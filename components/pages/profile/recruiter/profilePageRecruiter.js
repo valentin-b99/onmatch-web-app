@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
+import useTranslation from 'next-translate/useTranslation';
+import moment from 'moment';
+import localization from 'moment/locale/fr';
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
 import Tabbar from 'components/tabbar/tabbar';
@@ -8,9 +11,38 @@ import MessageCard from 'components/messageCard/messageCard';
 
 import css from './profilePageRecruiter.module.scss';
 
+import { strapi } from 'redux/DataFetcher';
+import { getFileUrl } from 'utils/getFiles';
+
 
 const ProfilePageRecruiter = () => {
+  const { t } = useTranslation('messages');
+
   const [currentTab, setCurrentTab] = useState('announcements');
+  const [jobOffers, setJobOffers] = useState([]);
+  const [messageRooms, setMessageRooms] = useState([]);
+
+  const currentUser = strapi?.user;
+
+  const getDate = date => {
+    moment.updateLocale('fr', localization);
+
+    const momentDate = moment.isMoment(date) && date.isValid() ? date : moment(date);
+
+    if (!moment.isMoment(momentDate) || !momentDate.isValid()) {
+      return date;
+    }
+
+    return momentDate.fromNow();
+  };
+
+  useEffect(async () => {
+    const rooms = await strapi.find('messages/rooms');
+    const listJobOffers = await strapi.find('recruiters/job-offers');
+
+    setJobOffers(listJobOffers);
+    setMessageRooms(rooms);
+  },[]);
 
   return (
     <div>
@@ -21,14 +53,14 @@ const ProfilePageRecruiter = () => {
         className={css.headerCard}
       >
         <Avatar
-          src="https://i.imgur.com/IjmPLlL.png"
-          name="Emilie Rose"
+          src={currentUser?.userInformation?.avatar?.url}
+          name={`${currentUser?.userInformation.firstName} ${currentUser?.userInformation.lastName}`}
           size="large"
           handleEdit
         />
         <div className={css.userTitle}>
-          <h1>Emilie Rose</h1>
-          <h2>Recruteuse chez Thales</h2>
+          <h1>{`${currentUser?.userInformation.firstName} ${currentUser?.userInformation.lastName}`}</h1>
+          <h2>{currentUser?.userInformation.title}</h2>
         </div>
       </Card>
 
@@ -40,7 +72,7 @@ const ProfilePageRecruiter = () => {
               <div>
                 <i className="omi-file" />
                 &nbsp;
-                Mes candidatures
+                Mes Offres d&apos;emplois
               </div>
             ),
           },
@@ -60,60 +92,46 @@ const ProfilePageRecruiter = () => {
       <div className={css.tabbarContent}>
         {currentTab === 'announcements' && (
           <>
-            <div className={css.cardWrapper}>
-              <OfferCard
-                logo="https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg"
-                status="new"
-                time="il y a 48 minutes"
-                title="Développeur web fullstack"
-                route="/"
-                backgroundHover="GreyExtraLightHoverDarken"
-              />
-            </div>
-            <div className={css.cardWrapper}>
-              <OfferCard
-                logo="https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg"
-                status="current"
-                time="il y a 1 heure"
-                title="Développeur web fullstack"
-                route="/"
-                backgroundHover="GreyExtraLightHoverDarken"
-              />
-            </div>
-            <div className={css.cardWrapper}>
-              <OfferCard
-                logo="https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg"
-                status="expired"
-                time="il y a 22 jours"
-                title="Développeur web fullstack"
-                route="/"
-                backgroundHover="GreyExtraLightHoverDarken"
-              />
-            </div>
+            {jobOffers.map(jobOffer => {
+              const time = getDate(jobOffer.createdAt);
+
+              return (
+                <div key={jobOffer.id} className={css.cardWrapper}>
+                  <OfferCard
+                    logo={jobOffer.company?.logo?.url}
+                    status="new"
+                    time={time}
+                    title={jobOffer.title}
+                    route="/"
+                    backgroundHover="GreyExtraLightHoverDarken"
+                  />
+                </div>
+              );
+            })}
           </>
         )}
         {currentTab === 'messages' && (
           <>
-            <div className={css.cardWrapper}>
-              <MessageCard
-                avatar="https://i.imgur.com/fttbGKi.png"
-                name="Julien Leclerc"
-                message="Bonjour, merci beaucoup je suis très intéressé par..."
-                time="Il y a 1 heure"
-                status="connected"
-                link="/"
-              />
-            </div>
-            <div className={css.cardWrapper}>
-              <MessageCard
-                avatar="https://i.imgur.com/fttbGKi.png"
-                name="Camille Lafond"
-                message="Bonjour, merci beaucoup je suis très intéressé par..."
-                time="Il y a 5 heure"
-                status="connected"
-                link="/"
-              />
-            </div>
+            {messageRooms.map(messageRoom => {
+              const lastMessage = messageRoom.messages.length
+                && messageRoom.messages[messageRoom.messages.length - 1];
+              const recipient = messageRoom.users.find(u => u.id !== currentUser.id);
+              const lastMessageDate = getDate(lastMessage.createdAt || messageRoom.createdAt);
+
+              return (
+                <div key={messageRoom.id} className={css.cardWrapper}>
+                  <MessageCard
+                    key={messageRoom.id}
+                    avatar={getFileUrl(recipient?.userInformation?.avatar, 'avatar')}
+                    name={`${recipient.userInformation.firstName} ${recipient.userInformation.lastName}`}
+                    message={lastMessage.content}
+                    time={lastMessageDate}
+                    status={recipient.userConnectionStatus.status}
+                    link={`/messages/${messageRoom.id}`}
+                  />
+                </div>
+              );
+            })}
           </>
         )}
       </div>
