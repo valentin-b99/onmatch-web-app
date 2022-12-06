@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import useTranslation from 'next-translate/useTranslation';
 
+import moment from 'moment';
+import localization from 'moment/locale/fr';
 import { getFileUrl } from 'utils/getFiles';
 import { strapi } from 'redux/DataFetcher';
 
@@ -19,22 +21,15 @@ const Messages = () => {
 
 
   const getDate = date => {
-    const dateNow = new Date();
-    const dateMessage = new Date(date);
-    const diff = dateNow - dateMessage;
-    const diffInHours = diff / 1000 / 60 / 60;
-    const diffInDays = diffInHours / 24;
-    if (diffInHours < 24) {
-      if (diffInHours < 1) {
-        // if it's less than an minute
-        if (diffInHours * 60 < 1) {
-          return t('dateNow');
-        }
-        return t('dateMinute', { time: Math.floor(diffInHours * 60) });
-      }
-      return t('dateHour', { time: Math.floor(diffInHours) });
+    moment.updateLocale('fr', localization);
+
+    const momentDate = moment.isMoment(date) && date.isValid() ? date : moment(date);
+
+    if (!moment.isMoment(momentDate) || !momentDate.isValid()) {
+      return date;
     }
-    return t('dateDay', { time: Math.floor(diffInDays) });
+
+    return momentDate.fromNow();
   };
 
   return (
