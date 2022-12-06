@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-import useTranslation from 'next-translate/useTranslation';
 import moment from 'moment';
 import localization from 'moment/locale/fr';
 import Card from 'components/card/card';
@@ -16,8 +15,6 @@ import { getFileUrl } from 'utils/getFiles';
 
 
 const ProfilePageRecruiter = () => {
-  const { t } = useTranslation('messages');
-
   const [currentTab, setCurrentTab] = useState('announcements');
   const [jobOffers, setJobOffers] = useState([]);
   const [messageRooms, setMessageRooms] = useState([]);

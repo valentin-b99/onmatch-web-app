@@ -8,6 +8,7 @@ module.exports = {
     '/applications' : ['applications'],
     '/applications/[id]' : ['applications'],
     '/offers' : ['offers'],
+    '/newOffer' : ['newOffer'],
     '/settings' : ['settings'],
     '/confirmEmail' : ['confirmEmail'],
     '/cvtheque' : ['cvtheque'],
