@@ -16,7 +16,7 @@ const CvTheque = () => {
 
   return (
     <LayoutBase
-      sidebarContent={<SidebarCvTheque />}
+      sidebarContent={cvTheque && <SidebarCvTheque value={cvTheque}/>}
       topbarContent={<TopbarCvTheque />}
       title="CvThèque"
     >
