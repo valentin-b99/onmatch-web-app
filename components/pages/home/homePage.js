@@ -19,23 +19,17 @@ const HomePage = ({ isRecruiter, cards }) => {
   // eslint-disable-next-line no-unused-vars
   const [currentCards, setCurrentCards] = useState(cards.reverse());
   const [props, api] = useSprings(cards.length, () => DEFAULT_VALUES);
-
-  useEffect(() => {
-    if(cards){
-      setCurrentCards(cards.reverse());
-    }
-  }, []);
   
   const removeTopCard = () => {
     setTimeout(() => {
-      cards.slice(0, -1);
+      currentCards.slice(0, -1);
       api.set(DEFAULT_VALUES);
     }, 250);
   };
 
   const handleSubmitLike = async direction => {
     const isDislike = direction < 0;
-    const card = cards[cards.length - 1];
+    const card = currentCards[cards.length - 1];
     if (isDislike) {
       if(isRecruiter){
         await strapi.request('PATCH',`recruiters/job-offers/applications/${card.id}`, { data: {
