@@ -95,7 +95,7 @@ const MainCard = ({
         </div>
         {user.userSkills && (
           <div className={css.skills}>
-            {user.userSkills.slice(0, 6).map(skill => (
+            {user.userSkills.slice(0, 5).map(skill => (
               <SkillCard
                 key={skill.skill.id}
                 img={skill.skill.icon.url}
