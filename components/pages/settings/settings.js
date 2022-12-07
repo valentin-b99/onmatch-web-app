@@ -41,8 +41,6 @@ const SettingsPage = ({ user }) => {
     setuserInformation({ ...userInformation, [key]: e.target.value });
   };
 
-  // const updateUser = async newUser => dispatch(updateUserData(newUser));
-
   const registerEdit = async () => {
     await strapi.request(
       'patch',
@@ -50,6 +48,8 @@ const SettingsPage = ({ user }) => {
       { data: userInformation }
     );
     await dispatch(updateUserData({ userInformation }));
+
+    // envoyer mail
   };
 
   return (
