@@ -90,11 +90,11 @@
             display: flex;
             justify-content: space-between;
             margin-left: 42px;
-            
+
             font-size: $fontSizeSmallTitle;
             font-style: $primaryFont;
             font-weight: bolder;
-            
+
             .select {
               font-size: $fontSizeCommon;
               font-weight: normal;
@@ -103,12 +103,12 @@
           }
         }
       }
-     
+
       .applications {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-around;
-        
+
         .profile {
           margin-bottom: 24px;
         }
@@ -118,7 +118,7 @@
       //   display: flex;
       //   flex-wrap: wrap;
       //   justify-content: space-around;
-        
+
       //   .questionCard {
       //     margin-bottom: 24px;
       //   }
@@ -149,5 +149,3 @@
     }
   }
 }
-
-

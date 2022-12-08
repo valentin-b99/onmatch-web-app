@@ -15,24 +15,24 @@ import OfferCard from 'components/offerCard/offerCard';
 */
 
 const getOfferStatus = offer => (
-  offer.isActive ? 
-    handleTimeStamp(offer.updatedAt) > 1 ? 'current' 
-    : 'new'
-  : 'closed'
+  offer.isActive 
+    ? handleTimeStamp(offer.updatedAt) > 1 ? 'current' 
+      : 'new'
+    : 'closed'
 );
 
 
 const SidebarContent = ({
   offers = [],
 }) => (
-    offers.map(offer => (
+  offers.map(offer => (
     <OfferCard
       key={offer.id}
       logo={offer.company.logo.url}
       status={getOfferStatus(offer)}
       time={offer.updatedAt}
       title={offer.title}
-      route={'/offers?id=' + offer.id}
+      route={`/offers?id=${  offer.id}`}
       className="spacing"
       backgroundHover="GreyExtraLightHoverDarken"
     />

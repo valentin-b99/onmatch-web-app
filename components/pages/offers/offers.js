@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import useTranslation from 'next-translate/useTranslation';
 
 import Card from 'components/card/card';
@@ -56,27 +56,6 @@ const OffersPage = ({
   const displayQuestions = () => {
     setQuestionDisplay(!questionDisplay);
   };
-  
-  // const displayQuestions = () => {
-
-  //   /** TODO
-  //    *  Upon clic on ApplicationCard
-  //    *    display questionCards related to the user and the job-offer
-  //    */
-  //   setQuestionDisplayed(!questionDisplayed);
-  // };
-  
-  // const playVideo = question => {
-  //   /**
-  //    * TODO
-  //    * Si une réponse est liée (jobOfferAnswer) à la question (jobOfferQuestion)
-  //    * Alors la lancer.
-  //    * 
-  //    * Nb:
-  //    * url récupérée de l'app mobile :
-  //    * `/recruiters/job-offers/questions/${question?.id}/answers`
-  //    */
-  // };
 
   return (
     <div className={css.card}>
@@ -125,13 +104,13 @@ const OffersPage = ({
                     {t('common:colonSpacing')}
                     <div className={css.select}>
                       {maxPositionTakings 
-                        ?                         t('common:from')
+                        ? t('common:from')
                         + t('common:spacing')
                         + t(minPositionTakings.name)
                         + t('common:spacing')
                         + t('common:to')
                         + t(maxPositionTakings.name)
-                        :                         t(minPositionTakings.name)
+                        : t(minPositionTakings.name)
                       }
                     </div>
                   </div>
@@ -159,7 +138,7 @@ const OffersPage = ({
                     {t('salary')}
                     {t('common:colonSpacing')}
                     <div className={css.select}>
-                      {(salary.max && salary.min != salary.max) 
+                      {(salary.max && salary.min !== salary.max) 
                         ? t('common:from')
                         + t('common:spacing')
                         + salary.min
@@ -188,17 +167,16 @@ const OffersPage = ({
               ))}
             </div>
             {questions && questionDisplay 
-                    && <div className={css.questions}>
-                      {questions.map(question => (
-                        <div className={css.questionCard} key={question.id}>
-                          <QuestionCard id={question.id}>
-                            {question.text}
-                          </QuestionCard>
-                        </div>
-                      ))}
-                    </div>
+              && <div className={css.questions}>
+                {questions.map(question => (
+                  <div className={css.questionCard} key={question.id}>
+                    <QuestionCard id={question.id}>
+                      {question.text}
+                    </QuestionCard>
+                  </div>
+                ))}
+              </div>
             }
-
           </div>
           <div className={css.bottom}>
             <div className={css.skillText}>
