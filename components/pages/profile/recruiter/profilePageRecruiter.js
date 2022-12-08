@@ -99,7 +99,7 @@ const ProfilePageRecruiter = () => {
                     status="new"
                     time={time}
                     title={jobOffer.title}
-                    route="/"
+                    route={`/offers?id=${jobOffer.id}`}
                     backgroundHover="GreyExtraLightHoverDarken"
                   />
                 </div>
