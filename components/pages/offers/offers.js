@@ -30,7 +30,7 @@ import css from './offers.module.scss';
  * @param {string} offer.time - Define each offers' time since publication.
  * @param {string} offer.title - Define each offer' title.
  * @param {string} offer.route - Define each offers' link leading to more detailed display of it.
- * 
+ *
 */
 
 const OffersPage = ({
@@ -71,7 +71,7 @@ const OffersPage = ({
               </div>
             </div>
           </div>
-          <div className={css.center}> 
+          <div className={css.center}>
             <div className={css.title}>
               <div className={css.name}>
                 {title}
@@ -88,7 +88,7 @@ const OffersPage = ({
                     {t('common:colonSpacing')}
                   </div>
                   <div className={css.select}>
-                    <Select 
+                    <Select
                       selected={selected}
                       setSelected={handleSelect(offer.select)}
                       items={offer.content}
@@ -101,22 +101,22 @@ const OffersPage = ({
           <div className={css.bottom}>
             <div className={css.skillText}>
               {t('skillText')}
-              <Button 
-                icon="add-rounded-full" 
-                size="small" 
-                color="blueLight" 
-                background="transparent" 
+              <Button
+                icon="add-rounded-full"
+                size="small"
+                color="blueLight"
+                background="transparent"
                 shadow="none"
               />
             </div>
             <div className={css.skills}>
               {skills.slice(0, 6).map(skill => (
-                <SkillCard 
-                  key={skill.id} 
-                  img={skill.icon} 
-                  size="large" 
-                  className={css.skill} 
-                  title={skill.title} 
+                <SkillCard
+                  key={skill.id}
+                  img={skill.icon}
+                  size="large"
+                  className={css.skill}
+                  title={skill.title}
                   subtitle={skill.subtitle} />
               ))}
               {skills.length > 6 && <SkillCard content={`+${skills.length - 6}`} size="small" className={css.skill} />}

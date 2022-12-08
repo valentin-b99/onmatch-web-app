@@ -98,7 +98,7 @@ const HomePage = ({ isRecruiter, cards }) => {
     handleSubmitLike(direction);
   };
 
-  const handleSuperlike = () => {
+  const handleSuperLike = () => {
     api.start(() => ({
       x: 0,
       y: -300 * 2,
@@ -168,7 +168,7 @@ const HomePage = ({ isRecruiter, cards }) => {
           shadow="lighter"
           small
           icon="star"
-          onClick={handleSuperlike}
+          onClick={handleSuperLike}
         />
         <Button background="white" color="green" icon="thumb-up" onClick={handleLike(1)} />
       </div>

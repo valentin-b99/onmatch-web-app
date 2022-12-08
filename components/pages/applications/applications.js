@@ -28,7 +28,7 @@ import Card from 'components/card/card';
  * @param {Object[]} questions - Define the informations of the job offer (id, text).
  * @param {number} question.id - Define question id for indexing, map on display and define question title content.
  * @param {string} question.text - Define question preview text's content.
- * 
+ *
 */
 const Applications = ({
   companyName,
@@ -70,7 +70,7 @@ const Applications = ({
               </div>
             </div>
           </div>
-          <div className={css.center}> 
+          <div className={css.center}>
             <div className={css.title}>
               {title}
               <div className={css.description}>

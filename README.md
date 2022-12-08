@@ -100,3 +100,30 @@ http://localhost:3000/
 ### pre-push
 
 `npm test`
+
+# Folders schema
+```
+web-app/
+├─ components/ #Dossier contenant les composants React qui seront réutilisés partout dans le projet
+│  ├─ pages/ #Dossier contenant les composants React des pages de l'application
+├─ cypress/ #Dossier contenant les tests de composants et d'intégration
+│  ├─ components/ #Dossier contenant les tests de composants
+│  ├─ integrations/ #Dossier contenant les tests d'intégration
+│  ├─ screenshots/ #Dossier contenant des screenshots des test effectués
+│  ├─ videos/ #Dossier contenant des vidéos des test effectués
+├─ locales/ #Dossier contenant un sous-dossier "nom de langue" dans lequel il y a un fichier de traduction par namespaces
+├─ pages/ #Dossier contenant la liste des pages de l'application. /!\ Ce dossier permet aussi de générer les paths de l'application
+│  public/ #Dossier contenant tous les fichiers publique de l'applications (images, fichiers spéciaux...)
+├─ redux/ #Dossier contenant les instances Redux
+├─ styles/ #Dossier contenant les fichiers scss de l'application
+├─ utils/ #Dossier contenant les fonctions utiles qui seront réutilisés partout dans le projet
+├─ .env #Fichier de variable environnement à copier du fichier .env.example
+├─ .env.example #Fichier de variable environnement exemple
+├─ .eslintrc #Fichier contenant la liste des règles d'ESLint
+├─ .stylelintrx #Fichier contenant la liste des règles de StyleLint
+├─ docker-compose-dev.yml #Fichier "docker-compose" permettant de lancer le projet sous docker sur la machine de dev
+├─ docker-compose-local.yml #Fichier "docker-compose" permettant de lancer le projet sous docker sur la machine local
+├─ docker-compose-prod.yml #Fichier "docker-compose" permettant de lancer le projet sous docker sur la machine de prod
+├─ i18n.js #Fichier permettant d'instancier les langues
+├─ package.json #Fichier contenant la liste des dépendance du projet
+```
