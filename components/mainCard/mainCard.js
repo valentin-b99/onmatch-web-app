@@ -12,7 +12,7 @@ import css from './mainCard.module.scss';
  * MainCard component.
  *
  * @param {string} user - Informations concerning the user
- * @param {Object[]} jobOffer - List of Jobseeker if the user is recruiter/List of jobOffer is the user is not recruiter
+ * @param {Object[]} jobOffer - Define the JobOffer that the JobSeeker has liked
  * @param {string} companyName - Define the name of the company if isRecruiter is true.
  * @param {string} className - Define the additional classNames on the card
  * @param {boolean} isRecruiter - Define the mainCard content (offer's informations) else it is job Seeker.
