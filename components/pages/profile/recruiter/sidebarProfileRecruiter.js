@@ -3,44 +3,50 @@ import Card from 'components/card/card';
 
 import css from './sidebarProfileRecruiter.module.scss';
 
-const SidebarProfileRecruiter = () => (
-  <div>
-    <div className={css.marginBottom}>
-      <OnMatchSubscriptionCard formule="standard" />
-    </div>
-    <div className={css.marginBottom}>
-      <OnMatchSubscriptionCard formule="blue" />
-    </div>
-    <div className={css.marginBottom}>
-      <OnMatchSubscriptionCard formule="diamant" />
-    </div>
+import { strapi } from 'redux/DataFetcher';
 
-    <h2 className={css.accountParam}>
-      Paramètres du compte
-    </h2>
+const SidebarProfileRecruiter = () => {
+  const currentUser = strapi?.user;
 
-    <Card
-      shadow="lighter"
-      padding="15-20"
-    >
-      <div className={css.accountParamLine}>
-        <div>Numéro</div>
-        <div>01 02 03 04 05</div>
+  return (
+    <div>
+      <div className={css.marginBottom}>
+        <OnMatchSubscriptionCard formule="standard" />
       </div>
-      <div className={css.accountParamLine}>
-        <div>Mail</div>
-        <div>emilie.rose@thales.com</div>
+      <div className={css.marginBottom}>
+        <OnMatchSubscriptionCard formule="blue" />
       </div>
-      <div className={css.accountParamLine}>
-        <div>Mot de passe</div>
-        <a href="#">Modifier</a>
+      <div className={css.marginBottom}>
+        <OnMatchSubscriptionCard formule="diamant" />
       </div>
-      <div className={css.accountParamLine}>
-        <div>Location</div>
-        <div>Aubagne</div>
-      </div>
-    </Card>
-  </div>
-);
+
+      <h2 className={css.accountParam}>
+        Paramètres du compte
+      </h2>
+
+      <Card
+        shadow="lighter"
+        padding="15-20"
+      >
+        <div className={css.accountParamLine}>
+          <div>Numéro</div>
+          <div>{currentUser?.userInformation.phone}</div>
+        </div>
+        <div className={css.accountParamLine}>
+          <div>Mail</div>
+          <div>{currentUser?.email}</div>
+        </div>
+        <div className={css.accountParamLine}>
+          <div>Mot de passe</div>
+          <a href="#">Modifier</a>
+        </div>
+        <div className={css.accountParamLine}>
+          <div>Location</div>
+          <div>{currentUser?.userInformation.city}</div>
+        </div>
+      </Card>
+    </div>
+  );
+};
 
 export default SidebarProfileRecruiter;

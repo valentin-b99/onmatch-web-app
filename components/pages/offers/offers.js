@@ -29,7 +29,7 @@ import css from './offers.module.scss';
  * @param {string} offer.time - Define each offers' time since publication.
  * @param {string} offer.title - Define each offer' title.
  * @param {string} offer.route - Define each offers' link leading to more detailed display of it.
- * 
+ *
 */
 
 
@@ -78,7 +78,7 @@ const OffersPage = ({
               </div>
             </div>
           </div>
-          <div className={css.center}> 
+          <div className={css.center}>
             <div className={css.title}>
               <div className={css.name}>
                 {title}
