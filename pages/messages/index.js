@@ -9,6 +9,8 @@ import { strapi } from 'redux/DataFetcher';
 import LayoutBase from 'components/layouts/Base/Base';
 import MessageCard from 'components/messageCard/messageCard';
 
+import css from './messages.module.scss';
+
 const Messages = () => {
   const { t } = useTranslation('messages');
   const currentUser = strapi?.user;
@@ -38,24 +40,26 @@ const Messages = () => {
       topbarContent={<h3>{t('topbarContent')}</h3>}
       title={t('sidebarTitle')}
     >
-      {messageRooms.map(messageRoom => {
-        const lastMessage = messageRoom.messages.length
-        && messageRoom.messages[messageRoom.messages.length - 1];
-        const recipient = messageRoom.users.find(u => u.id !== currentUser?.id);
-        const lastMessageDate = getDate(lastMessage.createdAt || messageRoom.createdAt);
+      <div className={css.gridRow}>
+        {messageRooms.map(messageRoom => {
+          const lastMessage = messageRoom.messages.length
+            && messageRoom.messages[messageRoom.messages.length - 1];
+          const recipient = messageRoom.users.find(u => u.id !== currentUser?.id);
+          const lastMessageDate = getDate(lastMessage.createdAt || messageRoom.createdAt);
 
-        return (
-          <MessageCard
-            key={messageRoom.id}
-            avatar={getFileUrl(recipient?.userInformation?.avatar, 'avatar')}
-            name={`${recipient.userInformation.firstName} ${recipient.userInformation.lastName}`}
-            message={lastMessage.content}
-            time={lastMessageDate}
-            status={recipient.userConnectionStatus.status}
-            link={`/messages/${messageRoom.id}`}
-          />
-        );
-      })}
+          return (
+            <MessageCard
+              key={messageRoom.id}
+              avatar={getFileUrl(recipient?.userInformation?.avatar, 'avatar')}
+              name={`${recipient.userInformation.firstName} ${recipient.userInformation.lastName}`}
+              message={lastMessage.content}
+              time={lastMessageDate}
+              status={recipient.userConnectionStatus.status}
+              link={`/messages/${messageRoom.id}`}
+            />
+          );
+        })}
+      </div>
     </LayoutBase>
   );
 };
