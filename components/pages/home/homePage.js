@@ -16,16 +16,19 @@ const DEFAULT_VALUES = {
 };
 
 const HomePage = ({ isRecruiter, cards }) => {
-  // eslint-disable-next-line no-unused-vars
   const [currentCards, setCurrentCards] = useState(cards.reverse());
   const [props, api] = useSprings(cards.length, () => DEFAULT_VALUES);
-  
+
   const removeTopCard = () => {
     setTimeout(() => {
       currentCards.slice(0, -1);
       api.set(DEFAULT_VALUES);
     }, 250);
   };
+
+  if(!cards)
+    setCurrentCards(cards.reverse());
+
 
   const handleSubmitLike = async direction => {
     const isDislike = direction < 0;
