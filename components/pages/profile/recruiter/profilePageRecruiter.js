@@ -69,7 +69,7 @@ const ProfilePageRecruiter = () => {
               <div>
                 <i className="omi-file" />
                 &nbsp;
-                Mes Offres d&apos;emplois
+                Mes Offres d&apos;emploi
               </div>
             ),
           },
