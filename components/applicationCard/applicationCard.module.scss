@@ -1,0 +1,84 @@
+@import '~/styles/_variables.module.scss';
+
+.applicationCard {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  .contentWrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: space-between;
+    width: 100%;
+
+    .content {
+      margin-left: 20px;
+      color: $colorDarkGrey;
+
+      display: inline-grid;
+
+      .name,
+      .work {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .name {
+        font-style: normal;
+        font-weight: 500;
+        font-size: $fontSizeTitle;
+        line-height: 24px;
+      }
+
+      .work {
+        font-style: normal;
+        font-weight: normal;
+        font-size: $fontSizeCommon;
+        line-height: 22px;
+        margin-bottom: 5px;
+      }
+
+      .skills {
+        display: flex;
+        flex-direction: row;
+
+        .skill {
+          margin-right: 3px;
+        }
+
+        .empty {
+          color: $colorGreyMiddle;
+        }
+      }
+    }
+
+    .status {
+      margin-left: 10px;
+      font-weight: 500;
+      font-size: $fontSizeTitle;
+      line-height: 24px;
+
+      .refused {
+        color: $colorRed;
+      }
+
+      .pre_interview_viewed {
+        color: $colorOrange;
+      }
+
+      .waiting {
+        color: $colorOrange;
+      }
+
+      .accepted {
+        color: $colorGreen;
+      }
+    }
+  }
+
+  &:hover {
+    cursor: pointer;
+  }
+}
