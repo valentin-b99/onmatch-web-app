@@ -1,0 +1,118 @@
+@import '~/styles/_variables.module.scss';
+@import '~/styles/backgrounds.scss';
+@import '~/styles/texts.scss';
+
+.button {
+  display: flex;
+  position: relative;
+
+  white-space: nowrap;
+  justify-content: center;
+  align-items: center;
+  border-radius: 40px;
+  border: none;
+
+  cursor: pointer;
+
+  transition: background-color 250ms linear;
+
+  &.disabled {
+    cursor: not-allowed !important;
+    opacity: 0.6;
+  }
+
+  &.iconShape {
+    border-radius: 50%;
+
+    &.size {
+      &Small {
+        width: 42px;
+        height: 42px;
+      }
+
+      &Medium {
+        width: 64px;
+        height: 64px;
+      }
+    }
+  }
+
+  &.border {
+    border-width: 1px;
+    border-style: solid;
+
+    &.black {
+      border-color: $colorBlack;
+    }
+
+    &.blue {
+      border-color: $colorBlue;
+    }
+
+    &.blueLight {
+      border-color: $colorBlueLight;
+    }
+  }
+
+  &.shadow {
+    &Lighter {
+      box-shadow: inset 0 0 0 transparent, inset 0 0 0 transparent, 0px 2px 5px $colorBlack-025;
+    }
+
+    &Light {
+      box-shadow: inset 0 0 0 transparent, inset 0 0 0 transparent, 0px 2px 5px $colorBlack-05;
+    }
+
+    &Strong {
+      box-shadow: inset 0 0 0 transparent, inset 0 0 0 transparent, 0px 5px 25px $colorBlack-05;
+    }
+
+    &None {
+      box-shadow: none;
+    }
+  }
+
+  &.size {
+    &Small {
+      padding: 5px 30px;
+    }
+
+    &Medium {
+      padding: 13px 30px;
+    }
+
+    &Large {
+      padding: 13px 30px;
+      width: 100%;
+    }
+  }
+
+  &.noPadding {
+    padding: 0;
+  }
+
+  .content {
+    display: flex;
+    font-style: $primaryFont;
+    font-size: $fontSizeCommon;
+    color: $colorWhite;
+    line-height: 16px;
+
+    text-align: center;
+    white-space: nowrap;
+
+    .icon {
+      margin-right: 5px;
+
+      &Small {
+        position: relative;
+        font-size: $fontSizeTitle;
+      }
+
+      &Medium {
+        position: relative;
+        font-size: $fontSizeBigTitle;
+      }
+    }
+  }
+}

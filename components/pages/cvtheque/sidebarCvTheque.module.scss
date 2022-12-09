@@ -1,0 +1,20 @@
+@import '~/styles/_variables.module.scss';
+
+.sidebarCvTheque {
+  .searchInput {
+    margin: 0;
+  }
+
+  h4 {
+    margin-top: 20px;
+    margin-bottom: 5px;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 20px;
+  }
+
+  .filterCheckbox {
+    margin-top: 20px;
+  }
+}

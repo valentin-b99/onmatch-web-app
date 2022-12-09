@@ -1,0 +1,22 @@
+@import '../card/card.module.scss';
+
+.title {
+  position: relative;
+
+  font-family: $primaryFont;
+  font-size: $fontSizeTitle;
+  text-align: center;
+  color: $colorDarkGrey;
+
+  .formule {
+    font-weight: bold;
+  }
+}
+
+.body {
+  position: relative;
+
+  font-family: $primaryFont;
+  font-size: $fontSizeSmall;
+  text-align: center;
+}

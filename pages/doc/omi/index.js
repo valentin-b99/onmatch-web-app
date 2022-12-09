@@ -25,19 +25,20 @@ const OMIS = [
   'large-left-arrow',
   'video-camera',
   'add-rounded-border',
+  'search',
 ];
 
 const indexToSplit = Math.round(OMIS.length / 2);
 const firstArr = OMIS.slice(0, indexToSplit);
 const secondArr = OMIS.slice(indexToSplit + 1);
 
-const DocOmi = () => (
+const OmiDoc = () => (
   <div style={{ display: 'flex' }}>
     <div style={{ width: '50%' }}>
       {firstArr.map(icon => (
         <>
           <i className={`omi-${icon} omi-2x`} />
-          <h3 style={{ display: 'inline-block' }}>omi-{icon}</h3>
+          <h3 style={{ display: 'inline-block' }}>&nbsp;omi-{icon}</h3>
           <hr />
         </>
       ))}
@@ -47,7 +48,7 @@ const DocOmi = () => (
       {secondArr.map(icon => (
         <>
           <i className={`omi-${icon} omi-2x`} />
-          <h3 style={{ display: 'inline-block' }}>omi-{icon}</h3>
+          <h3 style={{ display: 'inline-block' }}>&nbsp;omi-{icon}</h3>
           <hr />
         </>
       ))}
@@ -55,4 +56,4 @@ const DocOmi = () => (
   </div>
 );
 
-export default DocOmi;
+export default OmiDoc;

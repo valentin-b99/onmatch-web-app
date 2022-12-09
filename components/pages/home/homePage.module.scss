@@ -1,0 +1,36 @@
+.card {
+  max-width: 447px;
+  margin: 40px auto;
+
+  .center {
+    margin: 40px 0;
+  }
+}
+
+.buttons {
+  max-width: 340px;
+  margin: 57px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.thumbDown {
+  transform: rotate(0.5turn);
+}
+
+.animatedWrapper {
+  margin: 40px 0;
+  height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .animatedDiv {
+    position: absolute;
+    z-index: 0;
+
+    -webkit-touch-callout: none; /* iOS Safari */
+    user-select: none;
+  }
+}

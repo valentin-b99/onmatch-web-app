@@ -1,37 +1,42 @@
 import Avatar from 'components/avatar/avatar';
 
+const handleEdit = file => {
+  console.log(file)
+}
+
 const DocAvatar = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
       <Avatar
         src="https://i.imgur.com/fttbGKi.png"
-        name="alternative"
+        name="Julien Leclerc"
       />
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
         src="https://i.imgur.com/fttbGKi.png"
-        name="alternative"
+        name="Julien Leclerc"
+        size="small"
       />
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
         src="https://i.imgur.com/fttbGKi.png"
-        name="alternative"
+        name="Julien Leclerc"
         size="medium"
       />
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
         src="https://i.imgur.com/fttbGKi.png"
-        name="alternative"
+        name="Julien Leclerc"
         size="large"
       />
     </div>
     <div style={{ margin: '50px 0' }}>
       <Avatar
         src="https://i.imgur.com/fttbGKi.png"
-        name="alternative"
+        name="Julien Leclerc"
         size="small"
         status="connected"
       />
@@ -39,7 +44,7 @@ const DocAvatar = () => (
     <div style={{ margin: '50px 0' }}>
       <Avatar
         src="https://i.imgur.com/fttbGKi.png"
-        name="alternative"
+        name="Julien Leclerc"
         size="small"
         status="absent"
       />
@@ -47,7 +52,7 @@ const DocAvatar = () => (
     <div style={{ margin: '50px 0' }}>
       <Avatar
         src="https://i.imgur.com/fttbGKi.png"
-        name="alternative"
+        name="Julien Leclerc"
         size="small"
         status="busy"
       />
@@ -55,7 +60,7 @@ const DocAvatar = () => (
     <div style={{ margin: '50px 0' }}>
       <Avatar
         src="https://i.imgur.com/fttbGKi.png"
-        name="alternative"
+        name="Julien Leclerc"
         size="small"
         status="disconnected"
       />
@@ -63,9 +68,9 @@ const DocAvatar = () => (
     <div style={{ margin: '50px 0' }}>
       <Avatar
         src="https://i.imgur.com/fttbGKi.png"
-        name="alternative"
+        name="Julien Leclerc"
         size="large"
-        handleEdit={() => console.log('TODO')}
+        handleEdit={handleEdit}
       />
     </div>
   </div>

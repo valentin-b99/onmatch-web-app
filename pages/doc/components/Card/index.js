@@ -3,7 +3,7 @@ import Card from 'components/card/card';
 const DocCard = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
-      <Card/>
+      <Card />
     </div>
 
     <div style={{ margin: '50px 0' }}>
@@ -19,14 +19,44 @@ const DocCard = () => (
     </div>
 
     <div style={{ margin: '50px 0' }}>
+      <Card shadow="lighter">
+        Lighter shadow
+      </Card>
+    </div>
+
+    <div style={{ margin: '50px 0' }}>
       <Card shadow="strong">
         Strong shadow
       </Card>
     </div>
 
     <div style={{ margin: '50px 0' }}>
+      <Card background="greyLight">
+        Background greyLight
+      </Card>
+    </div>
+
+    <div style={{ margin: '50px 0' }}>
+      <Card padding="12-14">
+        Padding 12-14
+      </Card>
+    </div>
+
+    <div style={{ margin: '50px 0' }}>
+      <Card padding="15-20">
+        Padding 15-20
+      </Card>
+    </div>
+
+    <div style={{ margin: '50px 0' }}>
       <Card padding="28-28">
-        Large padding
+        Padding 28-28
+      </Card>
+    </div>
+
+    <div style={{ margin: '50px 0' }}>
+      <Card backgroundHover="GreyExtraLightHoverDarken">
+        Hover greyExtraLight
       </Card>
     </div>
   </div>

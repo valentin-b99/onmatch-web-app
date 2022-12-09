@@ -1,53 +1,139 @@
 @import '_variables.module.scss';
 
-.bg-white {
+.bgWhite {
   background-color: $colorWhite !important;
 }
-.bg-white08 {
+
+.bgWhiteHoverDarken:hover {
+  background-color: darken($colorWhite, 10%) !important;
+}
+
+.bgWhite-08 {
   background-color: $colorWhite-08 !important;
 }
-.bg-white09 {
-  background-color: $colorWhit-09 !important;
+
+.bgWhite-08HoverDarken:hover {
+  background-color: darken($colorWhite-08, 10%) !important;
 }
-.bg-greyExtraLight {
-  background-color: $colorWhitegreyExtraLight !important;
+
+.bgWhite-09 {
+  background-color: $colorWhite-09 !important;
 }
-.bg-GreyLight {
+
+.bgWhite-09HoverDarken:hover {
+  background-color: darken($colorWhite-09, 10%) !important;
+}
+
+.bgGreyExtraLight {
+  background-color: $colorGreyExtraLight !important;
+}
+
+.bgGreyExtraLightHoverDarken:hover {
+  background-color: darken($colorGreyExtraLight, 10%) !important;
+}
+
+.bgGreyLight {
   background-color: $colorGreyLight !important;
 }
-.bg-darkGrey {
+
+.bgGreyLightHoverDarken:hover {
+  background-color: darken($colorGreyLight, 10%) !important;
+}
+
+.bgDarkGrey {
   background-color: $colorDarkGrey !important;
 }
-.bg-grey08 {
-  background-color: $colorGrey08 !important;
+
+.bgDarkGreyHoverDarken:hover {
+  background-color: darken($colorDarkGrey, 10%) !important;
 }
-.bg-greyMiddle {
+
+.bgGrey-08 {
+  background-color: $colorGrey-08 !important;
+}
+
+.bgGrey-08HoverDarken:hover {
+  background-color: darken($colorGrey-08, 10%) !important;
+}
+
+.bgGreyMiddle {
   background-color: $colorGreyMiddle !important;
 }
-.bg-darkBlue {
+
+.bgGreyMiddleHoverDarken:hover {
+  background-color: darken($colorGreyMiddle, 10%) !important;
+}
+
+.bgDarkBlue {
   background-color: $colorDarkBlue !important;
 }
-.bg-blue {
+
+.bgDarkBlueHoverDarken:hover {
+  background-color: darken($colorDarkBlue, 10%) !important;
+}
+
+.bgBlue {
   background-color: $colorBlue !important;
 }
-.bg-blueLight {
+
+.bgBlueHoverDarken:hover {
+  background-color: darken($colorBlue, 10%) !important;
+}
+
+.bgBlueLight {
   background-color: $colorBlueLight !important;
 }
-.bg-black {
+
+.bgBlueLightHoverDarken:hover {
+  background-color: darken($colorBlueLight, 10%) !important;
+}
+
+.bgBlack {
   background-color: $colorBlack !important;
 }
-.bg-black07 {
+
+.bgBlackHoverDarken:hover {
+  background-color: darken($colorBlack, 10%) !important;
+}
+
+.bgBlack-07 {
   background-color: $colorBlack-07 !important;
 }
-.bg-red {
+
+.bgBlack-07HoverDarken:hover {
+  background-color: darken($colorBlack-07, 10%) !important;
+}
+
+.bgRed {
   background-color: $colorRed !important;
 }
-.bg-orange {
+
+.bgRedHoverDarken:hover {
+  background-color: darken($colorRed, 10%) !important;
+}
+
+.bgOrange {
   background-color: $colorOrange !important;
 }
-.bg-green {
+
+.bgOrangeHoverDarken:hover {
+  background-color: darken($colorOrange, 10%) !important;
+}
+
+.bgGreen {
   background-color: $colorGreen !important;
 }
-.bg-gradient-darkBlue-to-blueLight {
-  background-color: $gradientColorDarkBlueToBlue !important;
+
+.bgGreenHoverDarken:hover {
+  background-color: darken($colorGreen, 10%) !important;
+}
+
+.bgGradientDarkBlueToBlueLight {
+  background-image: $gradientColorDarkBlueToBlue !important;
+}
+
+// TODO
+
+.bgTransparent {
+  background-color: $colorTransparent !important;
 }

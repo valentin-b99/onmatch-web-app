@@ -1,6 +1,6 @@
 import SkillCard from 'components/skillCard/skillCard';
 
-const DocSkillCard = () => (
+const SkillCardDoc = () => (
   <div style={{ maxWidth: 400, margin: '50px auto' }}>
     <div style={{ margin: '50px 0' }}>
       <SkillCard img="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png" />
@@ -65,4 +65,4 @@ const DocSkillCard = () => (
   </div>
 );
 
-export default DocSkillCard;
+export default SkillCardDoc;

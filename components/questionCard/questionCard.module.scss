@@ -1,0 +1,37 @@
+@import '../card/card.module.scss';
+
+.questionCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 28px;
+  color: $colorBlueLight;
+}
+
+.text {
+  position: relative;
+  color: $colorBlack;
+  font-family: $primaryFont;
+
+  &,
+  .question {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .title {
+    font-size: 25px;
+    font-weight: bold;
+  }
+
+  .question {
+    font-size: $fontSizeSmall;
+    font-weight: 500;
+  }
+}
+
+.icon {
+  font-size: $fontSizeBigTitle;
+}

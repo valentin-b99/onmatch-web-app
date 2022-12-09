@@ -5,6 +5,8 @@
 // https://nextjs.org/docs/api-reference/next.config.js/introduction
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
+const nextTranslate = require('next-translate');
+
 const { withSentryConfig } = require('@sentry/nextjs');
 
 const moduleExports = {
@@ -16,6 +18,9 @@ const moduleExports = {
       };
     }
     return config;
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
   },
 };
 
@@ -31,4 +36,4 @@ const sentryWebpackPluginOptions = {
 
 // Make sure adding Sentry options is the last code to run before exporting, to
 // ensure that your source maps include changes from all other Webpack plugins
-module.exports = withSentryConfig(moduleExports, sentryWebpackPluginOptions);
+module.exports = nextTranslate(withSentryConfig(moduleExports, sentryWebpackPluginOptions));

@@ -1,0 +1,120 @@
+@import '~/styles/_variables.module.scss';
+
+.card {
+  .content {
+    font-style: $primaryFont;
+    justify-content: center;
+
+    .status {
+      display: flex;
+      flex-direction: row-reverse;
+      font-weight: bolder;
+
+      &New {
+        color: $colorGreen;
+      }
+
+      &Current {
+        color: $colorOrange;
+      }
+
+      &Expired {
+        color: $colorRed;
+      }
+    }
+
+    .profile {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+
+      .avatarBorder {
+        border: 1px solid $colorBlueLight;
+        border-radius: 50%;
+      }
+
+      .name {
+        font-weight: bold;
+        font-size: $fontSizeTitle;
+        line-height: 24px;
+      }
+
+      .localisation {
+        font-size: $fontSizeSmall;
+        color: $colorGreyMiddle;
+      }
+
+      .text {
+        margin-left: 20px;
+        display: flex-start;
+      }
+    }
+
+    .center {
+      display: grid;
+      row-gap: 25px;
+      margin-top: 15px;
+
+      .title {
+        font-weight: bolder;
+        font-size: $fontSizeTitle;
+
+        .link {
+          font-size: $fontSizeSmall;
+          color: $colorBlueLight;
+        }
+
+        .description {
+          font-size: $fontSizeSmall;
+          line-height: 15px;
+          color: $colorGreyMiddle;
+        }
+      }
+
+      .offers {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    .bottom {
+      margin-top: 40px;
+
+      .skillText {
+        font-weight: bolder;
+        margin-bottom: 10px;
+      }
+
+      .skills {
+        display: flex;
+        flex-direction: row;
+
+        .skill {
+          margin-left: 3px;
+          margin-right: 14px;
+        }
+
+        .empty {
+          color: $colorGreyMiddle;
+        }
+      }
+    }
+  }
+}
+
+.question {
+  &Text {
+    font-weight: bolder;
+    font-size: $fontSizeCommon;
+    margin-bottom: 15px;
+  }
+
+  &Cards {
+    max-width: 350px;
+  }
+
+  &Card,
+  &Label {
+    margin-top: 6px;
+  }
+}

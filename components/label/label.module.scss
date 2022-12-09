@@ -1,0 +1,25 @@
+@import '~/styles/_variables.module.scss';
+
+.label {
+  font-family: $primaryFont;
+  font-style: normal;
+  font-weight: bold;
+  font-size: $fontSizeSmall;
+  line-height: 13px;
+  display: inline-block;
+  text-align: center;
+
+  border: 2px solid $colorBlueLight;
+  box-sizing: border-box;
+  border-radius: 100px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  padding: 10px 74px;
+
+  &.small {
+    padding: 6px 15px;
+  }
+}

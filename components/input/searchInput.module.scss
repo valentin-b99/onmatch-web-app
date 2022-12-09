@@ -1,0 +1,37 @@
+@import '~/styles/_variables.module.scss';
+
+.searchInput {
+  background-color: $colorGreyLight;
+  border-radius: 50px;
+
+  input {
+    border-bottom: none !important;
+    padding: 10px 15px !important;
+    height: 34px !important;
+  }
+
+  &[class*='inputError'] {
+    border: 1px solid $colorRed;
+  }
+
+  &[class*='inputDisabled'] {
+    input::placeholder {
+      color: $colorGreyMiddle;
+    }
+  }
+
+  &.withIcon {
+    padding-left: 20px;
+
+    &:before {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      content: '\e900'; // omi-search
+      font-family: OnMatchIcon, arial, sans-serif;
+      font-size: $fontSizeSmall;
+      color: $colorGrey-08;
+    }
+  }
+}

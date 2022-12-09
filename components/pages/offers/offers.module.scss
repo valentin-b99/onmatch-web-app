@@ -1,0 +1,141 @@
+@import '~/styles/_variables.module.scss';
+
+.card {
+  .content {
+    display: grid;
+    row-gap: 40px;
+
+    font-style: $primaryFont;
+    justify-content: center;
+
+    .status {
+      display: flex;
+      flex-direction: row-reverse;
+      font-weight: bolder;
+
+      .new {
+        color: $colorGreen;
+      }
+
+      .current {
+        color: $colorOrange;
+      }
+
+      .expired {
+        color: $colorRed;
+      }
+    }
+
+    .profile {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+
+      .avatarBorder {
+        border: 1px solid $colorBlueLight;
+        border-radius: 50%;
+      }
+
+      .name {
+        font-weight: bold;
+        font-size: $fontSizeTitle;
+        line-height: 24px;
+      }
+
+      .localisation {
+        font-size: $fontSizeSmall;
+        color: $colorGreyMiddle;
+      }
+
+      .text {
+        margin-left: 20px;
+        display: flex-start;
+      }
+    }
+
+    .center {
+      display: grid;
+      row-gap: 40px;
+      margin-top: 40px;
+
+      .title {
+        font-style: $primaryFont;
+
+        .name {
+          font-weight: bolder;
+          font-size: $fontSizeTitle;
+        }
+
+        .description {
+          margin-top: 30px;
+          font-size: $fontSizeCommon;
+          line-height: 20px;
+          color: $colorGreyMiddle;
+        }
+      }
+
+      .offers {
+        line-height: 25px;
+
+        .offer {
+          display: flex;
+
+          align-items: center;
+          justify-content: flex-start;
+
+          white-space: nowrap;
+          margin: 10px auto;
+
+          .text {
+            font-size: $fontSizeCommon;
+            font-weight: bolder;
+            width: 250px;
+          }
+
+          .select {
+            width: 250px;
+          }
+        }
+
+        .spaced {
+          z-index: 2;
+        }
+      }
+    }
+
+    .bottom {
+      margin-top: 40px;
+
+      .skillText {
+        display: flex;
+        align-items: center;
+        font-weight: bolder;
+        margin-bottom: 10px;
+      }
+
+      .skills {
+        display: flex;
+        flex-direction: row;
+
+        .skill {
+          margin-left: 3px;
+          margin-right: 14px;
+        }
+
+        .empty {
+          color: $colorGreyMiddle;
+        }
+      }
+    }
+  }
+}
+
+.questionCard {
+  max-width: 350px;
+
+  &Text {
+    font-weight: bolder;
+    font-size: $fontSizeCommon;
+    margin-bottom: 15px;
+  }
+}

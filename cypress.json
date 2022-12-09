@@ -1,3 +1,9 @@
 {
-  "baseUrl": "http://localhost:3030"
+  "baseUrl": "http://localhost:3030",
+  "testFiles": "**/*.test.js",
+  "component": {
+    "componentFolder": "cypress/components",
+    "testFiles": "**/*.test.js"
+  },
+  "nodeVersion": "system"
 }

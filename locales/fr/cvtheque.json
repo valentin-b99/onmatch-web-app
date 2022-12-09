@@ -1,0 +1,14 @@
+{
+  "skills": "Compétences",
+  "contact": "Contacts",
+  "experience": "Expériences",
+  "education": "Formations",
+  "credentials": "Références",
+  "from": "| De ",
+  "to": " à ",
+  "phone": "Téléphone",
+  "location": "Adresse",
+  "linkedin": "LinkedIn",
+  "noSkills": "Aucun Skills",
+  "cv": "Cv : "
+}

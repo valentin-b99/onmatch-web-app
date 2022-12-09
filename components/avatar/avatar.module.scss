@@ -7,16 +7,19 @@
     border-radius: 50%;
     width: 100%;
     height: 100%;
+    object-fit: cover;
   }
 
   &.small {
     width: 50px;
     height: 50px;
   }
+
   &.medium {
     width: 100px;
     height: 100px;
   }
+
   &.large {
     width: 125px;
     height: 125px;
@@ -33,33 +36,49 @@
     &.connected {
       background-color: $colorGreen;
     }
-    &.absent {
+
+    &.idle {
       background-color: $colorOrange;
     }
+
     &.busy {
       background-color: $colorRed;
     }
+
     &.disconnected {
-      background-color: $colorGreyMiddle;
+      background-color: $colorRed;
     }
   }
 
   .edit {
-    position: absolute;
-    top: 10px;
-    right: 0;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: none;
-    background-color: $colorWhite;
-    color: $colorBlue;
-    cursor: pointer;
+    .button {
+      position: absolute;
+      top: 10px;
+      right: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background-color: $colorWhite;
+      color: $colorBlue;
+      cursor: pointer;
+      pointer-events: none;
 
-    transition: background-color 0.25s ease-out;
+      transition: background-color 0.25s ease-out;
+    }
 
-    &:hover {
-      background-color: $colorGreyLight;
+    .input {
+      position: absolute;
+      top: 10px;
+      right: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+
+      &:hover + .button {
+        background-color: $colorGreyLight;
+      }
     }
   }
 }

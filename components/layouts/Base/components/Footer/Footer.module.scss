@@ -1,6 +1,11 @@
 @import '~/styles/_variables.module.scss';
+
 .wrapper {
-  width: 100%;
+  z-index: 1;
+  position: fixed;
+  bottom: 0;
+  left: $sideBarWidth;
+  width: calc(100% - $sideBarWidth);
   background-color: $colorGreyExtraLight;
   color: $colorGreyMiddle;
   padding: 10px 35px;

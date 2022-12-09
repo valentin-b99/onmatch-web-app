@@ -1,0 +1,115 @@
+@import '~/styles/_variables.module.scss';
+
+.profileContainer {
+  .head {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+
+    .userTitle {
+      margin-left: 50px;
+      color: $colorDarkGrey;
+
+      h1 {
+        font-weight: bold;
+        font-size: $fontSizeBigTitle;
+        margin-top: 0;
+        margin-bottom: 10px;
+      }
+
+      h2 {
+        font-size: $fontSizeSmallTitle;
+        margin: 0;
+      }
+    }
+  }
+
+  h3 {
+    font-weight: bold;
+    font-size: $fontSizeSmallTitle;
+    line-height: 36px;
+    color: $colorDarkGrey;
+    margin: 20px 0 0 0;
+  }
+
+  p {
+    font-weight: 500;
+    font-size: $fontSizeCommon;
+    line-height: 27px;
+    color: $colorDarkGrey;
+    margin: 0;
+    padding-left: 15px;
+  }
+
+  .content {
+    display: grid;
+    gap: 20px;
+    grid-template-rows: 1fr 2fr;
+    grid-template-columns: 1fr 1fr;
+
+    .profile {
+      width: 130%;
+    }
+
+    .skills {
+      .skillsIcons {
+        display: flex;
+        gap: 50px;
+        padding-left: 15px;
+
+        & > div:not(:last-child) {
+          margin-right: 10px;
+        }
+
+        .empty {
+          color: $colorGreyMiddle;
+        }
+      }
+    }
+
+    .experiences {
+      .experience {
+        margin: 0 0 20px 10px;
+        padding-left: 5px;
+
+        border-left: 3px solid $colorBlue;
+
+        h5 {
+          margin: 0;
+          font-size: $fontSizeCommon;
+        }
+
+        div {
+          color: $colorGrey-08;
+        }
+      }
+    }
+
+    .educations {
+      .education {
+        margin: 0 0 20px 10px;
+        padding-left: 5px;
+
+        border-left: 3px solid $colorBlue;
+
+        h5 {
+          margin: 0;
+          font-size: 16px;
+        }
+
+        div {
+          color: $colorGrey-08;
+        }
+      }
+    }
+
+    .contacts {
+      width: 70%;
+      margin: 0 0 0 30%;
+
+      b {
+        margin-right: 4px;
+      }
+    }
+  }
+}

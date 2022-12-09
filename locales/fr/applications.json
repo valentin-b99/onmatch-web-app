@@ -1,0 +1,9 @@
+{
+  "statusNew": "Candidature en attente",
+  "statusCurrent": "Pré-entretien visionné",
+  "statusExpired": "Candidature refusée",
+  "skillText": "Compétence requises",
+  "noSkill": "Aucun skills",
+  "questionText": "Pré-entretien:",
+  "noQuestions": "Aucune question"
+}

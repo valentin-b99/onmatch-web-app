@@ -1,0 +1,122 @@
+@import '~/styles/_variables.module.scss';
+
+.wrapper {
+  max-width: 90%;
+  max-height: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+
+  .card {
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .icon {
+      position: absolute;
+      top: 75px;
+      font-size: 175px;
+      z-index: 1;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid $colorGreyLight;
+
+      .avatarBorder {
+        border: 1px solid $colorBlueLight;
+        border-radius: 50%;
+      }
+
+      .name {
+        font-weight: bolder;
+        font-size: $fontSizeCommon;
+      }
+
+      .localisation {
+        font-size: $fontSizeSmall;
+        color: $colorGreyMiddle;
+      }
+
+      .text {
+        margin-left: 20px;
+        display: flex-start;
+      }
+    }
+
+    .info {
+      padding: 15px;
+
+      .title {
+        font-weight: bolder;
+        font-size: $fontSizeCommon;
+      }
+
+      .description {
+        font-size: $fontSizeSmall;
+        line-height: 15px;
+        margin-top: 4px;
+        margin-bottom: 20px;
+        color: $colorGreyMiddle;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .detail {
+        display: flex;
+        align-items: center;
+        margin-top: 5px;
+        margin-bottom: 5px;
+        font-size: $fontSizeSmall;
+
+        .text {
+          margin-right: 10px;
+        }
+      }
+    }
+
+    .bottom {
+      padding-left: 15px;
+      padding-right: 15px;
+      padding-bottom: 15px;
+
+      .skillText {
+        font-size: $fontSizeSmall;
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+
+      .skills {
+        display: flex;
+        flex-direction: row;
+
+        .skill {
+          margin-left: 3px;
+          margin-right: 14px;
+        }
+
+        .empty {
+          color: $colorGreyMiddle;
+        }
+      }
+
+      .button {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+    }
+  }
+}
