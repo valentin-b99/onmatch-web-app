@@ -1,4 +1,7 @@
 {
   "skillText": "Compétence requises",
-  "noSkill": "Aucun skills"
+  "noSkill": "Aucun skills",
+  "new": "Nouvelle offre",
+  "current": "Offre en cours",
+  "expired": "Offre cloturée"
 }
