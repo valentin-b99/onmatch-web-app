@@ -48,8 +48,6 @@ const SettingsPage = ({ user }) => {
       { data: userInformation }
     );
     await dispatch(updateUserData({ userInformation }));
-
-    // envoyer mail
   };
 
   return (

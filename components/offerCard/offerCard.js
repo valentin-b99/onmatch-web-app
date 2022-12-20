@@ -1,8 +1,8 @@
 import Link from 'next/link';
+import useTranslation from 'next-translate/useTranslation';
 import Card from 'components/card/card';
 import css from './offerCard.module.scss';
 import { handleTimeStamp, stringCapitalize } from 'utils/formatTools';
-import useTranslation from 'next-translate/useTranslation';
 
 
 const LinkWrapper = ({ route, children }) => (
@@ -51,8 +51,8 @@ const OfferCard = ({
           <div className={css.offerCardTitle}>
             {title}
           </div>
-          {status && 
-            <div className={css[`status${stringCapitalize(status)}`]}>
+          {status 
+            && <div className={css[`status${stringCapitalize(status)}`]}>
               {statusText}
             </div>
           }

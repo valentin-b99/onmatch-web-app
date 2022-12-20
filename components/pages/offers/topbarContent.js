@@ -23,7 +23,7 @@ const TopbarContent = ({
           <h3>{title}</h3>
         </div>
       </div>
-      <Button background="blue">
+      <Button background="blue" onClick={() => window.location.href = '/newOffer'}>
         {t('newOfferButton')}
       </Button>
     </div>
