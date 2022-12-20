@@ -1,3 +1,5 @@
+import { handleTimeStamp } from 'utils/formatTools';
+
 import OfferCard from 'components/offerCard/offerCard';
 
 /**
@@ -12,17 +14,25 @@ import OfferCard from 'components/offerCard/offerCard';
  * @param {string} offer.route - Define each offers' link leading to more detailed display of it.
 */
 
+const getOfferStatus = offer => (
+  offer.isActive 
+    ? handleTimeStamp(offer.updatedAt) > 1 ? 'current' 
+      : 'new'
+    : 'closed'
+);
+
+
 const SidebarContent = ({
   offers = [],
 }) => (
   offers.map(offer => (
     <OfferCard
       key={offer.id}
-      logo={offer.logo}
-      status={offer.status}
-      time={offer.time}
+      logo={offer.company.logo.url}
+      status={getOfferStatus(offer)}
+      time={offer.updatedAt}
       title={offer.title}
-      route={offer.route}
+      route={`/offers?id=${  offer.id}`}
       className="spacing"
       backgroundHover="GreyExtraLightHoverDarken"
     />

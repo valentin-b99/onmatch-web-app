@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import useTranslation from 'next-translate/useTranslation';
-
 import Card from 'components/card/card';
 import css from './offerCard.module.scss';
-
 import { handleTimeStamp, stringCapitalize } from 'utils/formatTools';
 
 
@@ -38,8 +36,8 @@ const OfferCard = ({
   backgroundHover,
 }) => {
   const { t } = useTranslation('offers');
-  const validStatus = ['new', 'current', 'expired'];
-  const statusText  = validStatus.includes(status) ? t(status) : 'Unknown';
+  const vaildStatus = ['new', 'current', 'expired'];
+  const statusText =  vaildStatus.includes(status) ? t(status) : 'Unknown'; 
 
   return (
     <LinkWrapper route={route}>

@@ -1,281 +1,72 @@
+import { useRouter } from 'next/router';
+import { useState, useEffect } from 'react';
+
+import { strapi } from 'redux/DataFetcher';
+
 import SidebarContent from 'components/pages/offers/sidebarContent';
 import TopbarContent from 'components/pages/offers/topbarContent';
 import OffersPage from 'components/pages/offers/offers';
 import Base from 'components/layouts/Base/Base';
 
-const OFFERS = [ 
-  {
-    id: 1,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
-    status: 'new',
-    time: 'il y a 48 minutes',
-    title: 'Développeur web fullstack',
-    route: '#/1',
-    companyName: 'Tales',
-    city: 'Aix-en-Provence',
-    description:
-      'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
-      + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
-      + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
-      + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.'
-      + 'Vente en ligne de forfaits de ski, PIM, sites dynamiques multilingues, bases documentaires,'
-      + 'espaces collaboratifs vous attendent,dans une ambiance apaisée et proche de la nature.',
 
-    details: [
-      { 
-        id: 1,
-        select: 'Séléction ',
-        text: 'Type de Contrat', 
-        content: [
-          { value: 'cdd', label: 'CDD' },
-          { value: 'cdi', label: 'CDI' },
-          { value: 'stage', label: 'Stage' },
-        ],
-      },
-      {
-        id: 2,
-        select: 'Séléction',
-        text: 'Prise de poste', 
-        content: [{ value: 'immédiate', label: 'Immédiate' }],
-      },
-      {
-        id: 3,
-        select: 'Séléction',
-        text: 'Formation', 
-        content: [{ value: 'bac+3', label: 'BAC+3' }],
-      },
-      {
-        id: 4,
-        select: 'Séléction',
-        text: 'Expérience',  
-        content: [{ value: 'dev-4y', label: 'Développement: 4ans' }],
-      }, 
-      {
-        id: 5,
-        select: 'Séléction',
-        text: 'Salaire (en euros)', 
-        content:
-          [
-            { value: '25K/30K-annuel', label: '25K/30K-annuel' },
-            { value: '42K-annuel', label: '42K-annuel' },
-            { value: '420K-annuel', label: '420K-annuel' },
-          ],
-      },
-    ],
-    skills: [
-      { 
-        id: '1',
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 
-        title: 'React',
-      },
-      { 
-        id: '2',
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 
-        title: 'PHP' },
-      { 
-        id: '3',
-        icon: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 
-        title: 'MySQL',
-      },
-      { 
-        id: '4',
-        icon: 'https://imgur.com/a/Nlid85z', 
-        title: 'Git', 
-        subtitle: '(bitbucket)', 
-      },
-    ],
-  },
-  {
-    id: 2,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
-    status: 'current',
-    time: 'il y a 1 heure',
-    title: 'Agent télécommunication',
-    route: '#/2',
-    companyName: 'ORGANILOG',
-    city: 'Saint Nazaire',
-    description: 
-      'La solution de gestion d\'interventions Organilog est une application professionnelle'
-      + 'disponible sur web et mobile.' 
-      + 'Organilog révolutionne l\'approche métier des travailleurs itinérants.'
-      + 'Fort d\'un concept moderne, avec une approche d\'évolution constante,' 
-      + 'nous recherchons un·e Développeur·euse PHP, pour favoriser l\'évolution de notre plateforme.'
-      + 'Poste à pourvoir soit en télétravail, soit dans nos bureaux près de Saint Nazaire.',
-    details: [
-      {
-        id: 1,
-        text: 'Type de Contrat',
-        label: 'CDD',
-      },
-      {
-        id: 2,
-        text: 'Prise de poste',
-        label: 'mars/avril 2022',
-      },
-      {
-        id: 3,
-        text: 'Horaire',
-        label: 'Lundi-Vendredi - 9h-18h',
-      },
-      {
-        id: 4,
-        text: 'Formation',
-        label: 'Diplôme Développement Web BAC+3',
-      },
-      {
-        id: 5,
-        text: 'Expérience',
-        label: 'Développement Web : 6 mois',
-      },
-      {
-        id: '6',
-        text: 'Salaire (en euros)',
-        label: '32K/38K annuel',
-      },
-    ],
-    skills: [
-      {
-        id: 1,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 
-        title: 'React', 
-      },
-      {
-        id: 2,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 
-        title: 'PHP', 
-      },
-      {
-        id: 3,
-        icon: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 
-        title: 'MySQL', 
-      },
-      {
-        id: 4,
-        icon: 'https://cdn.shopify.com/assets/images/logos/shopify-bag.png', 
-        title: 'Shopify', 
-      },
-      ['additionnal skills for example'],
-      [''],
-      [''],
-      [''],
-      [''],
-      [''],
-    ],
-    questions: [
-      {
-        id: 1,
-        text: 'Présentez vous brièvement.',
-      },
-      {
-        id: 2,
-        text: 'Présentez vos diplômes.',
-      },
-      {
-        id: 3,
-        text: 'Présentez vos expériences professionelles.',
-      },
-      {
-        id: 4,
-        text: 'Présentez vos vision de notre companie.',
-      },
-      {
-        id: 5,
-        text: 'Quels sont vos compétences en Javascript ?',
-      },
-      {
-        id: 6,
-        text: 'Qui êtes-vous ?',
-      },
-    ],
-  },
-  {
-    id: 3,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Thales.svg',
-    status: 'expired',
-    time: 'il y a 22 jours',
-    title: 'Développeur web',
-    route: '#/3',
-    companyName: 'SELLTIM',
-    city: 'Lanester',
-    avatar: 'https://imgur.com/a/Q7W3IjQ',
-    description:
-      'Sous la responsabilité du responsable web' 
-      + 'vous êtes en charge de développer des sites internet,'
-      + 'sites vitrine, sites e-commerce ou click and collect.'
-      + 'Nous développons des sites notamment sous Wordpress, Woo commerce, Prestashop, Shopify.',
-    details: [
-      {
-        id: 1,
-        text: 'Type de Contrat',
-        label: 'CDD',
-      },
-      {
-        id: 2,
-        text: 'Prise de poste',
-        label: 'mars/avril 2022',
-      },
-      {
-        id: 3,
-        text: 'Durée contrat',
-        label: '4 mois',
-      },
-      {
-        id: 4,
-        text: 'Formation',
-        label: 'Diplôme Développement Web BAC+3',
-      },
-      {
-        id: 5,
-        text: 'Expérience',
-        label: 'Développement Web: 1 an',
-      },
-      {
-        id: 6,
-        text: 'Salaire (en euros)',
-        label: '25K/30K annuel',
-      },
-    ],
-    skills: [
-      {
-        id: 1,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png', 
-        title: 'React', 
-      },
-      {
-        id: 2,
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png', 
-        title: 'PHP', 
-      },
-      {
-        id: 3,
-        icon: 'https://community.jaguar-network.com/wp-content/uploads/2017/06/mysql-1.jpg', 
-        title: 'MySQL', 
-      },
-      {
-        id: 4,
-        icon: 'https://cdn.shopify.com/assets/images/logos/shopify-bag.png', 
-        title: 'Shopify', 
-      },
-    ],
-  },
-];
+/** TODO
+ * - Display questions and answers on clic on ApplicationCard 
+ */
 
-const Offers = ({ offers = OFFERS }) => (
-  <Base
-    sidebarContent={<SidebarContent offers={offers}/>}
-    topbarContent={<TopbarContent title={offers[0].title} logo={offers[0].logo}/>} 
-    title="Offers" 
-  >
-    <OffersPage 
-      companyName={offers[0].companyName}
-      city={offers[0].city}
-      avatar={offers[0].logo}
-      title={offers[0].title}
-      description={offers[0].description}
-      details={offers[0].details}
-      skills={offers[0].skills}
-    />
-  </Base>
-);
+const Offers = () => {
+  const [offers, setOffers] = useState([]);
+  const [offer, setOffer] = useState(null);
+  const [applications, setApplications] = useState([]);
+
+  useEffect(async () => {
+    const jobOffers = await strapi.find('recruiters/job-offers');
+    
+    setOffers(jobOffers);
+  }, []);
+
+  const router = useRouter();
+  const { id } = router.query;
+
+  useEffect(async () => {
+    if(id) { 
+      const jobOffer = await strapi.findOne('recruiters/job-offers', id);
+      setOffer(jobOffer);
+    }
+  }, [id]);
+
+  useEffect(async () => {
+    if(id) { 
+      const jobApplications = await strapi.find(`recruiters/job-offers/${id}/applications`);
+      setApplications(jobApplications);
+    }
+  }, [id]);
+
+  return(
+    offers && <Base
+      sidebarContent={<SidebarContent offers={offers}/>}
+      topbarContent={offer 
+        ? <TopbarContent title={offer.title} logo={offer.company.logo.url}/> 
+        : <TopbarContent title="Offers"/>} 
+      title="Offers" 
+    >
+      {offer && <OffersPage 
+        companyName={offer.company.name}
+        city={offer.company.city}
+        avatar={offer.company.logo.url}
+        title={offer.title}
+        description={offer.description}
+        contract={offer.jobContract}
+        minPositionTakings={offer.jobPositionTakings[0]}
+        maxPositionTakings={offer.jobPositionTakings[1]}
+        educationRequired={offer.educationsRequired}
+        experienceRequired={offer.experiencesRequired}
+        salary={offer.jobSalary}
+        skills={offer.jobOfferSkills}
+        applications={applications}
+        questions={offer.jobOfferQuestions}
+      />}
+    </Base>
+  );
+};
 
 export default Offers;

@@ -11,6 +11,6 @@ export const hexToRgb = hex => {
 };
 
 export const handleTimeStamp = time => {
-  const sub = new Date(Date.now() - Date.parse(time))
-  return(sub.getHours() + (sub.getDay() * 24) + (sub.getMonth() * 730))
+  const sub = new Date(Date.now() - Date.parse(time));
+  return(sub.getHours() + (sub.getDay() * 24) + (sub.getMonth() * 730));
 };
