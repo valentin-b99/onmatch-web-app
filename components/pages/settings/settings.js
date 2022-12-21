@@ -27,27 +27,19 @@ const SettingsPage = ({ user }) => {
     }
   };
 
-  const [userInformation, setuserInformation] = useState({
-    lastName: '',
-    firstName: '',
-    city: '',
-    country: '',
-    phone: '',
-    title: '',
-    birthDate: null,
-  });
-  
+  const [userInformationToUpdate, setUserInformationToUpdate] = useState(user?.userInformation);
+
   const handleOnChange = key => e => {
-    setuserInformation({ ...userInformation, [key]: e.target.value });
+    setUserInformationToUpdate({ ...userInformationToUpdate, [key]: e.target.value });
   };
 
   const registerEdit = async () => {
     await strapi.request(
       'patch',
       '/users/informations/me', 
-      { data: userInformation }
+      { data: userInformationToUpdate }
     );
-    await dispatch(updateUserData({ userInformation }));
+    await dispatch(updateUserData({ userInformationToUpdate }));
   };
 
   return (
