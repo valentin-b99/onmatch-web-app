@@ -27,15 +27,4 @@ const Home = () => {
   );
 };
 
-  return (
-    <LayoutBase
-      sidebarContent={<SidebarHome />}
-      topbarContent={<TopbarHome />}
-      title="Accueil"
-    >
-      {cards && <HomePage isRecruiter="true" cards={cards}/>}
-    </LayoutBase>
-  );
-};
-
 export default Home;
