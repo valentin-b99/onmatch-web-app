@@ -12,5 +12,7 @@
   "spacing": " ",
   "settings": "Paramètres",
   "profile": "Profil",
-  "newOfferButton": "Créer une nouvelle offre"
+  "newOfferButton": "Créer une nouvelle offre",
+  "from": "De ",
+  "to": " à "
 }
