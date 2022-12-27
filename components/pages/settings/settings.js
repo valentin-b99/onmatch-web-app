@@ -4,7 +4,6 @@ import { toast } from 'react-toastify';
 import useTranslation from 'next-translate/useTranslation';
 import { useDispatch } from 'react-redux';
 import { strapi } from 'redux/DataFetcher';
-// import { update as updateUser } from 'redux/user/actions';
 import { updateData as updateUserData } from 'redux/user/actions';
 
 import Card from 'components/card/card';
