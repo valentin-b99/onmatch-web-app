@@ -41,9 +41,7 @@ const ApplicationCard = ({
           <div className={css.contentWrapper}>
             <div className={css.content}>
               <div className={css.name}>
-                {userInformation?.firstName} 
-                {' '}
-                {userInformation?.lastName}
+                {`${userInformation?.firstName} ${userInformation?.lastName}`}
               </div>
               <div className={css.work}>{userInformation?.title}</div>
               {userSkills && <div className={css.skills}>
