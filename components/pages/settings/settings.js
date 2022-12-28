@@ -16,6 +16,11 @@ const SettingsPage = ({ user }) => {
   const { t } = useTranslation('settings');
   const dispatch = useDispatch();
   const router = useRouter();
+  const [dateInputType, setDateInputType] = useState('text');
+
+  const changeToDateInput = () => {
+    setDateInputType('date');
+  };
 
   const handleLogout = async () => {
     try {
@@ -39,6 +44,7 @@ const SettingsPage = ({ user }) => {
       { data: userInformationToUpdate }
     );
     await dispatch(updateUserData({ userInformationToUpdate }));
+    router.push('/settings', '/settings');
   };
 
   return (
@@ -93,10 +99,11 @@ const SettingsPage = ({ user }) => {
               <h2>{t('birthday')}</h2>
               <Input 
                 id="birthday" 
-                type="date"
+                type={dateInputType}
                 className={`${css.input} ${css.date}`} 
-                value={user?.userInformation.birthDate}
+                placeholder={user?.userInformation.birthDate}
                 onChange={handleOnChange('birthDate')}
+                onFocus={changeToDateInput}
               />
               <h2>{t('city')}</h2>
               <Input 
