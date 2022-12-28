@@ -54,7 +54,7 @@ const ApplicationCard = ({
               </div>}
             </div>
             <div className={css.status}>
-              <div className={css[status]}>
+              <div className={css[status === 'pre_interview_viewed' ? 'preInterviewViewed' : status]}>
                 {t(status)}
               </div>
             </div>
