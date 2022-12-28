@@ -7,6 +7,7 @@ import QuestionCard from 'components/questionCard/questionCard';
 import ApplicationCard from 'components/applicationCard/applicationCard';
 
 import css from './offers.module.scss';
+import { length } from 'ramda';
 
 /**
  * Candidature page's component.
@@ -28,7 +29,7 @@ import css from './offers.module.scss';
  * @param {string} offer.time - Define each offers' time since publication.
  * @param {string} offer.title - Define each offer' title.
  * @param {string} offer.route - Define each offers' link leading to more detailed display of it.
- * 
+ *
 */
 
 
@@ -40,7 +41,7 @@ const OffersPage = ({
   title,
   description,
   skills = [],
-  contract= [],
+  contracts = [],
   minPositionTakings,
   maxPositionTakings,
   educationRequired = [],
@@ -72,7 +73,7 @@ const OffersPage = ({
               </div>
             </div>
           </div>
-          <div className={css.center}> 
+          <div className={css.center}>
             <div className={css.title}>
               <div className={css.name}>
                 {title}
@@ -83,21 +84,20 @@ const OffersPage = ({
             </div>
             <div className={css.offers}>
               <div className={css.offer}>
-                {contract 
-                  && <div className={css.text}>
-                    {t('contractType')}
-                    {t('common:colonSpacing')}
-                    <div className={css.select}>
-                      {contract.name && t(contract.name)}
-                    </div>
+                <div className={css.text}>
+                  {t('contractType')}
+                  {t('common:colonSpacing')}
+                  <div className={css.select}>
+                    {contracts && contracts.map((contract, index) =>
+                      index === contracts.length - 1 ? t(contract.name) : `${t(contract.name)}, `)}
                   </div>
-                }
-                {minPositionTakings 
+                </div>
+                {minPositionTakings
                   && <div className={css.text}>
                     {t('positionTaking')}
                     {t('common:colonSpacing')}
                     <div className={css.select}>
-                      {maxPositionTakings 
+                      {maxPositionTakings
                         ? t('common:from')
                         + t('common:spacing')
                         + t(minPositionTakings.name)
@@ -109,7 +109,7 @@ const OffersPage = ({
                     </div>
                   </div>
                 }
-                {educationRequired 
+                {educationRequired
                   && <div className={css.text}>
                     {t('education')}
                     {t('common:colonSpacing')}
@@ -127,12 +127,12 @@ const OffersPage = ({
                     </div>
                   </div>
                 }
-                {salary?.in 
+                {salary?.in
                   && <div className={css.text}>
                     {t('salary')}
                     {t('common:colonSpacing')}
                     <div className={css.select}>
-                      {(salary.max && salary.min !== salary.max) 
+                      {(salary.max && salary.min !== salary.max)
                         ? t('common:from')
                         + t('common:spacing')
                         + salary.min
@@ -140,9 +140,9 @@ const OffersPage = ({
                         + t('common:spacing')
                         + t('common:to')
                         + salary.max
-                        + t('common:euro') 
+                        + t('common:euro')
                         : t(salary.min)
-                        + t('common:euro') 
+                        + t('common:euro')
                       }
                     </div>
                   </div>
@@ -152,14 +152,14 @@ const OffersPage = ({
             <div className={css.applications}>
               {applications && applications.map(profile => (
                 <div className={css.profile} key={profile.id}>
-                  <ApplicationCard 
-                    {...profile.user} 
-                    status={profile.status} 
+                  <ApplicationCard
+                    {...profile.user}
+                    status={profile.status}
                   />
                 </div>
               ))}
             </div>
-            {questions 
+            {questions
               && <div className={css.questions}>
                 {questions.map(question => (
                   <div className={css.questionCard} key={question.id}>
@@ -177,22 +177,22 @@ const OffersPage = ({
             </div>
             <div className={css.skills}>
               {skills && skills.slice(0, 6).map(skill => (
-                <SkillCard 
-                  key={skill.id} 
-                  img={skill.skill.icon.url} 
-                  size="large" 
-                  className={css.skill} 
-                  title={skill.skill.name} 
+                <SkillCard
+                  key={skill.id}
+                  img={skill.skill.icon.url}
+                  size="large"
+                  className={css.skill}
+                  title={skill.skill.name}
                   subtitle={skill.skillLevel} />
               ))}
-              {skills && skills.length > 12 
-                && <SkillCard 
-                  content={`+${skills.length - 12}`} 
-                  size="small" 
+              {skills && skills.length > 12
+                && <SkillCard
+                  content={`+${skills.length - 12}`}
+                  size="small"
                   className={css.skill}
                 />
               }
-              {skills && skills.length === 0 
+              {skills && skills.length === 0
                 && <span className={css.empty}>
                   {t('noSkill')}
                 </span>

@@ -10,13 +10,13 @@ import Base from 'components/layouts/Base/Base';
 
 
 /** TODO
- * - Display questions and answers on clic on ApplicationCard 
+ * - Display questions and answers on clic on ApplicationCard
  */
 
 const Offers = () => {
   const router = useRouter();
   const { id } = router.query;
-  
+
   const [offers, setOffers] = useState([]);
   const [offer, setOffer] = useState(null);
   const [applications, setApplications] = useState([]);
@@ -24,20 +24,20 @@ const Offers = () => {
 
   useEffect(async () => {
     const jobOffers = await strapi.find('recruiters/job-offers');
-    
+
     setOffers(jobOffers);
   }, []);
 
 
   useEffect(async () => {
-    if(id) { 
+    if(id) {
       const jobOffer = await strapi.findOne('recruiters/job-offers', id);
       setOffer(jobOffer);
     }
   }, [id]);
 
   useEffect(async () => {
-    if(id) { 
+    if(id) {
       const jobApplications = await strapi.find(`recruiters/job-offers/${id}/applications`);
       setApplications(jobApplications);
     }
@@ -46,18 +46,18 @@ const Offers = () => {
   return(
     offers && <Base
       sidebarContent={<SidebarContent offers={offers}/>}
-      topbarContent={offer 
-        ? <TopbarContent title={offer.title} logo={offer.company.logo.url}/> 
-        : <TopbarContent title="Offers"/>} 
-      title="Offers" 
+      topbarContent={offer
+        ? <TopbarContent title={offer.title} logo={offer.company.logo.url}/>
+        : <TopbarContent title="Offers"/>}
+      title="Offers"
     >
-      {offer && <OffersPage 
+      {offer && <OffersPage
         companyName={offer.company.name}
         city={offer.company.city}
         avatar={offer.company.logo.url}
         title={offer.title}
         description={offer.description}
-        contract={offer.jobContract}
+        contracts={offer.jobContracts}
         minPositionTakings={offer.jobPositionTakings[0]}
         maxPositionTakings={offer.jobPositionTakings[1]}
         educationRequired={offer.educationsRequired}
