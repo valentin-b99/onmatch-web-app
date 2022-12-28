@@ -14,9 +14,13 @@ import Base from 'components/layouts/Base/Base';
  */
 
 const Offers = () => {
+  const router = useRouter();
+  const { id } = router.query;
+  
   const [offers, setOffers] = useState([]);
   const [offer, setOffer] = useState(null);
   const [applications, setApplications] = useState([]);
+
 
   useEffect(async () => {
     const jobOffers = await strapi.find('recruiters/job-offers');
@@ -24,8 +28,6 @@ const Offers = () => {
     setOffers(jobOffers);
   }, []);
 
-  const router = useRouter();
-  const { id } = router.query;
 
   useEffect(async () => {
     if(id) { 

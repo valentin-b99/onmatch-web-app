@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import useTranslation from 'next-translate/useTranslation';
 
 import Card from 'components/card/card';
@@ -51,11 +50,6 @@ const OffersPage = ({
   questions = [],
 }) => {
   const { t } = useTranslation('offers');
-  const [questionDisplay, setQuestionDisplay] = useState(false);
-  
-  const displayQuestions = () => {
-    setQuestionDisplay(!questionDisplay);
-  };
 
   return (
     <div className={css.card}>
@@ -161,12 +155,11 @@ const OffersPage = ({
                   <ApplicationCard 
                     {...profile.user} 
                     status={profile.status} 
-                    handleOnClick={displayQuestions}
                   />
                 </div>
               ))}
             </div>
-            {questions && questionDisplay 
+            {questions 
               && <div className={css.questions}>
                 {questions.map(question => (
                   <div className={css.questionCard} key={question.id}>

@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import useTranslation from 'next-translate/useTranslation';
+import moment from 'moment';
 import Card from 'components/card/card';
 import css from './offerCard.module.scss';
-import { handleTimeStamp, stringCapitalize } from 'utils/formatTools';
-
+import { stringCapitalize } from 'utils/formatTools';
 
 const LinkWrapper = ({ route, children }) => (
   <>
@@ -26,6 +26,7 @@ const LinkWrapper = ({ route, children }) => (
  * @param {string} title - Define the title of the offer.
  * @param {string} route - Define the route of the offer.
 */
+
 const OfferCard = ({
   logo,
   status,
@@ -61,11 +62,7 @@ const OfferCard = ({
           <img src={logo} alt="logo" />
         </div>
         <div className={css.offerCardTime}>
-          {t('thereWas')}
-          {t('common:spacing')}
-          {handleTimeStamp(time)}
-          {t('common:spacing')}
-          {t('hours')}
+          {moment(time).startOf('hour').fromNow()}
         </div>
       </Card>
     </LinkWrapper>

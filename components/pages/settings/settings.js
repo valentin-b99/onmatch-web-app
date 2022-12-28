@@ -115,7 +115,8 @@ const SettingsPage = ({ user }) => {
               <h2>{t('number')}</h2>
               <Input 
                 id="number" 
-                type="number"
+                type="tel"
+                pattern="0[0-9]-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}"
                 className={css.input} 
                 placeholder={user?.userInformation.phone}
                 onChange={handleOnChange('phone')}
