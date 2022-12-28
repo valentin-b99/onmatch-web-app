@@ -127,7 +127,7 @@ const OffersPage = ({
                     </div>
                   </div>
                 }
-                {salary.in 
+                {salary?.in 
                   && <div className={css.text}>
                     {t('salary')}
                     {t('common:colonSpacing')}
