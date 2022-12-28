@@ -44,7 +44,7 @@ const SettingsPage = ({ user }) => {
       { data: userInformationToUpdate }
     );
     await dispatch(updateUserData({ userInformationToUpdate }));
-    router.push('/settings', '/settings');
+    router.reload();
   };
 
   return (
