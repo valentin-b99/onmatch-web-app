@@ -1,5 +1,5 @@
 import useTranslation from 'next-translate/useTranslation';
-import { handleTimeStamp } from 'utils/formatTools';
+import moment from 'moment';
 
 import OnMatchSubscriptionCard from 'components/onMatchSubscriptionCard/onMatchSubscriptionCard';
 import OfferCard from 'components/offerCard/offerCard';
@@ -18,12 +18,19 @@ import css from './sidebarSettings.module.scss';
  * @param {string} offer.route - Define each offers' link leading to more detailed display of it.
 */
 
-const getOfferStatus = offer => (
-  offer.isActive 
-    ? handleTimeStamp(offer.updatedAt) > 1 ? 'current' 
-      : 'new'
-    : 'closed'
-);
+const getOfferStatus = offer => {
+  const delta = moment(offer?.updatedAt).fromNow([true]).toString();
+  const lastWordtimeStamp = delta.slice(delta.lastIndexOf(' ') + 1);
+  const shortTimeWords = ['seconds', 'minutes'];
+  
+  return (
+    offer.isActive 
+      ? shortTimeWords.includes(lastWordtimeStamp) 
+        ? 'new' 
+        : 'current'
+      : 'closed'
+  );
+};
 
 const SidebarSettings = ({
   offers = [],
