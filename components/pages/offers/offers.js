@@ -7,7 +7,6 @@ import QuestionCard from 'components/questionCard/questionCard';
 import ApplicationCard from 'components/applicationCard/applicationCard';
 
 import css from './offers.module.scss';
-import { length } from 'ramda';
 
 /**
  * Candidature page's component.
