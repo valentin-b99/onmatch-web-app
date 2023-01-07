@@ -38,7 +38,7 @@ const OfferCard = ({
 }) => {
   const { t } = useTranslation('offers');
   const vaildStatus = ['new', 'current', 'expired'];
-  const statusText =  vaildStatus.includes(status) ? t(status) : 'Unknown'; 
+  const statusText =  vaildStatus.includes(status) ? t(status) : 'Unknown';
 
   return (
     <LinkWrapper route={route}>
@@ -52,11 +52,9 @@ const OfferCard = ({
           <div className={css.offerCardTitle}>
             {title}
           </div>
-          {status 
-            && <div className={css[`status${stringCapitalize(status)}`]}>
-              {statusText}
-            </div>
-          }
+          {status && <div className={css[`status${stringCapitalize(status)}`]}>
+            {statusText}
+          </div>}
         </div>
         <div className={css.offerCardLogo}>
           <img src={logo} alt="logo" />

@@ -19,7 +19,6 @@ const Offers = () => {
 
   const [offers, setOffers] = useState([]);
   const [offer, setOffer] = useState(null);
-  const [applications, setApplications] = useState([]);
 
 
   useEffect(async () => {
@@ -36,13 +35,6 @@ const Offers = () => {
     }
   }, [id]);
 
-  useEffect(async () => {
-    if(id) {
-      const jobApplications = await strapi.find(`recruiters/job-offers/${id}/applications`);
-      setApplications(jobApplications);
-    }
-  }, [id]);
-
   return(
     offers && <Base
       sidebarContent={<SidebarContent offers={offers}/>}
@@ -50,24 +42,7 @@ const Offers = () => {
         ? <TopbarContent title={offer.title} logo={offer.company.logo.url}/>
         : <TopbarContent title="Offers"/>}
       title="Offers"
-    >
-      {offer && <OffersPage
-        companyName={offer.company.name}
-        city={offer.company.city}
-        avatar={offer.company.logo.url}
-        title={offer.title}
-        description={offer.description}
-        contracts={offer.jobContracts}
-        minPositionTakings={offer.jobPositionTakings[0]}
-        maxPositionTakings={offer.jobPositionTakings[1]}
-        educationRequired={offer.educationsRequired}
-        experienceRequired={offer.experiencesRequired}
-        salary={offer.jobSalary}
-        skills={offer.jobOfferSkills}
-        applications={applications}
-        questions={offer.jobOfferQuestions}
-      />}
-    </Base>
+    />
   );
 };
 

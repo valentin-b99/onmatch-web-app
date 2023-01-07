@@ -19,11 +19,11 @@ const getOfferStatus = offer => {
   const delta = moment(offer?.updatedAt).fromNow([true]).toString();
   const lastWordtimeStamp = delta.slice(delta.lastIndexOf(' ') + 1);
   const shortTimeWords = ['seconds', 'minutes'];
-  
+
   return (
-    offer.isActive 
-      ? shortTimeWords.includes(lastWordtimeStamp) 
-        ? 'new' 
+    offer.isActive
+      ? shortTimeWords.includes(lastWordtimeStamp)
+        ? 'new'
         : 'current'
       : 'closed'
   );
@@ -39,7 +39,7 @@ const SidebarContent = ({
       status={getOfferStatus(offer)}
       time={offer.updatedAt}
       title={offer.title}
-      route={`/offers?id=${  offer.id}`}
+      route={`/offers/${offer.id}`}
       className="spacing"
       backgroundHover="GreyExtraLightHoverDarken"
     />

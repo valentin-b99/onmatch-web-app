@@ -1,4 +1,5 @@
 import useTranslation from 'next-translate/useTranslation';
+import { useRouter } from 'next/router';
 import css from './topbarContent.module.scss';
 
 import Button from 'components/button/button';
@@ -14,6 +15,7 @@ const TopbarContent = ({
   logo,
 }) => {
   const { t } = useTranslation('common');
+  const router = useRouter();
 
   return (
     <div className={css.wrapper}>
@@ -23,7 +25,7 @@ const TopbarContent = ({
           <h3>{title}</h3>
         </div>
       </div>
-      <Button background="blue">
+      <Button background="blue" onClick={() => router.push('/newOffer')}>
         {t('newOfferButton')}
       </Button>
     </div>
