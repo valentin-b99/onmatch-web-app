@@ -5,7 +5,6 @@ import { strapi } from 'redux/DataFetcher';
 
 import SidebarContent from 'components/pages/offers/sidebarContent';
 import TopbarContent from 'components/pages/offers/topbarContent';
-import OffersPage from 'components/pages/offers/offers';
 import Base from 'components/layouts/Base/Base';
 
 

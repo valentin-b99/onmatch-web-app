@@ -11,9 +11,18 @@ import { getFileUrl } from 'utils/getFiles';
 const CvPage = ({ profile }) => {
   const { t } = useTranslation('cvtheque');
   return (
-    <Card shadow="none" background="greyTooLight" padding="28-28" className={css.profileContainer}    > 
+    <Card 
+      shadow="none" 
+      background="greyTooLight" 
+      padding="28-28" 
+      className={css.profileContainer}
+    > 
       <div className={css.head}>
-        <Avatar src={getFileUrl(profile?.userInformation?.avatar, 'avatar')} name={profile.userInformation?.firstName} size="large" />
+        <Avatar 
+          src={getFileUrl(profile?.userInformation?.avatar, 'avatar')} 
+          name={profile.userInformation?.firstName} 
+          size="large" 
+        />
         <div className={css.userTitle}>
           <h1>
             {profile.userInformation?.firstName} 

@@ -75,7 +75,8 @@ const MainCard = ({
       )}
       <div className={css.profile}>
         <div className={!isRecruiter ? css.avatarBorder : ''}>
-          <Avatar src={getFileUrl(avatar, 'avatar')} name={!isRecruiter ? companyName : `${firstName} ${lastName}`} size="medium" />
+          <Avatar src={getFileUrl(avatar, 'avatar')} 
+            name={!isRecruiter ? companyName : `${firstName} ${lastName}`} size="medium" />
         </div>
         <div className={css.text}>
           <div className={css.name}>
