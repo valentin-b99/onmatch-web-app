@@ -1,6 +1,8 @@
 import Avatar from 'components/avatar/avatar';
 import css from './messageBubble.module.scss';
 
+import { getFileUrl } from 'utils/getFiles';
+
 /**
  * MessageBubble component. This component is custom messageBubble.
  *
@@ -22,7 +24,7 @@ const MessageBubble = ({
     <div className={`${me ? css.messageBubbleMe : css.messageBubbleOther}`}>
       <div className={css.messageBubbleMessageContent} dangerouslySetInnerHTML={{ __html: messageWithLineBreak }} />
       <div className={`${me ? css.messageBubbleAvatarMe : css.messageBubbleAvatarOther}`}>
-        <Avatar src={avatar} status={status} />
+        <Avatar src={getFileUrl(avatar, 'avatar')} status={status} />
       </div>
     </div>
   );

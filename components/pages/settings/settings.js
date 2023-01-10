@@ -43,7 +43,7 @@ const SettingsPage = ({ user }) => {
       '/users/informations/me', 
       { data: userInformationToUpdate }
     );
-    await dispatch(updateUserData({ userInformationToUpdate }));
+    await dispatch(updateUserData({ userInformation: userInformationToUpdate }));
     router.reload();
   };
 
@@ -72,12 +72,11 @@ const SettingsPage = ({ user }) => {
           </h2>
         </div>
       </Card>
-
       <div className={css.settingsCard}>
         <Card        
+          className={css.profile}
           shadow="none"
           background="white"
-          className={css.profile}
         >
           <div className={css.content}>
             <h2>{t('common:profile')}</h2>
@@ -135,63 +134,30 @@ const SettingsPage = ({ user }) => {
                 onChange={handleOnChange('title')}
               />
             </div>
+          </div>
+        </Card>
+        <Card        
+          shadow="none"
+          background="white"
+          className={css.buttons}
+        >
+          <div className={css.button}>
+            <h2>
+              {t('saveEdits')}
+            </h2>
             <Button 
               primary 
-              className={css.button} 
               onClick={registerEdit}
             >
               {t('register')}
             </Button>
           </div>
-        </Card>
-
-        <Card        
-          shadow="none"
-          background="white"
-          className={css.editPassword}
-        >
-          <div className={css.content}>
+          <div className={css.button}>
             <h2>
-              {t('edit')}
-              {t('common:spacing')}
-              {t('common:password')}
+              {t('toLogout')}
             </h2>
-            <div className={css.setting}>
-              <h2>
-                {t('old')}
-                {t('common:spacing')}
-                {t('common:password')}
-              </h2>
-              <Input 
-                id="oldPassword" 
-                className={css.input} 
-                type="password"/>
-              <h2>
-                {t('new')}
-                {t('common:spacing')}
-                {t('common:password')}
-              </h2>
-              <Input 
-                id="newPassword" 
-                className={css.input} 
-                type="password"
-              />
-              <h2>
-                {t('confirm')}
-                {t('common:spacing')}
-                {t('new')}
-                {t('common:spacing')}
-                {t('common:password')}
-              </h2>
-              <Input 
-                id="confirmPassword" 
-                className={css.input} 
-                type="password"
-              />
-            </div>
             <Button 
               secondary 
-              className={css.logoutBtn}
               onClick={handleLogout}
             >
               {t('logout')}

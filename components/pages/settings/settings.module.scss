@@ -42,20 +42,23 @@
   }
 
   .profile,
-  .editPassword {
+  .buttons {
+    display: flex;
+    flex-direction: column;
+
+    width: 42%;
     height: 570px;
+    margin: 0 auto;
+
+    font-size: $fontSizeSmall;
+    color: $colorBlue;
 
     .content {
-      font-size: $fontSizeSmall;
-      color: $colorBlue;
-      margin-left: 20px;
-
       .setting {
-        font-size: $fontSizeSmall;
-        align-items: center;
-        color: black;
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+        align-items: center;
+        color: black;
 
         .input {
           margin-left: auto;
@@ -63,23 +66,10 @@
           border-radius: 5px;
         }
       }
-
-      .button {
-        margin-left: auto;
-      }
-
-      .logoutBtn {
-        margin-left: auto;
-      }
     }
-  }
 
-  .profile {
-    width: 42%;
-    margin-right: 42px;
-  }
-
-  .editPassword {
-    width: 42%;
+    .button {
+      margin-top: 42px;
+    }
   }
 }

@@ -4,6 +4,7 @@ import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';
 import css from './profileCard.module.scss';
+import { getFileUrl } from 'utils/getFiles';
 
 const LinkWrapper = ({ id, children }) => (
   <>
@@ -37,7 +38,7 @@ const ProfileCard = ({
     <LinkWrapper id={id}>
       <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
         <div className={css.profileCard}>
-          <Avatar src={userInformation?.avatar?.url} name={userInformation?.firstName} size="small" />
+          <Avatar src={getFileUrl(userInformation?.avatar, 'avatar')} name={userInformation?.firstName} size="small" />
           <div className={css.contentWrapper}>
             <div className={css.content}>
               <div className={css.name}>

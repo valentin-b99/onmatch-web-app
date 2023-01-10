@@ -8,6 +8,8 @@ import ApplicationCard from 'components/applicationCard/applicationCard';
 
 import css from './offers.module.scss';
 
+import { getFileUrl } from 'utils/getFiles';
+
 /**
  * Candidature page's component.
  *
@@ -30,8 +32,6 @@ import css from './offers.module.scss';
  * @param {string} offer.route - Define each offers' link leading to more detailed display of it.
  *
 */
-
-
 
 const OffersPage = ({
   companyName,
@@ -57,7 +57,7 @@ const OffersPage = ({
         <Card background="white" padding="28-28">
           <div className={css.profile}>
             <div className={css.avatarBorder}>
-              <Avatar src={avatar} name={companyName} size="small" />
+              <Avatar src={getFileUrl(avatar, 'avatar')} name={companyName} size="small" />
             </div>
             <div className={css.text}>
               <div className={css.name}>
