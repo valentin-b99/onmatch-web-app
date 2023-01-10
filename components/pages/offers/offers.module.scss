@@ -104,26 +104,21 @@
         }
       }
 
-      .applications {
+      .applications,
+      .questions {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-around;
 
-        .profile {
+        .profile,
+        .questionCard {
           width: 500px;
-          margin-bottom: 24px;
+          margin: 12px auto;
         }
       }
 
       .questions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-around;
-        margin-bottom: 42px;
-
         .questionCard {
-          margin-top: 24px;
           width: 420px;
         }
       }
