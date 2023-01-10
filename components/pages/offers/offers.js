@@ -150,12 +150,11 @@ const OffersPage = ({
             </div>
             <div className={css.applications}>
               {applications && applications.map(profile => (
-                <div className={css.profile} key={profile.id}>
-                  <ApplicationCard
-                    {...profile.user}
-                    status={profile.status}
-                  />
-                </div>
+                <ApplicationCard
+                  {...profile.user}
+                  status={profile.status}
+                  className={css.profile}
+                  key={profile.id}/>
               ))}
             </div>
             {questions

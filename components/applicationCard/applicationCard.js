@@ -31,12 +31,13 @@ const ApplicationCard = ({
   userSkills,
   status,
   handleOnClick,
+  className,
 }) => {
   const { t } = useTranslation('applications');
 
   return (
     <LinkWrapper id={id} handleOnClick={handleOnClick}>
-      <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
+      <Card className={className} padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
         <div className={css.applicationCard}>
           <Avatar src={getFileUrl(userInformation?.avatar, 'avatar')} name={userInformation?.firstName} size="small" />
           <div className={css.contentWrapper}>
