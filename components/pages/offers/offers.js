@@ -162,7 +162,7 @@ const OffersPage = ({
               && <div className={css.questions}>
                 {questions.map(question => (
                   <div className={css.questionCard} key={question.id}>
-                    <QuestionCard id={question.id}>
+                    <QuestionCard id={question.id} >
                       {question.text}
                     </QuestionCard>
                   </div>

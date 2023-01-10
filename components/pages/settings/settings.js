@@ -74,9 +74,9 @@ const SettingsPage = ({ user }) => {
       </Card>
       <div className={css.settingsCard}>
         <Card        
-          className={css.profile}
           shadow="none"
           background="white"
+          className={css.profile}
         >
           <div className={css.content}>
             <h2>{t('common:profile')}</h2>
@@ -141,27 +141,29 @@ const SettingsPage = ({ user }) => {
           background="white"
           className={css.buttons}
         >
-          <div className={css.button}>
-            <h2>
-              {t('saveEdits')}
-            </h2>
-            <Button 
-              primary 
-              onClick={registerEdit}
-            >
-              {t('register')}
-            </Button>
-          </div>
-          <div className={css.button}>
-            <h2>
-              {t('toLogout')}
-            </h2>
-            <Button 
-              secondary 
-              onClick={handleLogout}
-            >
-              {t('logout')}
-            </Button>
+          <div className={css.content}>
+            <div className={css.button}>
+              <h2>
+                {t('saveEdits')}
+              </h2>
+              <Button 
+                primary 
+                onClick={registerEdit}
+              >
+                {t('register')}
+              </Button>
+            </div>
+            <div className={css.button}>
+              <h2>
+                {t('toLogout')}
+              </h2>
+              <Button 
+                secondary 
+                onClick={handleLogout}
+              >
+                {t('logout')}
+              </Button>
+            </div>
           </div>
         </Card>
       </div>
