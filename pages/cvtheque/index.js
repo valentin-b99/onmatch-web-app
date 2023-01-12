@@ -13,7 +13,7 @@ const CvTheque = () => {
     const listCv = await strapi.find('recruiters/cvs');
     setCvtheque(listCv);
   },[]);
-  
+
   return (
     <LayoutBase
       sidebarContent={<SidebarCvTheque />}

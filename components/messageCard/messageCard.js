@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
 import css from './messageCard.module.scss';
+import { getFileUrl } from 'utils/getFiles';
 
 
 const LinkWrapper = ({ link, children }) => (
@@ -40,7 +41,7 @@ const MessageCard = ({
       <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
         <div className={css.avatarMessage}>
           <div className={css.avatar}>
-            <Avatar src={avatar} name={name} status={status} size="small" />
+            <Avatar src={getFileUrl(avatar, 'avatar')} name={name} status={status} size="small" />
           </div>
           <div className={css.message}>
             <div className={css.messageName}>

@@ -1,12 +1,17 @@
 {
     "newOfferButton": "Créer une nouvelle offre",
     "yourOffers": "Vos offres",
-    "edit": "Modifier",
+    "toLogout": "Se déconnecter",
     "old": "Ancien",
     "new": "Nouveau",
     "confirm": "Confirmer",
     "number": "Numéro",
     "location": "Localisation",
     "birthday": "Date de naissance",
-    "register": "Enregistrer"
+    "register": "Enregistrer",
+    "logout": "Deconnexion",
+    "country": "Pays",
+    "title": "Titre",
+    "city": "Ville",
+    "saveEdits": "Enregistrer les modifications"
 }

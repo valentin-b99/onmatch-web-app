@@ -5,5 +5,9 @@
   "skillText": "Compétence requises",
   "noSkill": "Aucun skills",
   "questionText": "Pré-entretien:",
-  "noQuestions": "Aucune question"
+  "noQuestions": "Aucune question",
+  "refused": "Refusé",
+  "pre_interview_viewed": "Pré-entretien visionné",
+  "waiting": "En attente",
+  "accepted": "Accepté"
 }

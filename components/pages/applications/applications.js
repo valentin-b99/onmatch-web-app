@@ -1,12 +1,15 @@
 import useTranslation from 'next-translate/useTranslation';
-import { stringCapitalize } from 'utils/formatTools';
-import css from './applications.module.scss';
 
 import QuestionCard from 'components/questionCard/questionCard';
 import SkillCard from 'components/skillCard/skillCard';
 import Avatar from 'components/avatar/avatar';
 import Label from 'components/label/label';
 import Card from 'components/card/card';
+
+import css from './applications.module.scss';
+
+import { stringCapitalize } from 'utils/formatTools';
+import { getFileUrl } from 'utils/getFiles';
 
 /**
  * Application page's component.
@@ -54,7 +57,7 @@ const Applications = ({
           </div>
           <div className={css.profile}>
             <div className={css.avatarBorder}>
-              <Avatar src={avatar} name={companyName} size="medium" />
+              <Avatar src={getFileUrl(avatar, 'avatar')} name={companyName} size="medium" />
             </div>
             <div className={css.text}>
               <div className={css.name}>

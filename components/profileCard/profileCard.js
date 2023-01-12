@@ -4,6 +4,7 @@ import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
 import SkillCard from 'components/skillCard/skillCard';
 import css from './profileCard.module.scss';
+import { getFileUrl } from 'utils/getFiles';
 
 const LinkWrapper = ({ id, children }) => (
   <>
@@ -37,7 +38,7 @@ const ProfileCard = ({
     <LinkWrapper id={id}>
       <Card padding="15-20" shadow="lighter" backgroundHover="GreyExtraLightHoverDarken">
         <div className={css.profileCard}>
-          <Avatar src={userInformation?.avatar?.url} name={userInformation?.firstName} size="small" />
+          <Avatar src={getFileUrl(userInformation?.avatar, 'avatar')} name={userInformation?.firstName} size="small" />
           <div className={css.contentWrapper}>
             <div className={css.content}>
               <div className={css.name}>
@@ -50,7 +51,7 @@ const ProfileCard = ({
                 {userSkills.slice(0, 6).map(skill => (
                   <SkillCard key={skill.skill.icon.id} img={skill.skill.icon.url} size="small" className={css.skill} />
                 ))}
-                { userSkills.length > 12 && <SkillCard content={`+${userSkills.length - 12}`}
+                {userSkills.length > 12 && <SkillCard content={`+${userSkills.length - 12}`}
                   size="small" className={css.skill} />}
                 {userSkills.length === 0 && <span className={css.empty}>{t('noSkills')}</span>}
               </div>}
