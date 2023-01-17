@@ -16,7 +16,7 @@ const UserContent = ({ user }) => (
   <div className={css.profile}>
     <Link href="/profile">
       <a>
-        <img src={user.profilePicture} alt="user" />
+        <img src={user.avatar?.url} alt="user" />
       </a>
     </Link>
     <h3>
@@ -61,7 +61,7 @@ const Sidebar = ({ user, backToPrevious, children }) => (
         </div>
       ) : user.profileType === 'recruiter' ? (
         <>
-          <UserContent user={user} />
+          <UserContent user={user.userInformation} />
           <div className={css.iconLinks}>
             <Link href="/settings">
               <a>
@@ -76,10 +76,10 @@ const Sidebar = ({ user, backToPrevious, children }) => (
           </div>
         </>
       ) : (
-        <UserContent user={user} />
+        <UserContent user={user.userInformation} />
       )}
     </div>
-    <Navbar type={user.profileType} messagesCount={user.messagesCount} />
+    <Navbar type={user.type} messagesCount={user.messagesCount} />
     <div className={css.sidebarContent}>
       {children}
     </div>
