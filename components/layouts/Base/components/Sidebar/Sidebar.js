@@ -36,14 +36,14 @@ const UserContent = ({ user }) => (
  * @param {Object} user - Define user's information
  * @param {string} user.firstName - Define user's first name
  * @param {string} user.profilePicture - Define link of user's profil picture
- * @param {string} user.profileType - Define link of user's profil type (jobSeeker | recruiter)
+ * @param {string} user.type - Define link of user's profil type (jobSeeker | recruiter)
  * @param {int} user.messagesCount - Define the the user's number of messages in waiting
  * @param {string} backToPrevious - Define link to previous page
  * @param {Object} children - Define the component to render in the sideBar
 */
 const Sidebar = ({ user, backToPrevious, children }) => (
   <div className={css.wrapper}>
-    <div className={`${css.top} ${!backToPrevious && user.profileType === 'recruiter' ? css.recruiter : null}`}>
+    <div className={`${css.top} ${!backToPrevious && user.type === 'recruiter' ? css.recruiter : null}`}>
       {backToPrevious ? (
         <div className={css.backToPrevious}>
           <Link href={backToPrevious}>
@@ -59,7 +59,7 @@ const Sidebar = ({ user, backToPrevious, children }) => (
             </Link>
           </h3>
         </div>
-      ) : user.profileType === 'recruiter' ? (
+      ) : user.type === 'recruiter' ? (
         <>
           <UserContent user={user.userInformation} />
           <div className={css.iconLinks}>
