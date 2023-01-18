@@ -10,7 +10,7 @@ import HomePage from 'components/pages/home/homePage';
 const Home = () => {
 
   const [cards, setCards] = useState([]);
-
+  const currentUser = strapi?.user;
   useEffect(async () => {
     const card = await strapi.find('recruiters/job-seekers');
     setCards(card);
@@ -22,7 +22,7 @@ const Home = () => {
       topbarContent={<TopbarHome />}
       title="Accueil"
     >
-      {cards && <HomePage isRecruiter="true" cards={cards}/>}
+      {cards && <HomePage isRecruiter={currentUser?.type} cards={cards}/>}
     </LayoutBase>
   );
 };
