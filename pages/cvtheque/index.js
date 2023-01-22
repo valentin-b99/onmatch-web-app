@@ -26,7 +26,8 @@ const CvTheque = () => {
 
   return (
     <LayoutBase
-      sidebarContent={<SidebarCvTheque filterCV={filterCV}/>}
+      sidebarContent={<SidebarCvTheque filterCV={filterCV} 
+        filterLocation={filterLocation} filterCompetence={filterCompetence}/>}
       topbarContent={<TopbarCvTheque />}
       title="CvThèque"
     >
