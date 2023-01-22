@@ -181,7 +181,7 @@ const OffersPage = ({
                   size="large"
                   className={css.skill}
                   title={skill.skill.name}
-                  subtitle={skill.skillLevel} />
+                  subtitle={skill.skillLevel.name} />
               ))}
               {skills && skills.length > 12
                 && <SkillCard
