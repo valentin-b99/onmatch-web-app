@@ -16,7 +16,7 @@ const DEFAULT_VALUES = {
 };
 
 const HomePage = ({ isRecruiter, cards }) => {
-  const [currentCards, setCurrentCards] = useState(cards.reverse());
+  const [currentCards, setCurrentCards] = useState([]);
   const [props, api] = useSprings(cards.length, () => DEFAULT_VALUES);
 
   const removeTopCard = () => {
@@ -26,13 +26,16 @@ const HomePage = ({ isRecruiter, cards }) => {
     }, 250);
   };
 
-  if(!cards)
-    setCurrentCards(cards.reverse());
-
-
+  
+  useEffect(async () => {
+    if(cards){
+      setCurrentCards(cards.reverse());
+    }
+  }, [cards]);
+  console.log(currentCards);
   const handleSubmitLike = async direction => {
     const isDislike = direction < 0;
-    const card = currentCards[cards.length - 1];
+    const card = currentCards[currentCards.length - 1];
     if (isDislike) {
       if(isRecruiter){
         await strapi.request('PATCH',`recruiters/job-offers/applications/${card.id}`, { data: {
@@ -43,6 +46,7 @@ const HomePage = ({ isRecruiter, cards }) => {
       await strapi.request('PATCH',`recruiters/job-offers/applications/${card.id}`, { data: {
         status: 'accepted',
       } });
+
     }
 
     removeTopCard();
@@ -54,7 +58,7 @@ const HomePage = ({ isRecruiter, cards }) => {
   };
 
   const bind = useDrag(({ args: [index], down, movement: [mx, my] }) => {
-    if (index !== cards.length - 1) return;
+    if (index !== currentCards.length - 1) return;
 
     const isActionActiveX = Math.abs(mx) > 150;
     const isActionActiveY = Math.abs(my) > 300;
