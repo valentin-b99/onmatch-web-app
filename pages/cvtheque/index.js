@@ -8,19 +8,29 @@ import { strapi } from 'redux/DataFetcher';
 
 const CvTheque = () => {
   const [cvTheque, setCvtheque] = useState([]);
+  const [filteredCvTheque, setFilteredCvTheque] = useState([]);
 
   useEffect(async () => {
     const listCv = await strapi.find('recruiters/cvs');
     setCvtheque(listCv);
+    setFilteredCvTheque(listCv);
   },[]);
-  
+ 
+  const filterCV = cvFilterValue => {
+    const sortedCvs = cvTheque.filter(user => (
+      user?.userInformation?.lastName.toLowerCase().includes(cvFilterValue.toLowerCase()) 
+      || user?.userInformation?.firstName.toLowerCase().includes(cvFilterValue.toLowerCase()) 
+    ));
+    setFilteredCvTheque(sortedCvs);  
+  };
+
   return (
     <LayoutBase
-      sidebarContent={cvTheque && <SidebarCvTheque value={cvTheque}/>}
+      sidebarContent={<SidebarCvTheque filterCV={filterCV}/>}
       topbarContent={<TopbarCvTheque />}
       title="CvThèque"
     >
-      {cvTheque && <CvThequePage listCvs={cvTheque} />}
+      {cvTheque && <CvThequePage listCvs={filteredCvTheque} />}
     </LayoutBase>
   );
 };
