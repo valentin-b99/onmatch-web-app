@@ -6,22 +6,22 @@ import FilterCheckbox from 'components/FilterCheckbox/FilterCheckbox';
 
 import css from './sidebarCvTheque.module.scss';
 
-const DISTANCE_CHOICES = [
-  { value: '0-25', label: 'À moins de 25km' },
-  { value: '25-35', label: 'Entre 25km et 35km' },
-  { value: '35-50', label: 'Entre 35km et 50km' },
-  { value: '50-80', label: 'Entre 50km et 80km' },
-  { value: '80-100', label: 'Entre 80km et 100km' },
-  { value: '100-+', label: 'À plus de 100km' },
-];
+// const DISTANCE_CHOICES = [
+//   { value: '0-25', label: 'À moins de 25km' },
+//   { value: '25-35', label: 'Entre 25km et 35km' },
+//   { value: '35-50', label: 'Entre 35km et 50km' },
+//   { value: '50-80', label: 'Entre 50km et 80km' },
+//   { value: '80-100', label: 'Entre 80km et 100km' },
+//   { value: '100-+', label: 'À plus de 100km' },
+// ];
 
-const EXPERIENCE_CHOICES = [
-  { value: '0-1', label: "Moins d'un an" },
-  { value: '1-2', label: 'Entre 1 et 2 ans' },
-  { value: '3-5', label: 'Entre 3 et 5 ans' },
-  { value: '6-10', label: 'Entre 6 et 10 ans' },
-  { value: '10-+', label: 'Plus de 10 ans' },
-];
+// const EXPERIENCE_CHOICES = [
+//   { value: '0-1', label: "Moins d'un an" },
+//   { value: '1-2', label: 'Entre 1 et 2 ans' },
+//   { value: '3-5', label: 'Entre 3 et 5 ans' },
+//   { value: '6-10', label: 'Entre 6 et 10 ans' },
+//   { value: '10-+', label: 'Plus de 10 ans' },
+// ];
 
 const SidebarCvTheque = ({ filterCV,filterLocation, filterCompetence }) => {
   const [distanceSelected, setDistanceSelected] = useState('0-25');
@@ -29,20 +29,20 @@ const SidebarCvTheque = ({ filterCV,filterLocation, filterCompetence }) => {
   const [, setTitleSelected] = useState([]);
   const [, setContractSelected] = useState([]);
 
-  const [titleChoices] = useState([
-    { value: 'Monteur vidéo', label: 'Monteur vidéo' },
-    { value: 'Développeur', label: 'Développeur' },
-    { value: 'Chargé de communication', label: 'Chargé de communication' },
-    { value: 'Architecte', label: 'Architecte' },
-    { value: 'Architecte réseau', label: 'Architecte réseau' },
-  ]);
-  const [contractChoices] = useState([
-    { value: 'Thales', label: 'Thales' },
-    { value: 'Wiko', label: 'Wiko' },
-    { value: 'IBM', label: 'IBM' },
-    { value: 'CMA CGM', label: 'CMA CGM' },
-    { value: 'H&M', label: 'H&M' },
-  ]);
+  // const [titleChoices] = useState([
+  //   { value: 'Monteur vidéo', label: 'Monteur vidéo' },
+  //   { value: 'Développeur', label: 'Développeur' },
+  //   { value: 'Chargé de communication', label: 'Chargé de communication' },
+  //   { value: 'Architecte', label: 'Architecte' },
+  //   { value: 'Architecte réseau', label: 'Architecte réseau' },
+  // ]);
+  // const [contractChoices] = useState([
+  //   { value: 'Thales', label: 'Thales' },
+  //   { value: 'Wiko', label: 'Wiko' },
+  //   { value: 'IBM', label: 'IBM' },
+  //   { value: 'CMA CGM', label: 'CMA CGM' },
+  //   { value: 'H&M', label: 'H&M' },
+  // ]);
 
   const handleCvFilter = value => {
     // console.log(value);
@@ -68,8 +68,8 @@ const SidebarCvTheque = ({ filterCV,filterLocation, filterCompetence }) => {
       <h4>Où :</h4>
       <SearchInput id="search-where" label="Marseille, Montpellier..." className={css.searchInput} 
         onChange={e => handleLocationFilter(e.target.value)} />
-      <h4>Distance :</h4>
-      <Select
+      {/* <h4>Distance :</h4> */}
+      {/* <Select
         selected={distanceSelected}
         setSelected={setDistanceSelected}
         items={DISTANCE_CHOICES}
@@ -94,7 +94,7 @@ const SidebarCvTheque = ({ filterCV,filterLocation, filterCompetence }) => {
           list={contractChoices}
           onChange={setContractSelected}
         />
-      </div>
+      </div> */}
     </div>
   );
 };
