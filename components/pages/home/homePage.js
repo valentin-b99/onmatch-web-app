@@ -17,11 +17,11 @@ const DEFAULT_VALUES = {
 
 const HomePage = ({ isRecruiter, cards }) => {
   const [currentCards, setCurrentCards] = useState([]);
-  const [props, api] = useSprings(cards.length, () => DEFAULT_VALUES);
+  const [props, api] = useSprings(currentCards.length, () => DEFAULT_VALUES);
 
   const removeTopCard = () => {
     setTimeout(() => {
-      currentCards.slice(0, -1);
+      setCurrentCards(currentCards.slice(0, -1));
       api.set(DEFAULT_VALUES);
     }, 250);
   };
@@ -32,7 +32,6 @@ const HomePage = ({ isRecruiter, cards }) => {
       setCurrentCards(cards.reverse());
     }
   }, [cards]);
-  console.log(currentCards);
   const handleSubmitLike = async direction => {
     const isDislike = direction < 0;
     const card = currentCards[currentCards.length - 1];
@@ -140,19 +139,19 @@ const HomePage = ({ isRecruiter, cards }) => {
             opacity,
           }, i) => (
             <animated.div
-              key={cards[i].id}
+              key={currentCards[i].id}
               {...bind(i)}
               className={css.animatedDiv}
               style={
-                i === cards.length - 1
+                i === currentCards.length - 1
                   ? { x, y, transform: interpolate([rotate], deg => `rotateZ(${deg}deg)`), opacity }
                   : { x: 15, transform: 'scale(0.95)' }
               }
             >
               <MainCard
                 isRecruiter={isRecruiter}
-                {...cards[i]}
-                {...(i === cards.length - 1 && {
+                {...currentCards[i]}
+                {...(i === currentCards.length - 1 && {
                   likeOpacity: x.to({
                     range: [80, 350],
                     output: [0, 0.7],
