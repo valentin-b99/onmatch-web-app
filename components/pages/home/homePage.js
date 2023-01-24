@@ -21,7 +21,7 @@ const HomePage = ({ isRecruiter, cards }) => {
 
   const removeTopCard = () => {
     setTimeout(() => {
-      setCurrentCards(currentCards.slice(0, -1));
+      setCurrentCards(currentCards?.slice(0, -1));
       api.set(DEFAULT_VALUES);
     }, 250);
   };

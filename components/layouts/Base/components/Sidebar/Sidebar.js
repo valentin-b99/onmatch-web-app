@@ -16,7 +16,7 @@ const UserContent = ({ user }) => (
   <div className={css.profile}>
     <Link href="/profile">
       <a>
-        <img src={getFileUrl(user.avatar?.url)} alt="user" />
+        <img src={getFileUrl(user?.avatar,'avatar')} alt="user" />
       </a>
     </Link>
     <h3>
