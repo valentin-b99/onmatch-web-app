@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import useTranslation from 'next-translate/useTranslation';
+import moment from 'moment';
 import Card from 'components/card/card';
 import css from './offerCard.module.scss';
 import { stringCapitalize } from 'utils/formatTools';
-
 
 const LinkWrapper = ({ route, children }) => (
   <>
@@ -25,6 +26,7 @@ const LinkWrapper = ({ route, children }) => (
  * @param {string} title - Define the title of the offer.
  * @param {string} route - Define the route of the offer.
 */
+
 const OfferCard = ({
   logo,
   status,
@@ -34,8 +36,9 @@ const OfferCard = ({
   className,
   backgroundHover,
 }) => {
-  // Todo: use translation system
-  const statusText = status === 'new' ? 'Nouvelle offre' : status === 'current' ? 'Offre en cours' : 'Offre cloturée';
+  const { t } = useTranslation('offers');
+  const vaildStatus = ['new', 'current', 'expired'];
+  const statusText =  vaildStatus.includes(status) ? t(status) : 'Unknown';
 
   return (
     <LinkWrapper route={route}>
@@ -49,15 +52,15 @@ const OfferCard = ({
           <div className={css.offerCardTitle}>
             {title}
           </div>
-          <div className={css[`status${stringCapitalize(status)}`]}>
+          {status && <div className={css[`status${stringCapitalize(status)}`]}>
             {statusText}
-          </div>
+          </div>}
         </div>
         <div className={css.offerCardLogo}>
           <img src={logo} alt="logo" />
         </div>
         <div className={css.offerCardTime}>
-          {time}
+          {moment(time).startOf('hour').fromNow()}
         </div>
       </Card>
     </LinkWrapper>

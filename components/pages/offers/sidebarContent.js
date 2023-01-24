@@ -1,3 +1,5 @@
+import moment from 'moment';
+
 import OfferCard from 'components/offerCard/offerCard';
 
 /**
@@ -12,17 +14,32 @@ import OfferCard from 'components/offerCard/offerCard';
  * @param {string} offer.route - Define each offers' link leading to more detailed display of it.
 */
 
+const getOfferStatus = offer => {
+
+  const delta = moment(offer?.updatedAt).fromNow([true]).toString();
+  const lastWordtimeStamp = delta.slice(delta.lastIndexOf(' ') + 1);
+  const shortTimeWords = ['seconds', 'minutes'];
+
+  return (
+    offer.isActive
+      ? shortTimeWords.includes(lastWordtimeStamp)
+        ? 'new'
+        : 'current'
+      : 'closed'
+  );
+};
+
 const SidebarContent = ({
   offers = [],
 }) => (
   offers.map(offer => (
     <OfferCard
       key={offer.id}
-      logo={offer.logo}
-      status={offer.status}
-      time={offer.time}
+      logo={offer.company.logo.url}
+      status={getOfferStatus(offer)}
+      time={offer.updatedAt}
       title={offer.title}
-      route={offer.route}
+      route={`/offers/${offer.id}`}
       className="spacing"
       backgroundHover="GreyExtraLightHoverDarken"
     />

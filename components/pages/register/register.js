@@ -29,18 +29,12 @@ const Register = () => {
   const submitForm = async event => {
     event.preventDefault();
 
-    try {
-      const { user } = await strapi.register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' });
-
-      if (user) {
-        strapi.setUser(user);
-        router.push({ pathname: '/confirmEmail', query: { email } });
-      } else {
-        toast.error('Oops ! Le compte n\'a pas pu être créé...');
-      }
-    } catch (e) {
-      toast.error('Oops ! Une erreur est survenue...');
-    }
+    await strapi.register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' })
+      .catch(e => {
+        console.log(e);
+        toast.error('Oops ! Une erreur est survenue...');
+      });
+    router.push({ pathname: '/confirmEmail', query: { email } });
   };
 
   return (
@@ -126,7 +120,7 @@ const Register = () => {
                     primary
                     size="large" 
                     onClick={submitForm} 
-                    disabled={!(firstName && lastName && acceptTerms)}
+                    disabled={!(firstName && lastName && acceptTerms && password && passwordConfirm)}
                   >
                     {t('common:continue')}
                   </Button>
