@@ -1,4 +1,7 @@
+import { useState, useEffect } from 'react';
 import useTranslation from 'next-translate/useTranslation';
+import { toast } from 'react-toastify';
+import { strapi } from 'redux/DataFetcher';
 
 import Card from 'components/card/card';
 import Avatar from 'components/avatar/avatar';
@@ -50,6 +53,27 @@ const OffersPage = ({
   questions = [],
 }) => {
   const { t } = useTranslation('offers');
+
+  const [applicationIdSelected, setApplicationIdSelected] = useState();
+  const [questionIdSelected, setQuestionIdSelected] = useState();
+  const [answer, setAnswer] = useState(null);
+  
+  const handleQuestionClick = e => setQuestionIdSelected(e.currentTarget.id);
+
+  useEffect(async () => {
+    if(applicationIdSelected && questionIdSelected) { 
+      try {
+        setAnswer(null);
+        const jobOfferAnswer = await strapi.find(
+          `job-seekers/applications/${applicationIdSelected}/questions/${questionIdSelected}/answers`
+        );
+        
+        if (jobOfferAnswer.length) {
+          setAnswer(jobOfferAnswer[jobOfferAnswer.length - 1].video.url);
+        }
+      } catch(event) { toast.error('Oops ! Invalid token...') }
+    }
+  }, [applicationIdSelected, questionIdSelected]);
 
   return (
     <div className={css.card}>
@@ -150,23 +174,37 @@ const OffersPage = ({
             </div>
             <div className={css.applications}>
               {applications && applications.map(profile => (
-                <ApplicationCard
-                  {...profile.user}
-                  status={profile.status}
-                  className={css.profile}
-                  key={profile.id}/>
+                <div className={css.profile} 
+                  key={profile.id} 
+                  id={profile.id}  
+                  onClick={e => setApplicationIdSelected(e.currentTarget.id)} 
+                  aria-hidden="true">
+                  <ApplicationCard {...profile.user} status={profile.status}/>
+                </div>
               ))}
             </div>
             {questions
               && <div className={css.questions}>
                 {questions.map(question => (
-                  <div className={css.questionCard} key={question.id}>
-                    <QuestionCard id={question.id} >
+                  <div className={css.questionCard} 
+                    key={question.id} 
+                    id={question.id}
+                    onClick={handleQuestionClick} 
+                    aria-hidden="true">
+                    <QuestionCard id={question.id}>
                       {question.text}
                     </QuestionCard>
                   </div>
                 ))}
               </div>
+            }
+            {answer
+              && <Card className={css.answer}>
+                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                <video controls width="100%">
+                  <source src={answer} type="video/mp4"/>
+                </video>
+              </Card>
             }
           </div>
           <div className={css.bottom}>
