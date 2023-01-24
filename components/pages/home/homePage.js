@@ -8,7 +8,6 @@ import css from './homePage.module.scss';
 
 import { strapi } from 'redux/DataFetcher';
 
-
 const DEFAULT_VALUES = {
   x: 0,
   y: 0,
@@ -17,29 +16,42 @@ const DEFAULT_VALUES = {
 };
 
 const HomePage = ({ isRecruiter, cards }) => {
-  const [currentCards, setCurrentCards] = useState([...cards.reverse()]);
+  const [currentCards, setCurrentCards] = useState([]);
   const [props, api] = useSprings(currentCards.length, () => DEFAULT_VALUES);
 
   const removeTopCard = () => {
     setTimeout(() => {
-      setCurrentCards(prevState => prevState.slice(0, -1));
+      setCurrentCards(currentCards?.slice(0, -1));
       api.set(DEFAULT_VALUES);
     }, 250);
   };
 
-  const handleSubmitLike = direction => {
+  
+  useEffect(async () => {
+    if(cards){
+      setCurrentCards(cards.reverse());
+    }
+  }, [cards]);
+  const handleSubmitLike = async direction => {
     const isDislike = direction < 0;
+    const card = currentCards[currentCards.length - 1];
     if (isDislike) {
-      // TODO send dislike to api
-    } else {
-      // TODO send like to api
+      if(isRecruiter){
+        await strapi.request('PATCH',`recruiters/job-offers/applications/${card.id}`, { data: {
+          status: 'refused',
+        } });
+      }
+    } else if(isRecruiter){
+      await strapi.request('PATCH',`recruiters/job-offers/applications/${card.id}`, { data: {
+        status: 'accepted',
+      } });
+
     }
 
     removeTopCard();
   };
 
   const handleSubmitSuperlike = () => {
-    // TODO send superlike to api
 
     removeTopCard();
   };
@@ -116,7 +128,6 @@ const HomePage = ({ isRecruiter, cards }) => {
       await socket.emit('set:user:id', user.id);
     }
   }, []);
-
   return (
     <div className={css.card}>
       <div className={css.center}>
