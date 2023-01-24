@@ -1,6 +1,6 @@
 import Link from 'next/link';
+import { getFileUrl } from 'utils/getFiles';
 import Navbar from './components/Nabvar';
-
 import css from './Sidebar.module.scss';
 
 /**
@@ -16,7 +16,7 @@ const UserContent = ({ user }) => (
   <div className={css.profile}>
     <Link href="/profile">
       <a>
-        <img src={user.avatar?.url} alt="user" />
+        <img src={getFileUrl(user.avatar?.url)} alt="user" />
       </a>
     </Link>
     <h3>

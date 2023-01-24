@@ -25,7 +25,6 @@ const LayoutBase = ({
   onlyNecessary,
 }) => {
   const currentUser = strapi?.user;
-  console.log(currentUser);
   return (
     <>
       <Head
